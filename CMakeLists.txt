@@ -67,6 +67,8 @@ juce_add_plugin("${PROJECT_NAME}"
     COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE Mi71
     PLUGIN_CODE ChLt
+    # rendered from assets/icon/chai_latte_icon.svg by Builds/Tests "[.icon]"
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon/chai_latte_icon.png"
     FORMATS "${FORMATS}"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE

@@ -179,3 +179,22 @@ TEST_CASE("snapshot the editor pages", "[.snapshot]") {
         REQUIRE(juce::PNGImageFormat().writeImageToStream(img, os));
     }
 }
+
+// Not run by default: renders the icon from its SVG source.
+//   CHAI_ICON_SVG=assets/icon/chai_latte_icon.svg CHAI_ICON_PNG=assets/icon/chai_latte_icon.png Builds/Tests "[.icon]"
+TEST_CASE("render the icon", "[.icon]") {
+    const juce::File svg(juce::File::getCurrentWorkingDirectory().getChildFile(juce::SystemStats::getEnvironmentVariable("CHAI_ICON_SVG", "")));
+    const juce::File png(juce::File::getCurrentWorkingDirectory().getChildFile(juce::SystemStats::getEnvironmentVariable("CHAI_ICON_PNG", "")));
+    REQUIRE(svg.existsAsFile());
+    auto drawable = juce::Drawable::createFromSVGFile(svg);
+    REQUIRE(drawable != nullptr);
+    juce::Image img(juce::Image::ARGB, 1024, 1024, true);
+    {
+        juce::Graphics g(img);
+        // the macOS icon grid: the plate is 824 px of the 1024 px canvas
+        drawable->drawWithin(g, {100.0f, 100.0f, 824.0f, 824.0f}, juce::RectanglePlacement::centred, 1.0f);
+    }
+    png.deleteFile();
+    juce::FileOutputStream os(png);
+    REQUIRE(juce::PNGImageFormat().writeImageToStream(img, os));
+}
