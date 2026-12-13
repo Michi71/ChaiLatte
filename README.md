@@ -17,7 +17,7 @@ any of them. Three parts play at once, layered or split:
 - **Section**, sampled orchestral strings: VSCO 2 CE (violins, violas, celli,
   contrabass, full section, solo violin, tremolo, pizzicato) and the GM
   strings of MuseScore General (strings, slow strings, synth strings, tremolo,
-  pizzicato, choir, harp), and a mixed choir on "aah" and "ooh" (soprano,
+  pizzicato, choir, harp), and a mixed choir on five vowels, aah, ooh, oh, ee and eh (soprano,
   alto, tenor and bass sections sung by the real singers of VocalSet, via
   epic-choir). The mod wheel can swell the section (Expression).
 

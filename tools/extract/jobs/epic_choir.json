@@ -13,6 +13,9 @@
  },
  "multisounds": [
   {"id": "choir_aah", "name": "Choir Aah", "vowel": "ah", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 5.8},
-  {"id": "choir_ooh", "name": "Choir Ooh", "vowel": "oo", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 5.8}
+  {"id": "choir_ooh", "name": "Choir Ooh", "vowel": "oo", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 5.8},
+  {"id": "choir_oh", "name": "Choir Oh", "vowel": "oh", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 6.0},
+  {"id": "choir_ee", "name": "Choir Ee", "vowel": "ee", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 5.8},
+  {"id": "choir_eh", "name": "Choir Eh", "vowel": "eh", "dynamic": "mf", "parts": ["S", "A", "T", "B"], "xfade": 0.45, "min_loop": 2.5, "max_seconds": 5.6}
  ]
 }

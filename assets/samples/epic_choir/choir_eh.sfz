@@ -1,0 +1,20 @@
+// Choir Eh -- epic-choir v1.0 (CC-BY-4.0), prepared by tools/extract/choir_multisound.py
+// Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte
+
+<region> sample=choir_eh_046.wav lokey=42 hikey=47 pitch_keycenter=46 loop_mode=loop_continuous
+<region> sample=choir_eh_048.wav lokey=48 hikey=49 pitch_keycenter=48 loop_mode=loop_continuous
+<region> sample=choir_eh_050.wav lokey=50 hikey=51 pitch_keycenter=50 loop_mode=loop_continuous
+<region> sample=choir_eh_052.wav lokey=52 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous
+<region> sample=choir_eh_054.wav lokey=54 hikey=55 pitch_keycenter=54 loop_mode=loop_continuous
+<region> sample=choir_eh_056.wav lokey=56 hikey=57 pitch_keycenter=56 loop_mode=loop_continuous
+<region> sample=choir_eh_058.wav lokey=58 hikey=59 pitch_keycenter=58 loop_mode=loop_continuous
+<region> sample=choir_eh_060.wav lokey=60 hikey=61 pitch_keycenter=60 loop_mode=loop_continuous
+<region> sample=choir_eh_062.wav lokey=62 hikey=63 pitch_keycenter=62 loop_mode=loop_continuous
+<region> sample=choir_eh_064.wav lokey=64 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
+<region> sample=choir_eh_066.wav lokey=66 hikey=67 pitch_keycenter=66 loop_mode=loop_continuous
+<region> sample=choir_eh_068.wav lokey=68 hikey=69 pitch_keycenter=68 loop_mode=loop_continuous
+<region> sample=choir_eh_070.wav lokey=70 hikey=71 pitch_keycenter=70 loop_mode=loop_continuous
+<region> sample=choir_eh_072.wav lokey=72 hikey=73 pitch_keycenter=72 loop_mode=loop_continuous
+<region> sample=choir_eh_074.wav lokey=74 hikey=75 pitch_keycenter=74 loop_mode=loop_continuous
+<region> sample=choir_eh_076.wav lokey=76 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous
+<region> sample=choir_eh_078.wav lokey=78 hikey=82 pitch_keycenter=78 loop_mode=loop_continuous

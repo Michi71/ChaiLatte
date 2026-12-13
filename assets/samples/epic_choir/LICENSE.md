@@ -29,7 +29,7 @@ Credit, as asked for by epic-choir:
   their own audio, level-matched, placed in a simulated hall and summed per
   note into soprano, alto, tenor and bass section samples.
 - Chai Latte (by Michi71, `tools/extract/choir_multisound.py`, job
-  `tools/extract/jobs/epic_choir.json`): of the mf samples on "ah" and "oo",
+  `tools/extract/jobs/epic_choir.json`): of the mf samples on "ah", "oo", "oh", "ee" and "eh",
   every voice part that has a sample at a note was mixed to mono, set to the
   same loudness and summed with the others; the sum was trimmed at its onset,
   looped with a baked equal-power crossfade and normalised.

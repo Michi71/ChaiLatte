@@ -68,10 +68,13 @@ TEST_CASE("a value reaches its program field", "[params]") {
 
 TEST_CASE("the factory samples are all there", "[params][samples]") {
     const auto& names = chaiplug::factorySampleNames();
-    REQUIRE(names.size() == 17);
+    REQUIRE(names.size() == 20);
     CHECK(names[0] == "Violins");     // the first bank keeps its place ...
     CHECK(names[15] == "Choir Aah");  // ... and new ones come after it
     CHECK(names[16] == "Choir Ooh");
+    CHECK(names[17] == "Choir Oh");
+    CHECK(names[18] == "Choir Ee");
+    CHECK(names[19] == "Choir Eh");
     const auto& lib = chaiplug::factorySamples();
     REQUIRE(lib.size() == names.size());
     for (std::size_t i = 0; i < lib.size(); ++i) {

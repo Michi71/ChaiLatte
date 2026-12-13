@@ -61,8 +61,8 @@ Released under the MIT license.
 
 ## Factory samples: epic-choir v1.0 / VocalSet (CC BY 4.0)
 
-`assets/samples/epic_choir/` holds 2 multisounds (Choir Aah, Choir Ooh; 34
-samples, about 17 MB, 16-bit mono) made with `tools/extract/choir_multisound.py`
+`assets/samples/epic_choir/` holds 5 multisounds (Choir Aah, Ooh, Oh, Ee and
+Eh; 85 samples, about 44 MB, 16-bit mono) made with `tools/extract/choir_multisound.py`
 (job: `tools/extract/jobs/epic_choir.json`, which pins the SHA-256 of the four
 release zips). For each note, the soprano, alto, tenor and bass samples that
 cover it (dynamic mf) were mixed to mono, set to the same loudness, summed,
