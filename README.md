@@ -29,6 +29,47 @@ on, transpose, tie, velocity) plays any of the parts, synced to the host.
 50 factory presets; user presets are saved as JSON in
 `~/Music/Chai Latte/Presets`. Every control can be MIDI-learned (right click).
 
+## Programming the arpeggiator and sequencer
+
+The arpeggiator / sequencer lives on the **ARP / SEQ** page: its controls at
+the top, the grid of 32 steps below.
+
+**1. Choose the parts.** It plays only the parts whose **Arp/Seq** switch is
+**On** (in the "… Part" row of the Texture, Lines and Section pages). The
+other parts keep playing normally — a pad can hold while Lines runs a sequence.
+
+**2. Choose the mode.** **Off**; **Arp** plays the held keys one after
+another; **Seq** runs the step sequencer.
+
+**3. The controls.**
+
+| Control | What it does |
+|---|---|
+| **Pattern** (Arp) | order: Up, Down, Up/Down, Random, Order (as played), Chord (all keys together) |
+| **Octaves** (Arp) | over 1–4 octaves |
+| **Rate** | note value per step: 1/4, 1/8, 1/8T, 1/16, 1/16T, 1/32 |
+| **Gate** | note length as a share of the step (short = staccato) |
+| **Swing** | delays every second step |
+| **Hold** | keeps the keys after they are released; a new chord (after all keys were up) replaces them |
+| **Tempo** | used only without a host tempo (Standalone); in a host the steps follow its tempo and, while it plays, sit on its grid |
+| **Steps** (Seq) | length of the sequence, 1–32 steps |
+
+**4. Edit the steps (Mode: Seq).**
+
+- **Click** a column: step on or off (a hollow frame is a rest).
+- **Drag up / down**: the step's velocity (the column's height).
+- **Shift-drag**: its transpose in semitones, ±24 (shown under the column).
+- **Alt-click**: tie — the note holds into the next step instead of
+  starting again.
+
+Steps beyond the length are dimmed and not played; the step that plays lights
+up. Every step that is on plays the held keys moved by its transpose: one key
+gives a melody, a held chord a rhythmic chord pattern.
+
+**Presets to start from:** "Seq Pulse Strings" (16 steps with octave and fifth
+jumps and accents), "Seq Lines Bass" (a bass line with a tie), "Arp Strings"
+and "Arp Glass". Save your own with **Save**.
+
 ## Building
 
 ```bash
