@@ -35,6 +35,11 @@ ParamSpec flt(const juce::String& id, const juce::String& name, const juce::Stri
 ParamSpec in(const juce::String& id, const juce::String& name, const juce::String& group, int lo, int hi, int def) {
     return {id, name, group, K::Int, static_cast<float>(lo), static_cast<float>(hi), static_cast<float>(def)};
 }
+ParamSpec nt(const juce::String& id, const juce::String& name, const juce::String& group, int def) {
+    ParamSpec s = in(id, name, group, 0, 127, def);
+    s.note = true;
+    return s;
+}
 ParamSpec ch(const juce::String& id, const juce::String& name, const juce::String& group, const juce::StringArray& c, int def, bool wide = false) {
     return {id, name, group, K::Choice, 0.0f, static_cast<float>(c.size() - 1), static_cast<float>(def), c, wide};
 }
@@ -46,8 +51,8 @@ void addCommon(std::vector<ParamSpec>& v, const juce::String& p, const juce::Str
     v.push_back(flt(p + "_velo", "Velo Sens", group, d.veloSens));
     v.push_back(in(p + "_bend", "Bend Range", group, 0, 12, d.bendRange));
     v.push_back(ch(p + "_channel", "Channel", group, channels(), d.channel));
-    v.push_back(in(p + "_min_note", "Min Note", group, 0, 127, d.minNote));
-    v.push_back(in(p + "_max_note", "Max Note", group, 0, 127, d.maxNote));
+    v.push_back(nt(p + "_min_note", "Min Note", group, d.minNote));
+    v.push_back(nt(p + "_max_note", "Max Note", group, d.maxNote));
     v.push_back(in(p + "_transpose", "Transpose", group, -24, 24, d.transpose));
     v.push_back(ch(p + "_arp", "Arp/Seq", group, kOnOff, d.arp ? 1 : 0));
     v.push_back(ch(p + "_send", "Send To", group, kSends, static_cast<int>(d.send)));
@@ -204,6 +209,29 @@ const ParamSpec* findSpec(const juce::String& id) {
     return i < 0 ? nullptr : &paramSpecs()[static_cast<std::size_t>(i)];
 }
 
+juce::String noteName(int note) {
+    return juce::MidiMessage::getMidiNoteName(juce::jlimit(0, 127, note), true, true, 4);
+}
+
+int noteFromText(const juce::String& text) {
+    const auto t = text.trim();
+    if (t.isEmpty()) return -1;
+    if (t.containsOnly("0123456789")) {
+        const int n = t.getIntValue();
+        return n <= 127 ? n : -1;
+    }
+    static const int kPitch[] = {9, 11, 0, 2, 4, 5, 7};  // A..G
+    const auto letter = juce::CharacterFunctions::toUpperCase(t[0]);
+    if (letter < 'A' || letter > 'G') return -1;
+    int pc = kPitch[letter - 'A'];
+    int i = 1;
+    for (; i < t.length() && (t[i] == '#' || t[i] == 'b'); ++i) pc += t[i] == '#' ? 1 : -1;
+    const auto octave = t.substring(i).trim();
+    if (octave.isEmpty() || !octave.trimCharactersAtStart("-").containsOnly("0123456789")) return -1;
+    const int n = (octave.getIntValue() + 1) * 12 + pc;
+    return n >= 0 && n <= 127 ? n : -1;
+}
+
 juce::AudioProcessorValueTreeState::ParameterLayout createLayout() {
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     for (const auto& s : paramSpecs()) {
@@ -217,9 +245,17 @@ juce::AudioProcessorValueTreeState::ParameterLayout createLayout() {
                 layout.add(std::make_unique<juce::AudioParameterFloat>(pid, name, juce::NormalisableRange<float>(s.min, s.max, 0.001f), s.def, attr));
                 break;
             }
-            case K::Int:
-                layout.add(std::make_unique<juce::AudioParameterInt>(pid, name, static_cast<int>(s.min), static_cast<int>(s.max), static_cast<int>(s.def)));
+            case K::Int: {
+                auto attr = juce::AudioParameterIntAttributes();
+                if (s.note)
+                    attr = attr.withStringFromValueFunction([](int x, int) { return noteName(x); })
+                               .withValueFromStringFunction([](const juce::String& t) {
+                                   const int n = noteFromText(t);
+                                   return n < 0 ? 60 : n;
+                               });
+                layout.add(std::make_unique<juce::AudioParameterInt>(pid, name, static_cast<int>(s.min), static_cast<int>(s.max), static_cast<int>(s.def), attr));
                 break;
+            }
             case K::Choice:
                 layout.add(std::make_unique<juce::AudioParameterChoice>(pid, name, s.choices, static_cast<int>(s.def)));
                 break;

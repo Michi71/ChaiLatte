@@ -145,6 +145,30 @@ TEST_CASE("every parameter group is on a page", "[plugin][editor]") {
 // Not run by default: renders every factory preset (a chord, 4 s held, 2 s
 // release) to WAV files in $CHAI_RENDER_DIR, for listening and level checks.
 //   CHAI_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"
+TEST_CASE("the note range shows and takes note names", "[plugin][params]") {
+    CHECK(chaiplug::noteName(60) == "C4");
+    CHECK(chaiplug::noteName(0) == "C-1");
+    CHECK(chaiplug::noteName(127) == "G9");
+    CHECK(chaiplug::noteName(42) == "F#2");
+    CHECK(chaiplug::noteFromText("C4") == 60);
+    CHECK(chaiplug::noteFromText(" f#2 ") == 42);
+    CHECK(chaiplug::noteFromText("Gb2") == 42);
+    CHECK(chaiplug::noteFromText("C-1") == 0);
+    CHECK(chaiplug::noteFromText("G9") == 127);
+    CHECK(chaiplug::noteFromText("64") == 64);
+    CHECK(chaiplug::noteFromText("G#9") == -1);
+    CHECK(chaiplug::noteFromText("H3") == -1);
+    CHECK(chaiplug::noteFromText("C") == -1);
+    CHECK(chaiplug::noteFromText("200") == -1);
+
+    ChaiLatteProcessor p;
+    auto* minNote = p.parameters().getParameter("sc_min_note");
+    REQUIRE(minNote != nullptr);
+    minNote->setValueNotifyingHost(minNote->convertTo0to1(42.0f));
+    CHECK(minNote->getCurrentValueAsText() == "F#2");
+    CHECK(minNote->convertFrom0to1(minNote->getValueForText("A3")) == 57.0f);
+}
+
 TEST_CASE("the keyboard greys out the keys a preset does not play", "[plugin][editor]") {
     ChaiLatteProcessor p;
     p.setCurrentProgram(p.bank().indexOf("Choir Ooh"));

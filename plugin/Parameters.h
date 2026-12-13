@@ -29,7 +29,14 @@ struct ParamSpec {
     // a setting of the setup, not of the sound (MPE): presets neither store
     // nor change it, Init leaves it alone; the session keeps it
     bool global = false;
+    // an Int that is a MIDI note: shown and typed as a name (C4 = 60)
+    bool note = false;
 };
+
+// MIDI note names with C4 = 60 ("C-1" .. "G9"); text is a name such as
+// "F#2", "Gb2" or "c4", or a note number. -1 if it is neither.
+juce::String noteName(int note);
+int noteFromText(const juce::String& text);
 
 const std::vector<ParamSpec>& paramSpecs();
 int indexOfSpec(const juce::String& id);  // -1 if unknown
