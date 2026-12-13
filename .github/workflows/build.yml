@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Michi71
+# Build, test and validate Chai Latte on macOS, Linux and Windows (as Kong
+# M100: Pamplejuce template, no signing), plus a check that the factory
+# presets match their generator. A tag v* makes a release.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_TYPE: Release
+  BUILD_DIR: Builds
+  DISPLAY: :0 # pluginval and the editor tests on Linux
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  SCCACHE_GHA_ENABLED: true
+  SCCACHE_CACHE_MULTIARCH: 1
+  # a cache outage compiles without the cache instead of failing the build
+  SCCACHE_IGNORE_SERVER_IO_ERROR: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Factory presets match their generator
+        run: |
+          python3 -I tools/presets/make_presets.py
+          git diff --exit-code assets/presets
+          test -z "$(git status --porcelain assets/presets)"
+
+  build:
+    name: ${{ matrix.name }}
+    needs: checks
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-22.04
+            pluginval-binary: ./pluginval
+            extra-flags: -G Ninja -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld
+          - name: macOS
+            os: macos-15
+            pluginval-binary: pluginval.app/Contents/MacOS/pluginval
+            extra-flags: -G Ninja -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          - name: Windows
+            # windows-2022 as in Kong M100: the VS 2026 image's STL wants a newer Clang than it ships.
+            os: windows-2022
+            pluginval-binary: ./pluginval.exe
+            extra-flags: -G Ninja -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl
+
+    steps:
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Set up Clang
+        if: runner.os == 'Linux'
+        uses: egor-tensin/setup-clang@v2
+
+      - name: Install JUCE's Linux deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libjack-jackd2-dev libx11-dev libxi-dev libxinerama-dev libxext-dev \
+            libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libglu1-mesa-dev xvfb ninja-build
+          sudo /usr/bin/Xvfb $DISPLAY &
+
+      - name: Install Ninja (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ninja
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Cache the build
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Configure
+        # LTO for releases, and always on Linux: link-time optimisation can
+        # change static initialisation order (seen in Kong M100 1.0.0), so the
+        # tests run on an LTO build on every push.
+        run: cmake -B ${{ env.BUILD_DIR }} -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DCHAI_LTO=${{ (startsWith(github.ref, 'refs/tags/v') || runner.os == 'Linux') && 'ON' || 'OFF' }} -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache ${{ matrix.extra-flags }} .
+
+      - name: Build
+        run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }}
+
+      - name: Test
+        working-directory: ${{ env.BUILD_DIR }}
+        run: ctest --output-on-failure
+
+      - name: Read in .env from CMake
+        run: |
+          cat .env
+          cat .env >> $GITHUB_ENV
+
+      - name: Paths
+        run: |
+          ARTIFACTS_PATH=${{ env.BUILD_DIR }}/${{ env.PROJECT_NAME }}_artefacts/${{ env.BUILD_TYPE }}
+          echo "ARTIFACTS_PATH=$ARTIFACTS_PATH" >> $GITHUB_ENV
+          echo "VST3_PATH=$ARTIFACTS_PATH/VST3/${{ env.PRODUCT_NAME }}.vst3" >> $GITHUB_ENV
+          echo "ARTIFACT_NAME=ChaiLatte-${{ env.VERSION }}-${{ runner.os }}" >> $GITHUB_ENV
+
+      - name: Pluginval
+        run: |
+          curl -fL --retry 5 --retry-all-errors --retry-delay 10 -O "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_${{ runner.os }}.zip"
+          7z x pluginval_${{ runner.os }}.zip
+          validate=(${{ matrix.pluginval-binary }} --strictness-level 10 --verbose --validate "${{ env.VST3_PATH }}")
+          # Linux: pluginval 1.0.4 itself crashes now and then while it unloads
+          # the plugin after all tests have passed; only that case is run again.
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            tools/ci/pluginval_unload_retry.sh "${validate[@]}"
+          else
+            "${validate[@]}"
+          fi
+
+      - name: Zip
+        working-directory: ${{ env.ARTIFACTS_PATH }}
+        # The licence, the third-party notices and every sample licence go with
+        # every binary (MIT needs the MuseScore_General notices with every copy,
+        # CC BY 4.0 the choir's credit).
+        run: |
+          cp "${{ github.workspace }}/LICENSE" LICENSE.txt
+          cp "${{ github.workspace }}/THIRD_PARTY.md" THIRD_PARTY.md
+          mkdir -p sample-licences
+          cp "${{ github.workspace }}/assets/samples/vsco_strings/LICENSE-CC0.txt" sample-licences/VSCO-LICENSE-CC0.txt
+          cp "${{ github.workspace }}/assets/samples/musescore_strings/LICENSE.md" sample-licences/MuseScore_General-LICENSE.md
+          cp "${{ github.workspace }}/assets/samples/epic_choir/LICENSE.md" sample-licences/Choir-LICENSE.md
+          7z a -tzip "${{ env.ARTIFACT_NAME }}.zip" "-xr!*.a" "-xr!*.lib" "-xr!*.pdb" .
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ env.ARTIFACTS_PATH }}/${{ env.ARTIFACT_NAME }}.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: [build]
+    permissions:
+      contents: write
+      id-token: write       # signs the build attestations (Sigstore)
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Checksums
+        run: |
+          mkdir dist
+          mv artifacts/*/*.zip dist/
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+      # Signed provenance: `gh attestation verify <zip> -R Michi71/ChaiLatte`
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
