@@ -1,0 +1,17 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Choir Aah",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.35,
+  "fx2_on": "On",
+  "sc_attack": 0.45,
+  "sc_instrument": "Choir Aah",
+  "sc_release": 0.55,
+  "sc_vibrato": 0.1,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

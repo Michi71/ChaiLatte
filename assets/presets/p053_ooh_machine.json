@@ -1,0 +1,21 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Ooh Machine",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.4,
+  "fx2_on": "On",
+  "sc_attack": 0.55,
+  "sc_ensemble": 0.4,
+  "sc_instrument": "Choir Ooh",
+  "sc_release": 0.6,
+  "sc_volume": 0.75,
+  "tx_attack": 0.68,
+  "tx_ensemble": 0.7,
+  "tx_release": 0.72,
+  "tx_variation": 1.0,
+  "tx_volume": 0.75
+ }
+}

@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michi71
 #include "FactorySamples.h"
 
+#include <ChoirData.h>
 #include <GmData.h>
 #include <VscoData.h>
 
@@ -32,6 +33,8 @@ struct Bank {
 const Bank kBanks[] = {
     {VscoData::namedResourceList, VscoData::originalFilenames, VscoData::namedResourceListSize, &VscoData::getNamedResource},
     {GmData::namedResourceList, GmData::originalFilenames, GmData::namedResourceListSize, &GmData::getNamedResource},
+    // new banks go last: the instruments keep their numbers in saved sessions
+    {ChoirData::namedResourceList, ChoirData::originalFilenames, ChoirData::namedResourceListSize, &ChoirData::getNamedResource},
 };
 
 struct Entry {

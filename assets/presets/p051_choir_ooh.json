@@ -1,0 +1,17 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Choir Ooh",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.35,
+  "fx2_on": "On",
+  "sc_attack": 0.5,
+  "sc_instrument": "Choir Ooh",
+  "sc_release": 0.6,
+  "sc_tone": 0.7,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

@@ -20,7 +20,7 @@ const char* kPageHelp[ChaiLatteEditor::kPages] = {
     "the amount, Depth how much the Mod Env shapes it.",
     "LINES is a small analog-style synth to layer with the strings: Shape morphs four voicings, Select picks saw "
     "or pulse. Raise Lines Part Volume to hear it.",
-    "SECTION plays sampled strings (VSCO 2 CE and MuseScore General). Expression lets the mod wheel swell the "
+    "SECTION plays sampled strings (VSCO 2 CE and MuseScore General) and a sampled choir (VocalSet). Expression lets the mod wheel swell the "
     "section; Ensemble sends it through the Texture's ensemble. Raise Section Part Volume to hear it.",
     "FX 1 is chorus, flanger, phaser, tremolo, drive or delay; FX 2 a reverb with shimmer. Each part's Send To "
     "picks FX 1 (then FX 2 in serial routing), FX 2 or Direct. MPE: each note has its own bend, pressure "
@@ -162,6 +162,8 @@ public:
         const std::pair<const char*, const char*> links[] = {
             {"VSCO 2 CE", "https://versilian-studios.com/vsco-community/"},
             {"MuseScore General", "https://musescore.org/en/handbook/3/soundfonts-and-sfz-files"},
+            {"epic-choir", "https://github.com/thepok/epic-choir"},
+            {"VocalSet", "https://doi.org/10.5281/zenodo.1442513"},
             {"JUCE", "https://juce.com"},
         };
         for (const auto& [text, url] : links) {
@@ -171,7 +173,7 @@ public:
             addAndMakeVisible(*b);
             links_.push_back(std::move(b));
         }
-        setSize(440, 380);
+        setSize(440, 430);
     }
 
     void paint(juce::Graphics& g) override {
@@ -194,11 +196,14 @@ public:
         paragraph(g, "Strings: VSCO 2 Community Edition by Versilian Studios / Sam Gossner (CC0 1.0). GM strings: "
                      "MuseScore_General.sf2 (MIT), FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
                   188, 50);
+        paragraph(g, "Choir: samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, via "
+                     "epic-choir by thepok (CC BY 4.0); mixed, looped and levelled for Chai Latte.",
+                  238, 50);
         paragraph(g, "Built with JUCE (AGPLv3), clap-juce-extensions and the CLAP SDK (MIT), the VST3 SDK (MIT) and "
                      "the Pamplejuce CMake helpers (MIT). Fonts: Roboto Condensed (Apache 2.0), Roboto Mono (OFL 1.1).",
-                  240, 50);
-        heading(g, "MIDI LEARN", 296);
-        paragraph(g, "Right click a knob or a choice box, choose MIDI learn and move a controller.", 312, 18);
+                  290, 50);
+        heading(g, "MIDI LEARN", 346);
+        paragraph(g, "Right click a knob or a choice box, choose MIDI learn and move a controller.", 362, 18);
     }
 
     void resized() override {

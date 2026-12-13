@@ -137,6 +137,15 @@ PRESETS = [
       send="Direct"), tx_volume=0.0, arp_mode="Seq", arp_division="1/16", seq_length=8,
       **{f"seq{k}_tr": t for k, t in zip(range(1, 9), [0, 0, 12, 0, 3, 0, 10, 12])},
       **{f"seq{k}_tie": "On" for k in (4,)}),
+
+    # ---- the sampled choir (epic-choir / VocalSet); new presets go last, so
+    # that the existing ones keep their program numbers
+    P("Choir Aah", "Section", REVERB, section("Choir Aah", attack=0.45, release=0.55, vibrato=0.1), tx_volume=0.0, fx2_mix=0.35),
+    P("Choir Ooh", "Section", REVERB, section("Choir Ooh", attack=0.5, release=0.6, tone=0.7), tx_volume=0.0, fx2_mix=0.35),
+    P("Strings + Choir", "Layer", PAD, REVERB, section("Choir Aah", volume=0.55, attack=0.5, release=0.55, ensemble=0.25),
+      tx_variation=0.1, tx_volume=0.6),
+    P("Ooh Machine", "Layer", SLOW, REVERB, section("Choir Ooh", volume=0.75, attack=0.55, release=0.6, ensemble=0.4),
+      tx_variation=1.0, tx_volume=0.75, tx_ensemble=0.7, fx2_mix=0.4),
 ]
 
 

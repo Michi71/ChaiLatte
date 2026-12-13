@@ -59,6 +59,32 @@ derivative work, is in
 
 Released under the MIT license.
 
+## Factory samples: epic-choir v1.0 / VocalSet (CC BY 4.0)
+
+`assets/samples/epic_choir/` holds 2 multisounds (Choir Aah, Choir Ooh; 34
+samples, about 17 MB, 16-bit mono) made with `tools/extract/choir_multisound.py`
+(job: `tools/extract/jobs/epic_choir.json`, which pins the SHA-256 of the four
+release zips). For each note, the soprano, alto, tenor and bass samples that
+cover it (dynamic mf) were mixed to mono, set to the same loudness, summed,
+looped with a baked equal-power crossfade and normalised. They are compiled
+into the plugin.
+
+> Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo
+> 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 — epic-choir by
+> thepok, CC BY 4.0, https://github.com/thepok/epic-choir
+
+- VocalSet: Wilkins, J., Prem Seetharaman, Alison Wahl, & Bryan Pardo
+  (2018). *VocalSet: A Singing Voice Dataset* (Version 1.2). Zenodo.
+  https://doi.org/10.5281/zenodo.1442513 — CC BY 4.0.
+- epic-choir v1.0 by thepok (a derived work of VocalSet: cut, pitch-shifted by
+  at most 2 semitones, sustains extended, placed in a simulated hall, summed
+  per note), https://github.com/thepok/epic-choir/releases/tag/v1.0 — CC BY 4.0.
+
+The samples in this folder were changed again (mixed across voice parts,
+looped, levelled). No endorsement by the VocalSet authors or by thepok is
+implied. Licence and notices: [assets/samples/epic_choir/LICENSE.md](assets/samples/epic_choir/LICENSE.md).
+The credit is also shown in the plugin's about box.
+
 ## Code shared with the sibling projects
 
 The sample reader (`engine/include/chai/sinc.h`, `sample.h`, `instrument.h`,

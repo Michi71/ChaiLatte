@@ -103,6 +103,13 @@ file(GLOB CHAI_GM_SAMPLES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/assets/samples/musescore_strings/manifest.json")
 juce_add_binary_data(ChaiLatteGm HEADER_NAME GmData.h NAMESPACE GmData SOURCES ${CHAI_GM_SAMPLES})
 set_target_properties(ChaiLatteGm PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+# The mixed choir from epic-choir / VocalSet (tools/extract/choir_multisound.py).
+file(GLOB CHAI_CHOIR_SAMPLES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/assets/samples/epic_choir/*.wav"
+    "${CMAKE_CURRENT_SOURCE_DIR}/assets/samples/epic_choir/*.sfz"
+    "${CMAKE_CURRENT_SOURCE_DIR}/assets/samples/epic_choir/manifest.json")
+juce_add_binary_data(ChaiLatteChoir HEADER_NAME ChoirData.h NAMESPACE ChoirData SOURCES ${CHAI_CHOIR_SAMPLES})
+set_target_properties(ChaiLatteChoir PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
 # The panel's fonts, so that it looks the same on every system (as Donald D500).
 file(GLOB CHAI_FONTS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/*.ttf")
@@ -133,6 +140,7 @@ target_link_libraries(SharedCode
     ChaiLattePresets
     ChaiLatteVsco
     ChaiLatteGm
+    ChaiLatteChoir
     ChaiLatteFonts
     juce_audio_utils
     juce_audio_processors

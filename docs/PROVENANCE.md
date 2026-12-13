@@ -31,11 +31,12 @@ this repository (`doc/` is ignored by git).
 |---|---|---|---|
 | `assets/samples/vsco_strings/` | VSCO 2 CE, git commit `440300901dfe9275fd84e0b7763af1f8443ae62e` | CC0 1.0 | `tools/extract/jobs/vsco_strings.json` (directories and file patterns) |
 | `assets/samples/musescore_strings/` | MuseScore_General.sf2 v0.2 | MIT | `tools/extract/jobs/musescore_strings.json` (SHA-256 `ee51d2c4…8b9bf3`) |
+| `assets/samples/epic_choir/` | epic-choir v1.0 release zips (S, A, T, B), derived from VocalSet 1.2 (`VocalSet11.zip`, md5 `0c093962…3b649b81` per epic-choir's SOURCE.json) | CC BY 4.0 | `tools/extract/jobs/epic_choir.json` (SHA-256 of all four zips) |
 
 Every audio file in a sample folder is listed in that folder's
 `manifest.json`; each SFZ names its source and licence in its header.
 
 ## Presets
 
-All 50 factory presets are written by `tools/presets/make_presets.py` from
+All 54 factory presets are written by `tools/presets/make_presets.py` from
 values chosen by ear; none is a copy of a preset of another instrument.

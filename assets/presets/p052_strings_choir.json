@@ -1,0 +1,20 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Strings + Choir",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.5,
+  "sc_ensemble": 0.25,
+  "sc_instrument": "Choir Aah",
+  "sc_release": 0.55,
+  "sc_volume": 0.55,
+  "tx_attack": 0.55,
+  "tx_release": 0.66,
+  "tx_variation": 0.1,
+  "tx_volume": 0.6
+ }
+}

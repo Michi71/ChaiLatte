@@ -1,0 +1,673 @@
+{
+ "multisounds": [
+  {
+   "id": "choir_aah",
+   "name": "Choir Aah",
+   "regions": 17
+  },
+  {
+   "id": "choir_ooh",
+   "name": "Choir Ooh",
+   "regions": 17
+  }
+ ],
+ "samples": [
+  {
+   "id": "choir_aah_046",
+   "file": "choir_aah_046.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_As2.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 87218,
+   "loop_end": 255744,
+   "loop_score": 0.491,
+   "parts": 1
+  },
+  {
+   "id": "choir_aah_048",
+   "file": "choir_aah_048.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_C3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_C3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 93644,
+   "loop_end": 255717,
+   "loop_score": 0.514,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_050",
+   "file": "choir_aah_050.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_D3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_D3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 74897,
+   "loop_end": 255768,
+   "loop_score": 0.514,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_052",
+   "file": "choir_aah_052.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_E3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_E3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 108515,
+   "loop_end": 255760,
+   "loop_score": 0.585,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_054",
+   "file": "choir_aah_054.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_Fs3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_Fs3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 97781,
+   "loop_end": 255771,
+   "loop_score": 0.58,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_056",
+   "file": "choir_aah_056.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_Gs3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_Gs3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 86161,
+   "loop_end": 255747,
+   "loop_score": 0.477,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_058",
+   "file": "choir_aah_058.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_As3.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_As3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_As3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 82734,
+   "loop_end": 255758,
+   "loop_score": 0.498,
+   "parts": 3
+  },
+  {
+   "id": "choir_aah_060",
+   "file": "choir_aah_060.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_C4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_C4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_C4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_C4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 105790,
+   "loop_end": 255769,
+   "loop_score": 0.499,
+   "parts": 4
+  },
+  {
+   "id": "choir_aah_062",
+   "file": "choir_aah_062.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_D4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_D4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_D4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_D4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 113006,
+   "loop_end": 255730,
+   "loop_score": 0.552,
+   "parts": 4
+  },
+  {
+   "id": "choir_aah_064",
+   "file": "choir_aah_064.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_E4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_E4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_E4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_ah_mf_E4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 112475,
+   "loop_end": 255760,
+   "loop_score": 0.529,
+   "parts": 4
+  },
+  {
+   "id": "choir_aah_066",
+   "file": "choir_aah_066.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_Fs4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_Fs4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_ah_mf_Fs4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 87574,
+   "loop_end": 255748,
+   "loop_score": 0.593,
+   "parts": 3
+  },
+  {
+   "id": "choir_aah_068",
+   "file": "choir_aah_068.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_Gs4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_Gs4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 82644,
+   "loop_end": 255719,
+   "loop_score": 0.569,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_070",
+   "file": "choir_aah_070.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_As4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_As4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 61437,
+   "loop_end": 255779,
+   "loop_score": 0.552,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_072",
+   "file": "choir_aah_072.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_C5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_C5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 122328,
+   "loop_end": 255707,
+   "loop_score": 0.631,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_074",
+   "file": "choir_aah_074.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_D5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_D5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 83159,
+   "loop_end": 255736,
+   "loop_score": 0.537,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_076",
+   "file": "choir_aah_076.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_E5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_ah_mf_E5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 85086,
+   "loop_end": 255734,
+   "loop_score": 0.624,
+   "parts": 2
+  },
+  {
+   "id": "choir_aah_078",
+   "file": "choir_aah_078.wav",
+   "multisound": "choir_aah",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_ah_mf_Fs5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 139783,
+   "loop_end": 255778,
+   "loop_score": 0.592,
+   "parts": 1
+  },
+  {
+   "id": "choir_ooh_046",
+   "file": "choir_ooh_046.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_As2.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 71734,
+   "loop_end": 255774,
+   "loop_score": 0.654,
+   "parts": 1
+  },
+  {
+   "id": "choir_ooh_048",
+   "file": "choir_ooh_048.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_C3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_C3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 124882,
+   "loop_end": 255750,
+   "loop_score": 0.555,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_050",
+   "file": "choir_ooh_050.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_D3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_D3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 124713,
+   "loop_end": 255699,
+   "loop_score": 0.626,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_052",
+   "file": "choir_ooh_052.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_E3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_E3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 107906,
+   "loop_end": 255770,
+   "loop_score": 0.665,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_054",
+   "file": "choir_ooh_054.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_Fs3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_Fs3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 94525,
+   "loop_end": 255774,
+   "loop_score": 0.546,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_056",
+   "file": "choir_ooh_056.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_Gs3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_Gs3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 46565,
+   "loop_end": 255697,
+   "loop_score": 0.677,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_058",
+   "file": "choir_ooh_058.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_As3.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_As3.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 114411,
+   "loop_end": 255765,
+   "loop_score": 0.633,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_060",
+   "file": "choir_ooh_060.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_C4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_C4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_C4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_C4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 95228,
+   "loop_end": 255764,
+   "loop_score": 0.69,
+   "parts": 4
+  },
+  {
+   "id": "choir_ooh_062",
+   "file": "choir_ooh_062.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_D4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_D4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_D4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_D4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 48058,
+   "loop_end": 255774,
+   "loop_score": 0.619,
+   "parts": 4
+  },
+  {
+   "id": "choir_ooh_064",
+   "file": "choir_ooh_064.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_E4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_E4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_E4.wav",
+     "epic-choir-v1.0-B.zip:samples/B/B_oo_mf_E4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 112212,
+   "loop_end": 255771,
+   "loop_score": 0.629,
+   "parts": 4
+  },
+  {
+   "id": "choir_ooh_066",
+   "file": "choir_ooh_066.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_Fs4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_Fs4.wav",
+     "epic-choir-v1.0-T.zip:samples/T/T_oo_mf_Fs4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 102176,
+   "loop_end": 255674,
+   "loop_score": 0.724,
+   "parts": 3
+  },
+  {
+   "id": "choir_ooh_068",
+   "file": "choir_ooh_068.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_Gs4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_Gs4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 113797,
+   "loop_end": 255753,
+   "loop_score": 0.66,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_070",
+   "file": "choir_ooh_070.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_As4.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_As4.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 58619,
+   "loop_end": 255707,
+   "loop_score": 0.738,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_072",
+   "file": "choir_ooh_072.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_C5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_C5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 117407,
+   "loop_end": 255714,
+   "loop_score": 0.706,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_074",
+   "file": "choir_ooh_074.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_D5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_D5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 111669,
+   "loop_end": 255769,
+   "loop_score": 0.734,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_076",
+   "file": "choir_ooh_076.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_E5.wav",
+     "epic-choir-v1.0-A.zip:samples/A/A_oo_mf_E5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 64276,
+   "loop_end": 255720,
+   "loop_score": 0.669,
+   "parts": 2
+  },
+  {
+   "id": "choir_ooh_078",
+   "file": "choir_ooh_078.wav",
+   "multisound": "choir_ooh",
+   "source": {
+    "collection": "epic-choir v1.0",
+    "files": [
+     "epic-choir-v1.0-S.zip:samples/S/S_oo_mf_Fs5.wav"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 -- epic-choir by thepok (https://github.com/thepok/epic-choir), CC BY 4.0; mixed, looped and levelled for Chai Latte",
+    "url": "https://github.com/thepok/epic-choir/releases/tag/v1.0"
+   },
+   "loop_start": 53016,
+   "loop_end": 255747,
+   "loop_score": 0.734,
+   "parts": 1
+  }
+ ]
+}
