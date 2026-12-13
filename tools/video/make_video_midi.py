@@ -9,7 +9,8 @@ Writes three files next to OUT.mid:
                        ("seconds id value": "preset" takes a preset's name,
                        "page" a number, "gain" the level in dB of what
                        follows; every other id is a parameter)
-  OUT.cues.json        captions, the controls to mark, the end card
+  OUT.cues.json        captions, the controls to mark, where the scenes
+                       change (the pictures cross-fade there), the end card
 
   make_video_midi.py video/score.mid
 """
@@ -84,9 +85,12 @@ VERSE = [[38, 50, 57, 62, 65, 69], [34, 46, 53, 57, 62, 65], [41, 53, 57, 60, 65
 CHORUS = [[43, 55, 58, 62, 65, 70], [34, 46, 53, 58, 62, 65], [38, 50, 57, 62, 65, 69], [33, 45, 57, 61, 64, 69]]
 
 
-def chords(s: Score, t: float, voicings, length: float = 2.4, vel: int = 84) -> None:
+def chords(s: Score, t: float, voicings, length: float = 2.4, vel: int = 84, hold: float = 0.7) -> None:
+    """One chord after another; the last is held `hold` seconds longer, up to
+    the next scene, so that it rings out under it (the sound of every scene
+    plays on into the next)."""
     for k, notes in enumerate(voicings):
-        s.chord(t + 0.25 + k * length, length - 0.1, notes, vel)
+        s.chord(t + 0.25 + k * length, length - 0.1 + (hold if k + 1 == len(voicings) else 0.0), notes, vel)
 
 
 def main(argv: list[str]) -> int:
@@ -98,8 +102,8 @@ def main(argv: list[str]) -> int:
     t = 0.3
     s.preset(t, "Chai Strings", TEXTURE, -3.0)
     s.set(t + 0.05, "tx_variation", 0.0)
-    chords(s, t, VERSE, 2.5)
-    s.chord(t + 0.25 + 4 * 2.5, 0.9, [38, 50, 57, 62, 65, 69, 74], 80)
+    chords(s, t, VERSE, 2.5, hold=0.0)
+    s.chord(t + 0.25 + 4 * 2.5, 0.95, [38, 50, 57, 62, 65, 69, 74], 80)
     s.ramp(t + 4.2, t + 8.4, "tx_variation", 0.0, 0.6)
     s.caption(3.3, 11.0, "A string machine of three parts",
               "Texture, Lines and Section: divide-down strings, a polysynth, sampled strings and choir")
@@ -132,7 +136,7 @@ def main(argv: list[str]) -> int:
     line = [(0, 69, 1.0), (1, 72, 0.5), (1.5, 74, 1.5), (3, 72, 0.5), (3.5, 70, 0.5), (4, 69, 2.0), (6, 65, 1.0),
             (7, 67, 0.5), (7.5, 69, 2.0), (9.5, 62, 1.5)]
     for beat, pitch, beats in line:
-        s.note(t + 0.3 + beat * 0.9, beats * 0.9 + 0.05, pitch, 92)
+        s.note(t + 0.3 + beat * 0.9, beats * 0.9 + (0.2 if beat == line[-1][0] else 0.05), pitch, 92)
     s.ramp(t + 4.0, t + 7.5, "ln_vibrato", 0.2, 0.8)
     s.highlight("ln_glide_time", t + 0.8, t + 3.6)
     s.caption(t + 0.3, t + 10.0, "Lines",
@@ -149,7 +153,7 @@ def main(argv: list[str]) -> int:
 
     # 6. The step sequencer, in tempo, from held chords.
     t = 53.5
-    s.preset(t, "Seq Pulse Strings", ARP, 1.5)
+    s.preset(t, "Seq Pulse Strings", ARP, -1.0)
     chords(s, t, CHORUS, 2.4, 86)
     s.highlight("graph:Steps", t + 0.8, t + 9.4)
     s.caption(t + 0.3, t + 10.0, "Arpeggiator and step sequencer",
@@ -157,7 +161,7 @@ def main(argv: list[str]) -> int:
 
     # 7. A layer of all three parts; the reverb opens.
     t = 64.0
-    s.preset(t, "Machine + Orchestra", FX, -1.0)
+    s.preset(t, "Machine + Orchestra", FX, -2.5)
     s.set(t + 0.05, "fx2_mix", 0.15)
     chords(s, t, VERSE, 2.3, 92)
     s.chord(t + 0.25 + 4 * 2.3, 1.8, [38, 50, 57, 62, 65, 69, 74], 96)
@@ -172,8 +176,9 @@ def main(argv: list[str]) -> int:
         f.write("# seconds id value (written by tools/video/make_video_midi.py)\n")
         for sec, pid, value in sorted(s.automation, key=lambda a: a[0]):
             f.write(f"{sec:.4f} {pid} {value}\n")
+    scenes = sorted(sec for sec, pid, _ in s.automation if pid == "preset")
     cues = {"fps": FPS, "length": end + 3.0, "end_card": end - 0.6,
-            "captions": s.captions, "highlights": s.highlights}
+            "captions": s.captions, "highlights": s.highlights, "scenes": scenes}
     Path(f"{stem}.cues.json").write_text(json.dumps(cues, indent=1) + "\n")
     print(f"wrote {out}, {stem}.automation.txt, {stem}.cues.json: {end + 3.0:.1f} s")
     return 0

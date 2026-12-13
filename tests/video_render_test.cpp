@@ -3,7 +3,11 @@
 //
 // The feature video's sound and pictures, as in Kong M100: a MIDI file
 // played through the plugin, the editor drawn once per video frame. Rendered
-// offline, so sound and pictures are in step by construction. Hidden; run it as
+// offline, so sound and pictures are in step by construction. The sound of
+// every scene (from one "preset" to the next) comes from an instance of its
+// own that plays on for a few seconds into the next scene: its last notes and
+// its reverb ring out instead of stopping where the next preset is loaded.
+// Hidden; run it as
 //
 //   CHAI_VIDEO_MIDI=video/score.mid CHAI_VIDEO_AUTOMATION=video/score.automation.txt \
 //       CHAI_VIDEO_DIR=video/frames Builds/Tests "[.video]"
@@ -44,6 +48,8 @@ struct Point {
     juce::String id;
     juce::String value;
 };
+
+constexpr double kTail = 5.0, kTailFade = 1.5;  // seconds a scene sounds on into the next one, the last of them fading
 
 std::vector<Point> readAutomation(const juce::File& file) {
     std::vector<Point> points;
@@ -125,52 +131,96 @@ TEST_CASE("render a MIDI file as sound and pictures of the editor", "[.video]") 
         REQUIRE(dir.getChildFile("controls.txt").replaceWithText(text));
     }
 
-    float gain = 1.0f;
-    const auto apply = [&](const Point& p) {
-        INFO("automation " << p.id << " " << p.value);
-        if (p.id == "gain") {
-            gain = juce::Decibels::decibelsToGain(p.value.getFloatValue());
-        } else if (p.id == "page") {
-            editor->showPage(static_cast<ChaiLatteEditor::Page>(
-                juce::jlimit(0, ChaiLatteEditor::kPages - 1, juce::roundToInt(p.value.getDoubleValue()))));
-        } else if (p.id == "preset") {
-            const int index = proc.bank().indexOf(p.value);
+    const double length = seq.getEndTime() + 3.0;
+    const int frames = static_cast<int>(std::ceil(length * fps));
+    const int total = frames * perFrame;
+
+    // A point of the automation on a processor (and, with an editor, on the page it shows).
+    const auto apply = [&](ChaiLatteProcessor& p, ChaiLatteEditor* ed, float& gain, const Point& pt) {
+        INFO("automation " << pt.id << " " << pt.value);
+        if (pt.id == "gain") {
+            gain = juce::Decibels::decibelsToGain(pt.value.getFloatValue());
+        } else if (pt.id == "page") {
+            if (ed != nullptr)
+                ed->showPage(static_cast<ChaiLatteEditor::Page>(
+                    juce::jlimit(0, ChaiLatteEditor::kPages - 1, juce::roundToInt(pt.value.getDoubleValue()))));
+        } else if (pt.id == "preset") {
+            const int index = p.bank().indexOf(pt.value);
             REQUIRE(index >= 0);
-            proc.setCurrentProgram(index);
+            p.setCurrentProgram(index);
         } else {
-            auto* param = proc.parameters().getParameter(p.id);
+            auto* param = p.parameters().getParameter(pt.id);
             REQUIRE(param != nullptr);
             // a control that moves must be on the page shown, or the video marks a place where nothing happens
-            REQUIRE(editor->showsParameter(p.id));
-            param->setValueNotifyingHost(param->convertTo0to1(p.value.getFloatValue()));
+            if (ed != nullptr) REQUIRE(ed->showsParameter(pt.id));
+            param->setValueNotifyingHost(param->convertTo0to1(pt.value.getFloatValue()));
         }
     };
 
-    const double length = seq.getEndTime() + 3.0;
-    const int frames = static_cast<int>(std::ceil(length * fps));
-    juce::AudioBuffer<float> audio(2, frames * perFrame);
+    // The sound: scene by scene, each on its own instance, summed.
+    std::vector<double> starts;
+    for (const auto& pt : automation)
+        if (pt.id == "preset") starts.push_back(pt.seconds);
+    if (starts.empty() || starts.front() > 0.0) starts.insert(starts.begin(), 0.0);
+    juce::AudioBuffer<float> audio(2, total);
     audio.clear();
-    int next = 0;
-    std::size_t nextPoint = 0;
-    for (int f = 0; f < frames; ++f) {
-        const int from = f * perFrame, to = from + perFrame;
-        // Automation up to the end of this frame, then the MIDI of the frame.
-        while (nextPoint < automation.size() && automation[nextPoint].seconds * rate < to) apply(automation[nextPoint++]);
-        juce::AudioBuffer<float> block(2, perFrame);
-        block.clear();
-        juce::MidiBuffer midi;
-        for (; next < seq.getNumEvents(); ++next) {
-            const auto& m = seq.getEventPointer(next)->message;
-            const int at = static_cast<int>(m.getTimeStamp() * rate);
-            if (at >= to) break;
-            if (m.isMetaEvent()) continue;
-            midi.addEvent(m, std::max(0, at - from));
+    for (std::size_t s = 0; s < starts.size(); ++s) {
+        const bool last = s + 1 == starts.size();
+        const double t0 = starts[s], t1 = last ? length + 1.0 : starts[s + 1];
+        const int stop = last ? total : std::min(total, static_cast<int>((t1 + kTail) * rate) / perFrame * perFrame);
+        const int fadeFrom = stop - static_cast<int>(kTailFade * rate);
+        ChaiLatteProcessor sp;
+        sp.setPlayConfigDetails(0, 2, rate, perFrame);
+        sp.prepareToPlay(rate, perFrame);
+        float gain = 1.0f;
+        std::size_t np = 0;
+        int ev = 0;
+        for (int from = static_cast<int>(t0 * rate) / perFrame * perFrame; from < stop; from += perFrame) {
+            const int to = from + perFrame;
+            for (; np < automation.size() && automation[np].seconds * rate < to; ++np)
+                if (automation[np].seconds >= t0 && automation[np].seconds < t1) apply(sp, nullptr, gain, automation[np]);
+            juce::AudioBuffer<float> block(2, perFrame);
+            block.clear();
+            juce::MidiBuffer midi;
+            for (; ev < seq.getNumEvents(); ++ev) {
+                const auto& m = seq.getEventPointer(ev)->message;
+                const int at = static_cast<int>(m.getTimeStamp() * rate);
+                if (at >= to) break;
+                if (m.isMetaEvent()) continue;
+                // the scene's notes start in it; every note-off goes through, so none hangs
+                if (m.isNoteOn() && (m.getTimeStamp() < t0 || m.getTimeStamp() >= t1)) continue;
+                midi.addEvent(m, std::max(0, at - from));
+            }
+            sp.processBlock(block, midi);
+            for (int i = 0; i < perFrame; ++i) {
+                float g = gain;
+                if (!last && from + i >= fadeFrom) g *= static_cast<float>(stop - from - i) / static_cast<float>(stop - fadeFrom);
+                for (int ch = 0; ch < 2; ++ch) audio.addSample(ch, from + i, block.getSample(ch, i) * g);
+            }
         }
-        proc.processBlock(block, midi);
-        block.applyGain(gain);
-        for (int ch = 0; ch < 2; ++ch) audio.copyFrom(ch, from, block, ch, 0, perFrame);
+        sp.releaseResources();
+    }
 
-        if (pictures) {
+    // The pictures: one instance with the editor follows the whole score.
+    if (pictures) {
+        float unused = 1.0f;
+        int next = 0;
+        std::size_t nextPoint = 0;
+        for (int f = 0; f < frames; ++f) {
+            const int from = f * perFrame, to = from + perFrame;
+            while (nextPoint < automation.size() && automation[nextPoint].seconds * rate < to)
+                apply(proc, editor, unused, automation[nextPoint++]);
+            juce::AudioBuffer<float> block(2, perFrame);
+            block.clear();
+            juce::MidiBuffer midi;
+            for (; next < seq.getNumEvents(); ++next) {
+                const auto& m = seq.getEventPointer(next)->message;
+                const int at = static_cast<int>(m.getTimeStamp() * rate);
+                if (at >= to) break;
+                if (m.isMetaEvent()) continue;
+                midi.addEvent(m, std::max(0, at - from));
+            }
+            proc.processBlock(block, midi);  // the keys, the LCD and the sequencer's step follow it
             juce::MessageManager::getInstance()->runDispatchLoopUntil(5);  // the controls follow their parameters
             editor->refreshNow();                                          // graphs, LCD, keys
             const auto image = editor->createComponentSnapshot(editor->getLocalBounds(), true, scale);

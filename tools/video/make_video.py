@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1920, 1080
 TOP = 20                      # the editor's place: centred, the band below it holds the captions
 FLY = 3.0                     # seconds the editor takes to arrive
+BLEND = 0.4                   # seconds a new scene's editor takes to fade in over the last one
 ACCENT = (0xD9, 0x8F, 0x52)   # plugin/Theme.h, theme::accent (cinnamon)
 TEAL = (0x9C, 0xBF, 0x8E)     # theme::accent2 (cardamom), as the second tone
 TEXT = (0xEF, 0xE6, 0xDA)
@@ -141,6 +142,10 @@ def main(frames_dir, cues_path, out_path, only=None):
         if n < first or n > last:
             continue
         editor = Image.open(files[n]).convert("RGB")
+        for start in cues.get("scenes", []):  # a new scene fades in over the last picture of the one before
+            if FLY < start <= t < start + BLEND:
+                before = max(0, round(start * fps) - 1)
+                editor = Image.blend(Image.open(files[before]).convert("RGB"), editor, smooth((t - start) / BLEND))
         if t < FLY:
             u = t / FLY
             e = smooth(u) ** 1.3  # far away for a while, then it comes close and settles
