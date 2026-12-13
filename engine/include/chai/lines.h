@@ -35,16 +35,18 @@ public:
         held_ = 0;
     }
     void setParams(const LinesParams& p) noexcept { p_ = p; }
+    void setExpression(const ExpressionSource& e) noexcept { expr_ = e; }
     void setControllers(float modWheel, float bendSemis) noexcept {
         mw_ = modWheel;
         bend_ = bendSemis;
     }
 
-    void noteOn(int note, float vel) noexcept {
+    // tag: the MPE member channel of the note (0: none).
+    void noteOn(int note, float vel, int tag = 0) noexcept {
         if (p_.mode == LinesMode::Poly) {
             Voice* v = nullptr;
             for (auto& x : voices_)
-                if (x.env.active() && x.note == note) v = &x;
+                if (x.env.active() && x.note == note && x.tag == tag) v = &x;
             if (!v)
                 for (auto& x : voices_)
                     if (!x.env.active()) { v = &x; break; }
@@ -55,6 +57,7 @@ public:
                     if (age < best) { best = age; v = &x; }
                 }
             }
+            v->tag = tag;
             start(*v, note, vel, false);
             return;
         }
@@ -62,13 +65,14 @@ public:
         push(note);
         Voice& v = voices_[0];
         const bool legato = v.env.active() && !v.env.released() && held_ > 1;
+        v.tag = tag;
         start(v, note, vel, legato);
     }
 
-    void noteOff(int note) noexcept {
+    void noteOff(int note, int tag = 0) noexcept {
         if (p_.mode == LinesMode::Poly) {
             for (auto& v : voices_)
-                if (v.note == note && v.env.active()) v.env.gate(false);
+                if (v.note == note && v.tag == tag && v.env.active()) v.env.gate(false);
             return;
         }
         remove(note);
@@ -112,7 +116,7 @@ public:
 
 private:
     struct Voice {
-        int note = 60;
+        int note = 60, tag = 0;
         float vel = 1.0f, gain = 1.0f;
         unsigned order = 0;
         Adsr env;
@@ -123,6 +127,8 @@ private:
         double glideK = 1.0;
         float width = 0.5f, osc2 = 0.5f, subLevel = 0.0f, drive = 1.0f;
         float pwmPhase = 0.0f;
+        VoiceExpression ex;
+        bool exStart = true;
     };
 
     struct Voicing {
@@ -135,6 +141,7 @@ private:
         v.note = note;
         v.vel = vel;
         v.order = counter_++;
+        v.exStart = true;
         if (!v.env.active()) {
             v.filter.reset();
             v.p1 = 0.0;
@@ -178,7 +185,10 @@ private:
             else v.env.set(attack, decay, 0.0, decay);
             if (!v.env.active()) continue;
             v.pitch += (v.note - v.pitch) * v.glideK;
-            const double note = v.pitch + oct + bend_ + vib;
+            followExpression(v.ex, expr_.of(v.tag), v.exStart, m, rate_);
+            v.exStart = false;
+            const VoiceExpression& ex = v.ex;
+            const double note = v.pitch + oct + bend_ + vib + ex.bend;
             const double hz = noteHz(note);
             v.dt1 = std::min(0.45, hz / rate_);
             v.dt2 = std::min(0.45, hz * std::exp2(det / 1200.0) / rate_);
@@ -187,8 +197,8 @@ private:
             v.osc2 = osc2;
             v.subLevel = sub;
             v.drive = drive;
-            v.gain = (1.0f - p_.common.veloSens * (1.0f - v.vel)) * 0.7f;
-            v.filter.set(std::min(18000.0, hz * cutMul * (0.7 + 0.6 * v.vel)), res, rate_);
+            v.gain = (1.0f - p_.common.veloSens * (1.0f - v.vel)) * 0.7f * ex.level;
+            v.filter.set(std::min(18000.0, hz * cutMul * (0.7 + 0.6 * v.vel) * std::exp2(3.0 * ex.bright)), res, rate_);
         }
     }
 
@@ -229,6 +239,7 @@ private:
     double rate_ = 48000.0;
     LinesParams p_;
     float mw_ = 0.0f, bend_ = 0.0f, panL_ = 1.0f, panR_ = 1.0f;
+    ExpressionSource expr_;
     std::array<Voice, kVoices> voices_{};
     std::array<int, 16> stack_{};
     int held_ = 0;

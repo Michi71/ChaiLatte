@@ -26,6 +26,9 @@ struct ParamSpec {
     juce::StringArray choices = {};
     // a choice list long enough to need two cells on the panel
     bool wide = false;
+    // a setting of the setup, not of the sound (MPE): presets neither store
+    // nor change it, Init leaves it alone; the session keeps it
+    bool global = false;
 };
 
 const std::vector<ParamSpec>& paramSpecs();

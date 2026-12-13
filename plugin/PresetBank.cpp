@@ -106,6 +106,7 @@ juce::String PresetBank::toJson(const juce::String& name, const juce::String& ca
     const auto& specs = paramSpecs();
     for (std::size_t i = 0; i < specs.size() && i < values.size(); ++i) {
         const auto& s = specs[i];
+        if (s.global) continue;  // the setup, not the sound
         if (s.kind == ParamSpec::Kind::Choice)
             vals->setProperty(s.id, s.choices[juce::jlimit(0, s.choices.size() - 1, juce::roundToInt(values[i]))]);
         else if (s.kind == ParamSpec::Kind::Int)

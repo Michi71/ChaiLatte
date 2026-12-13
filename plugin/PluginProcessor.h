@@ -72,6 +72,7 @@ public:
 
     // Plain value of a parameter (choices as index), and setting one.
     float value(const juce::String& id) const;
+    const chai::Engine& engine() const noexcept { return engine_; }
     void setValue(int specIndex, float plain);
 
     // The on-screen keyboard's notes are merged into the MIDI input.

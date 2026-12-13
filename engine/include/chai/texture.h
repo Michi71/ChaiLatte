@@ -73,16 +73,18 @@ public:
     }
 
     void setParams(const TextureParams& p) noexcept { p_ = p; }
+    void setExpression(const ExpressionSource& e) noexcept { expr_ = e; }
     void setControllers(float modWheel, float aftertouch, float bendSemis) noexcept {
         mw_ = modWheel;
         at_ = aftertouch;
         bend_ = bendSemis;
     }
 
-    void noteOn(int note, float velocity) noexcept {
+    // tag: the MPE member channel of the note (0: none), see ExpressionSource.
+    void noteOn(int note, float velocity, int tag = 0) noexcept {
         Voice* v = nullptr;
         for (auto& x : voices_)
-            if (x.amp.active() && x.note == note && !x.amp.released()) v = &x;
+            if (x.amp.active() && x.note == note && x.tag == tag && !x.amp.released()) v = &x;
         if (!v)
             for (auto& x : voices_)
                 if (!x.amp.active()) { v = &x; break; }
@@ -98,8 +100,13 @@ public:
         v->vel = velocity;
         v->order = counter_++;
         v->type = p_.type;
+        v->tag = tag;
+        v->exStart = true;
         if (fresh) {
             v->phase = 0.0;
+            v->lp.fill(0.0f);
+            // a voice of its own (MPE) starts where the shared master stands
+            v->cnt = divider_.phase(note % 12, 0) * DividerBank::kWrap;
             v->filter.reset();
             v->brass.reset();
             v->mod.reset();
@@ -111,9 +118,9 @@ public:
         v->swell.gate(true);
     }
 
-    void noteOff(int note) noexcept {
+    void noteOff(int note, int tag = 0) noexcept {
         for (auto& v : voices_)
-            if (v.note == note && v.amp.active() && !v.amp.released()) {
+            if (v.note == note && v.tag == tag && v.amp.active() && !v.amp.released()) {
                 v.amp.gate(false);
                 v.mod.gate(false);
                 v.swell.gate(false);
@@ -144,10 +151,18 @@ public:
 
 private:
     struct Voice {
-        int note = 60, type = 0;
+        int note = 60, type = 0, tag = 0;
         float vel = 1.0f;
         unsigned order = 0;
         Adsr amp, mod, swell;
+        // strings with a pitch of their own (MPE): a master just for this voice,
+        // divided like the shared ones, and a darkening low-pass per registration
+        bool own = false;
+        double cnt = 0.0, cinc = 0.0;
+        std::array<float, 6> lp{};
+        float lpG = 1.0f;
+        VoiceExpression ex;
+        bool exStart = true;
         double phase = 0.0;
         Zdf filter, brass;
         FmVoice fm;
@@ -158,15 +173,16 @@ private:
     };
 
     void control(int m) noexcept {
-        const float aniAmt = p_.animate * modByScale(p_.aniBy, mw_, at_);
         aniLfo_.setWave(static_cast<LfoWave>(std::clamp(p_.aniWave, 0, 4)));
         aniLfo_.setRate(lfoHz(p_.aniSpeed), rate_);
-        const float ani = aniLfo_.advance(m) * aniAmt;
+        const float aniRaw = aniLfo_.advance(m) * p_.animate;
+        const float ani = aniRaw * modByScale(p_.aniBy, mw_, at_);
         vibLfo_.setRate(lfoHz(p_.vibSpeed), rate_);
-        const float vib = vibLfo_.advance(m) * p_.vibDepth * 0.6f * modByScale(p_.vibBy, mw_, at_);
+        const float vibRaw = vibLfo_.advance(m) * p_.vibDepth * 0.6f;
+        const float vib = vibRaw * modByScale(p_.vibBy, mw_, at_);
         cutLfo_.setWave(static_cast<LfoWave>(std::clamp(p_.cutWave, 0, 4)));
         cutLfo_.setRate(lfoHz(p_.cutSpeed), rate_);
-        const float cut = cutLfo_.advance(m) * p_.cutDepth * modByScale(p_.cutBy, mw_, at_);
+        const float cutRaw = cutLfo_.advance(m) * p_.cutDepth;
         driftLfo_.setRate(0.07, rate_);
         const float drift = driftLfo_.advance(m);
 
@@ -175,6 +191,7 @@ private:
         std::array<float, 12> d{};
         for (std::size_t i = 0; i < 12; ++i) d[i] = drift_[i] * (0.6f + 0.4f * drift);
         divider_.set(semis + p_.pitch, 440.0, &d);
+        const std::array<float, 12>& d0 = d;
         const RegMix mix = regMix(p_.variation + 0.5 * ani);
         std::array<float, 6> w{};
         w[static_cast<std::size_t>(mix.a)] = mix.wa;
@@ -188,26 +205,45 @@ private:
             v.amp.set(envSeconds(p_.attack), envSeconds(p_.decay), p_.sustain, envSeconds(p_.release));
             v.mod.set(envSeconds(p_.modAttack), envSeconds(p_.modDecay), p_.modSustain, envSeconds(p_.modRelease));
             if (!v.amp.active()) continue;
-            v.gain = 1.0f - p_.common.veloSens * (1.0f - v.vel);
-            const double note = v.note + p_.pitch + semis;
+            // the note's own expression (MPE): its pressure stands in for aftertouch
+            followExpression(v.ex, expr_.of(v.tag), v.exStart, m, rate_);
+            v.exStart = false;
+            const VoiceExpression& ex = v.ex;
+            const float at = std::max(at_, ex.pressure);
+            const float vAni = aniRaw * modByScale(p_.aniBy, mw_, at);
+            const float vVib = vibRaw * modByScale(p_.vibBy, mw_, at);
+            const float cut = cutRaw * modByScale(p_.cutBy, mw_, at);
+            v.gain = (1.0f - p_.common.veloSens * (1.0f - v.vel)) * ex.level;
+            const double vSemis = bend_ + vVib + ex.bend;
+            const double note = v.note + p_.pitch + vSemis;
             const double hz = noteHz(note);
             if (isWavetable(v.type)) {
                 v.inc = hz / rate_;
                 v.level = Wavetables::levelFor(hz, rate_);
                 const double env = v.mod.value();
-                const double target = std::clamp(p_.variation + p_.depth * env + 0.5 * ani, 0.0, 1.0);
+                const double target = std::clamp(p_.variation + p_.depth * env + 0.5 * vAni, 0.0, 1.0);
                 v.posInc = (target - v.pos) / m;
                 const double fc = cutoffHz(p_.cutoff) *
-                                  std::exp2(p_.filterEnv * env * 7.0 + cut * 2.5 + 0.5 * (v.note - 60) / 12.0);
+                                  std::exp2(p_.filterEnv * env * 7.0 + cut * 2.5 + 0.5 * (v.note - 60) / 12.0 + 3.0 * ex.bright);
                 v.filter.set(fc, p_.resonance, rate_);
             } else if (isFm(v.type)) {
                 const float env = static_cast<float>(v.mod.value());
                 const float scale = (0.15f + 1.85f * p_.variation) * (1.0f - p_.depth + p_.depth * env) *
-                                    std::max(0.0f, 1.0f + 0.8f * ani) * (0.6f + 0.4f * v.vel);
+                                    std::max(0.0f, 1.0f + 0.8f * vAni) * (0.6f + 0.4f * v.vel) * std::exp2(1.5f * ex.bright);
                 v.fm.control(hz, scale, p_.feedback, v.note, m);
             } else {
                 const double sw = v.swell.value();
-                v.brass.set(std::min(18000.0, noteHz(v.note) * (1.3 + 11.0 * sw)), 0.15, rate_);
+                v.brass.set(std::min(18000.0, noteHz(v.note + static_cast<double>(ex.bend)) * (1.3 + 11.0 * sw)), 0.15, rate_);
+                v.own = v.tag > 0 && expr_.mpe && expr_.mpe->on;
+                if (v.own) {
+                    const int pc = v.note % 12;
+                    const double dc = d0[static_cast<std::size_t>(pc)] / 100.0;
+                    v.cinc = noteHz(DividerBank::kTopOctave * 12 + pc + vSemis + p_.pitch + dc) / rate_;
+                }
+                // slide below the middle darkens the note; above it stays open
+                v.lpG = ex.bright < 0.0f
+                            ? static_cast<float>(1.0 - std::exp(-kTwoPi * 18000.0 * std::exp2(7.0 * ex.bright) / rate_))
+                            : 1.0f;
             }
         }
     }
@@ -229,7 +265,15 @@ private:
                 for (int i = 0; i < m; ++i) {
                     float saw[3], sq[3];
                     for (int f = 0; f < 3; ++f) {
-                        const double ph = divider_.phase(pc, k[f], i), dt = divider_.increment(pc, k[f]);
+                        double ph, dt;
+                        if (v.own) {
+                            const double x = std::ldexp(v.cnt + v.cinc * i, -k[f]);
+                            ph = x - std::floor(x);
+                            dt = std::ldexp(v.cinc, -k[f]);
+                        } else {
+                            ph = divider_.phase(pc, k[f], i);
+                            dt = divider_.increment(pc, k[f]);
+                        }
                         saw[f] = sawBlep(ph, dt);
                         sq[f] = pulseBlep(ph, dt, 0.5);
                     }
@@ -242,8 +286,13 @@ private:
                         float s = 0.0f;
                         for (int f = 0; f < 3; ++f) s += reg.saw[f] * saw[f] + reg.sq[f] * sq[f];
                         if (reg.brass) s = v.brass.process(s).low;
+                        if (v.lpG < 1.0f) s = v.lp[r] += v.lpG * (s - v.lp[r]);
                         bus_[r][static_cast<std::size_t>(i)] += s * w[r] * a;
                     }
+                }
+                if (v.own) {
+                    v.cnt += v.cinc * m;
+                    v.cnt -= DividerBank::kWrap * std::floor(v.cnt / DividerBank::kWrap);
                 }
             } else if (isWavetable(v.type)) {
                 const int t = v.type - 1;
@@ -275,6 +324,7 @@ private:
     double rate_ = 48000.0;
     TextureParams p_;
     float mw_ = 0.0f, at_ = 0.0f, bend_ = 0.0f;
+    ExpressionSource expr_;
     std::array<Voice, kVoices> voices_{};
     unsigned counter_ = 0;
     DividerBank divider_;

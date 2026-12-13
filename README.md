@@ -28,6 +28,33 @@ on, transpose, tie, velocity) plays any of the parts, synced to the host.
 
 50 factory presets; user presets are saved as JSON in
 `~/Music/Chai Latte/Presets`. Every control can be MIDI-learned (right click).
+MPE controllers are supported (see below).
+
+## MPE
+
+On the FX page, set **MPE Mode** to On. Chai Latte then listens to an MPE
+lower zone: channel 1 is the master channel (mod wheel, sustain, a bend for
+all notes), channels 2–16 carry one note each with its own
+
+- **pitch bend**, over the **Bend Range** (48 semitones by default, the MPE
+  standard; set it to what your controller sends, e.g. 24 for some grid
+  controllers),
+- **pressure**, which sets the note's level (**Pressure > Level**: 0 leaves
+  the level alone, 1 makes a note silent without pressure) and stands in for
+  aftertouch where a Texture modulation (Animate, Vibrato, Cutoff LFO) is set
+  to *Aftertouch*,
+- **slide** (CC 74), which darkens the note below the middle and brightens
+  it above (**Slide > Tone**; 0 turns it off).
+
+Every part plays in all three: in the Texture's string mode a bent note gets
+a divider of its own, so it bends alone while the others stay in tune. With
+MPE on, the parts take notes from every channel; their own MIDI channel
+setting does not apply. The same note on two channels (two rows of a grid
+controller) sounds twice. A note without pressure plays at full level until
+its first pressure message. The MPE settings belong to your setup, not to a
+sound: presets do not store or change them, and Init leaves them alone; the
+host session keeps them. The arpeggiator's notes have no per-note
+expression.
 
 ## Programming the arpeggiator and sequencer
 

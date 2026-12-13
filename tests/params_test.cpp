@@ -124,3 +124,13 @@ TEST_CASE("bad presets are refused with a reason", "[params][presets]") {
     // an unknown parameter (from a newer version) is ignored
     CHECK(b.add(R"({"type":"program","name":"x","values":{"future_knob":1}})", err));
 }
+
+TEST_CASE("MPE settings are the setup's, not the preset's", "[params][presets]") {
+    auto v = chaiplug::defaultValues();
+    const int on = chaiplug::indexOfSpec("mpe_on");
+    REQUIRE(on >= 0);
+    CHECK(chaiplug::paramSpecs()[static_cast<std::size_t>(on)].global);
+    v[static_cast<std::size_t>(on)] = 1.0f;
+    const auto json = chaiplug::PresetBank::toJson("MPE Test", "Test", v);
+    CHECK_FALSE(json.contains("mpe_"));
+}

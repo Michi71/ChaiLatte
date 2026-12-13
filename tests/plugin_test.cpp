@@ -92,6 +92,29 @@ TEST_CASE("init resets every parameter", "[plugin]") {
     CHECK(p.presetIndex() == -1);
 }
 
+TEST_CASE("presets and init leave MPE as it is", "[plugin][mpe]") {
+    ChaiLatteProcessor p;
+    p.setValue(chaiplug::indexOfSpec("mpe_on"), 1.0f);
+    p.setValue(chaiplug::indexOfSpec("mpe_bend"), 12.0f);
+    p.setCurrentProgram(3);
+    CHECK(p.value("mpe_on") > 0.5f);
+    p.resetToInit();
+    CHECK(p.value("mpe_on") > 0.5f);
+    CHECK(std::abs(p.value("mpe_bend") - 12.0f) < 1e-3f);
+}
+
+TEST_CASE("MPE member channels reach the engine through the MIDI input", "[plugin][mpe]") {
+    ChaiLatteProcessor p;
+    p.setValue(chaiplug::indexOfSpec("mpe_on"), 1.0f);
+    p.prepareToPlay(48000.0, 512);
+    juce::AudioBuffer<float> buf(2, 512);
+    juce::MidiBuffer midi;
+    midi.addEvent(juce::MidiMessage::noteOn(2, 60, 0.8f), 0);
+    midi.addEvent(juce::MidiMessage::noteOn(3, 60, 0.8f), 0);
+    p.processBlock(buf, midi);
+    CHECK(p.engine().textureVoices() == 2);
+}
+
 TEST_CASE("editor opens and shows every page", "[plugin][editor]") {
     ChaiLatteProcessor p;
     std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor());

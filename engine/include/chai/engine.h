@@ -50,6 +50,11 @@ public:
         held_.fill(false);
         sustained_.fill(false);
         pedal_ = false;
+        resetExpression();
+        const ExpressionSource src{&expr_, &p_.mpe};
+        texture_.setExpression(src);
+        lines_.setExpression(src);
+        section_.setExpression(src);
         prepared_ = true;
     }
 
@@ -82,14 +87,23 @@ public:
     }
 
     // ---- MIDI (call between renders; the plugin splits its blocks at events)
+    // channel 1..16. With MPE on, a note on a member channel (2..16) carries
+    // that channel's bend, pressure and slide for as long as it sounds.
     void noteOn(int channel, int note, float velocity) {
         if (velocity <= 0.0f) {
             noteOff(channel, note);
             return;
         }
         note = std::clamp(note, 0, 127);
-        held_[static_cast<std::size_t>(note)] = true;
-        sustained_[static_cast<std::size_t>(note)] = false;
+        const int tag = memberChannel(channel);
+        const int key = keyOf(tag, note);
+        held_[static_cast<std::size_t>(key)] = true;
+        sustained_[static_cast<std::size_t>(key)] = false;
+        if (tag > 0) {
+            const auto t = static_cast<std::size_t>(tag);
+            if (stale_[t]) expr_[t].pressure = -1.0f;  // none since the channel's last note
+            stale_[t] = false;
+        }
         bool toArp = false;
         for (int part = 0; part < kParts; ++part) {
             const PartCommon& c = common(part);
@@ -99,37 +113,54 @@ public:
                 arpParts_[static_cast<std::size_t>(part)] = true;
                 continue;
             }
-            startNote(part, note, note + c.transpose, velocity);
+            startNote(part, key, note + c.transpose, velocity, tag);
         }
         if (toArp) arp_.keyOn(note, velocity);
         lastChannel_ = channel;
     }
 
     void noteOff(int channel, int note) {
-        (void)channel;
         note = std::clamp(note, 0, 127);
-        held_[static_cast<std::size_t>(note)] = false;
+        const int tag = memberChannel(channel);
+        if (tag > 0) stale_[static_cast<std::size_t>(tag)] = true;
+        const int key = keyOf(tag, note);
+        held_[static_cast<std::size_t>(key)] = false;
         arp_.keyOff(note);
         if (pedal_) {
-            sustained_[static_cast<std::size_t>(note)] = true;
+            sustained_[static_cast<std::size_t>(key)] = true;
             return;
         }
-        release(note);
+        release(key);
     }
 
     void sustainPedal(bool down) {
         pedal_ = down;
         if (down) return;
-        for (int n = 0; n < 128; ++n)
-            if (sustained_[static_cast<std::size_t>(n)] && !held_[static_cast<std::size_t>(n)]) {
-                sustained_[static_cast<std::size_t>(n)] = false;
-                release(n);
+        for (int k = 0; k < kKeys; ++k)
+            if (sustained_[static_cast<std::size_t>(k)] && !held_[static_cast<std::size_t>(k)]) {
+                sustained_[static_cast<std::size_t>(k)] = false;
+                release(k);
             }
     }
 
     void modWheel(float v) noexcept { mw_ = std::clamp(v, 0.0f, 1.0f); }
     void aftertouch(float v) noexcept { at_ = std::clamp(v, 0.0f, 1.0f); }
     void pitchBend(float v) noexcept { bend_ = std::clamp(v, -1.0f, 1.0f); }  // -1..1
+
+    // MPE member channel expression (channel 2..16; others are ignored):
+    // bend -1..1 of the MPE bend range, pressure and slide (CC 74) 0..1.
+    void channelBend(int channel, float v) noexcept {
+        if (channel >= 2 && channel <= 16) expr_[static_cast<std::size_t>(channel)].bend = std::clamp(v, -1.0f, 1.0f);
+    }
+    void channelPressure(int channel, float v) noexcept {
+        if (channel < 2 || channel > 16) return;
+        expr_[static_cast<std::size_t>(channel)].pressure = std::clamp(v, 0.0f, 1.0f);
+        stale_[static_cast<std::size_t>(channel)] = false;
+    }
+    void channelSlide(int channel, float v) noexcept {
+        if (channel >= 2 && channel <= 16) expr_[static_cast<std::size_t>(channel)].slide = std::clamp(v, 0.0f, 1.0f);
+    }
+    bool mpe() const noexcept { return p_.mpe.on; }
     float modWheelValue() const noexcept { return mw_; }
 
     void allNotesOff() {
@@ -142,6 +173,7 @@ public:
         sustained_.fill(false);
         arpParts_.fill(false);
         flushArp_ = true;
+        resetExpression();
     }
 
     int arpStep() const noexcept { return arp_.currentStep(); }
@@ -171,35 +203,48 @@ private:
             default: return p_.section.common;
         }
     }
-    static bool accepts(const PartCommon& c, int channel, int note) noexcept {
-        return (c.channel == 0 || c.channel == channel) && note >= c.minNote && note <= c.maxNote;
+    // With MPE on, every channel belongs to the zone: the parts' own channels
+    // do not apply.
+    bool accepts(const PartCommon& c, int channel, int note) const noexcept {
+        return (p_.mpe.on || c.channel == 0 || c.channel == channel) && note >= c.minNote && note <= c.maxNote;
+    }
+    int memberChannel(int channel) const noexcept { return p_.mpe.on && channel >= 2 && channel <= 16 ? channel : 0; }
+    // held keys: by note, and with MPE by member channel too, so that the same
+    // note on two channels (two rows of a grid controller) sounds twice
+    static constexpr int kKeys = 17 * 128;
+    static int keyOf(int tag, int note) noexcept { return tag * 128 + note; }
+    void resetExpression() noexcept {
+        expr_.fill(NoteExpression{});
+        stale_.fill(true);
     }
     double tempo() const noexcept { return bpm_ > 0.0 ? bpm_ : static_cast<double>(p_.arp.tempo); }
 
-    void startNote(int part, int key, int note, float vel) noexcept {
+    void startNote(int part, int key, int note, float vel, int tag = 0) noexcept {
         note = std::clamp(note, 0, 127);
         auto& slot = playing_[static_cast<std::size_t>(part)][static_cast<std::size_t>(key)];
-        if (slot >= 0 && slot != note) stopNote(part, slot);
+        auto& slotTag = playingTag_[static_cast<std::size_t>(part)][static_cast<std::size_t>(key)];
+        if (slot >= 0 && (slot != note || slotTag != tag)) stopNote(part, slot, slotTag);
         slot = note;
+        slotTag = tag;
         const float v = std::clamp(vel, 0.0f, 1.0f);
         switch (part) {
-            case kTexture: texture_.noteOn(note, v); break;
-            case kLines: lines_.noteOn(note, v); break;
-            default: section_.noteOn(note, v); break;
+            case kTexture: texture_.noteOn(note, v, tag); break;
+            case kLines: lines_.noteOn(note, v, tag); break;
+            default: section_.noteOn(note, v, tag); break;
         }
     }
-    void stopNote(int part, int note) noexcept {
+    void stopNote(int part, int note, int tag = 0) noexcept {
         switch (part) {
-            case kTexture: texture_.noteOff(note); break;
-            case kLines: lines_.noteOff(note); break;
-            default: section_.noteOff(note); break;
+            case kTexture: texture_.noteOff(note, tag); break;
+            case kLines: lines_.noteOff(note, tag); break;
+            default: section_.noteOff(note, tag); break;
         }
     }
     void release(int key) noexcept {
         for (int part = 0; part < kParts; ++part) {
             auto& slot = playing_[static_cast<std::size_t>(part)][static_cast<std::size_t>(key)];
             if (slot < 0) continue;
-            stopNote(part, slot);
+            stopNote(part, slot, playingTag_[static_cast<std::size_t>(part)][static_cast<std::size_t>(key)]);
             slot = -1;
         }
     }
@@ -313,8 +358,11 @@ private:
     std::array<ArpEvent, Arp::kMaxEvents> events_{};
     bool flushArp_ = false;
     std::array<bool, kParts> arpParts_{};
-    std::array<std::array<int, 128>, kParts> playing_{};  // key -> sounding note per part, -1: none
-    std::array<bool, 128> held_{}, sustained_{};
+    std::array<std::array<int, kKeys>, kParts> playing_{};  // key -> sounding note per part, -1: none
+    std::array<std::array<int, kKeys>, kParts> playingTag_{};  // and its MPE member channel
+    ExpressionTable expr_{};
+    std::array<bool, 17> stale_{};  // no pressure since the channel's last note-off
+    std::array<bool, kKeys> held_{}, sustained_{};
     bool pedal_ = false;
     float mw_ = 0.0f, at_ = 0.0f, bend_ = 0.0f;
     int lastChannel_ = 1;

@@ -48,7 +48,9 @@ void ChaiLatteProcessor::setValue(int specIndex, float plain) {
 
 void ChaiLatteProcessor::resetToInit() {
     const auto defaults = chaiplug::defaultValues();
-    for (std::size_t i = 0; i < defaults.size(); ++i) setValue(static_cast<int>(i), defaults[i]);
+    const auto& specs = chaiplug::paramSpecs();
+    for (std::size_t i = 0; i < defaults.size(); ++i)
+        if (!specs[i].global) setValue(static_cast<int>(i), defaults[i]);
     presetIndex_ = -1;
 }
 
@@ -63,7 +65,9 @@ void ChaiLatteProcessor::loadPreset(int index) {
     const auto& p = bank_.presets();
     if (index < 0 || index >= static_cast<int>(p.size())) return;
     const auto& values = p[static_cast<std::size_t>(index)].values;
-    for (std::size_t i = 0; i < values.size(); ++i) setValue(static_cast<int>(i), values[i]);
+    const auto& specs = chaiplug::paramSpecs();
+    for (std::size_t i = 0; i < values.size() && i < specs.size(); ++i)
+        if (!specs[i].global) setValue(static_cast<int>(i), values[i]);
     presetIndex_ = index;
 }
 
@@ -133,10 +137,19 @@ bool ChaiLatteProcessor::isBusesLayoutSupported(const BusesLayout& layouts) cons
 void ChaiLatteProcessor::handleMidi(const juce::MidiMessage& msg) {
     const int ch = msg.getChannel();  // 1..16
     if (msg.isController()) midiLearn_.controller(msg.getControllerNumber(), msg.getControllerValue());
+    // MPE, lower zone: channels 2..16 carry each note's own bend, pressure
+    // and slide; channel 1 stays the master channel for all of them
+    const bool member = engine_.mpe() && ch >= 2;
     if (msg.isNoteOn())
         engine_.noteOn(ch, msg.getNoteNumber(), static_cast<float>(msg.getVelocity()) / 127.0f);
     else if (msg.isNoteOff())
         engine_.noteOff(ch, msg.getNoteNumber());
+    else if (member && msg.isPitchWheel())
+        engine_.channelBend(ch, static_cast<float>((msg.getPitchWheelValue() - 8192) / 8192.0));
+    else if (member && msg.isChannelPressure())
+        engine_.channelPressure(ch, static_cast<float>(msg.getChannelPressureValue()) / 127.0f);
+    else if (member && msg.isControllerOfType(74))
+        engine_.channelSlide(ch, static_cast<float>(msg.getControllerValue()) / 127.0f);
     else if (msg.isPitchWheel())
         engine_.pitchBend(static_cast<float>((msg.getPitchWheelValue() - 8192) / 8192.0));
     else if (msg.isChannelPressure())
@@ -149,7 +162,10 @@ void ChaiLatteProcessor::handleMidi(const juce::MidiMessage& msg) {
         engine_.sustainPedal(false);
     else if (msg.isControllerOfType(1))
         engine_.modWheel(static_cast<float>(msg.getControllerValue()) / 127.0f);
-    else if (msg.isControllerOfType(121)) {
+    else if (member && msg.isControllerOfType(121)) {
+        engine_.channelBend(ch, 0.0f);
+        engine_.channelSlide(ch, 0.5f);
+    } else if (msg.isControllerOfType(121)) {
         // Reset All Controllers: a wheel left behind must not colour every sound
         engine_.modWheel(0.0f);
         engine_.aftertouch(0.0f);

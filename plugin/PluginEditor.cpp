@@ -23,7 +23,8 @@ const char* kPageHelp[ChaiLatteEditor::kPages] = {
     "SECTION plays sampled strings (VSCO 2 CE and MuseScore General). Expression lets the mod wheel swell the "
     "section; Ensemble sends it through the Texture's ensemble. Raise Section Part Volume to hear it.",
     "FX 1 is chorus, flanger, phaser, tremolo, drive or delay; FX 2 a reverb with shimmer. Each part's Send To "
-    "picks FX 1 (then FX 2 in serial routing), FX 2 or Direct.",
+    "picks FX 1 (then FX 2 in serial routing), FX 2 or Direct. MPE: each note has its own bend, pressure "
+    "(level, and aftertouch for the Texture mods) and slide (CC 74, tone); kept across presets.",
     "",
 };
 
@@ -234,7 +235,7 @@ std::vector<juce::StringArray> ChaiLatteEditor::rowsOf(Page p) {
             return {{"Texture", "Ensemble"}, {"Texture Mods"}, {"Texture Filter"}, {"Texture Env", "Mod Env"}, {"Texture Part"}};
         case Page::Lines: return {{"Lines"}, {"Lines Env", "Lines Voice"}, {"Lines Part"}};
         case Page::Section: return {{"Section"}, {"Section Play"}, {"Section Part"}};
-        case Page::Fx: return {{"FX 1"}, {"FX 2"}};
+        case Page::Fx: return {{"FX 1"}, {"FX 2"}, {"MPE"}};
         case Page::Arp: return {{"Arp"}};
     }
     return {};
@@ -649,8 +650,9 @@ void ChaiLatteEditor::updateLcd() {
         top = "PRESET  " + juce::String(i + 1).paddedLeft('0', 3) + "  " + pr.category.toUpperCase() + (pr.user ? "  (USER)" : "");
         main = pr.name;
         bool edited = false;
+        const auto& all = chaiplug::paramSpecs();
         for (std::size_t k = 0; k < now.size() && k < pr.values.size() && !edited; ++k)
-            edited = std::abs(now[k] - pr.values[k]) > 1e-3f;
+            edited = !all[k].global && std::abs(now[k] - pr.values[k]) > 1e-3f;
         if (edited) main += " *";
     }
     lastValues_ = std::move(now);

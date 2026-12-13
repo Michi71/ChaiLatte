@@ -146,3 +146,120 @@ TEST_CASE("all notes off silences every part", "[engine]") {
     for (int b = 0; b < 400; ++b) e.render(l.data(), r.data(), 512);  // the reverb tail runs out
     CHECK(e.textureVoices() == 0);
 }
+
+namespace {
+// MPE tests: a program with only the given part sounding, dry.
+chai::Program mpeProgram(bool texture) {
+    chai::Program p;
+    p.mpe.on = true;
+    p.mpe.bendRange = 24;
+    p.fx.fx2On = false;
+    p.texture.ensemble = 0.0f;
+    p.texture.release = 0.0f;
+    if (!texture) {
+        p.texture.common.volume = 0.0f;
+        p.lines.common.volume = 0.8f;
+    }
+    return p;
+}
+
+// Upward zero crossings of the left output per second, after a settling time.
+double crossingsPerSecond(chai::Engine& e) {
+    std::vector<float> l(512), r(512);
+    for (int i = 0; i < 30; ++i) e.render(l.data(), r.data(), 512);
+    int n = 0;
+    float last = 0.0f;
+    const int blocks = 47;  // ~0.5 s
+    for (int b = 0; b < blocks; ++b) {
+        e.render(l.data(), r.data(), 512);
+        for (float x : l) {
+            n += last <= 0.0f && x > 0.0f ? 1 : 0;
+            last = x;
+        }
+    }
+    return n / (blocks * 512 / 48000.0);
+}
+
+double level(chai::Engine& e) {
+    std::vector<float> l(512), r(512);
+    for (int i = 0; i < 20; ++i) e.render(l.data(), r.data(), 512);
+    double sum = 0.0;
+    for (int i = 0; i < 20; ++i) {
+        e.render(l.data(), r.data(), 512);
+        for (float x : l) sum += static_cast<double>(x) * x;
+    }
+    return std::sqrt(sum / (20.0 * 512.0));
+}
+}  // namespace
+
+TEST_CASE("MPE: a member channel's bend moves only its own note", "[engine][mpe]") {
+    for (const bool texture : {true, false}) {
+        INFO((texture ? "texture strings" : "lines"));
+        chai::Engine e;
+        e.prepare(48000.0);
+        e.setProgram(mpeProgram(texture));
+        e.noteOn(2, 57, 0.8f);
+        const double before = crossingsPerSecond(e);
+        e.channelBend(2, 0.5f);  // half of 24 semitones: an octave up
+        const double after = crossingsPerSecond(e);
+        CHECK(after / before > 1.8);
+        CHECK(after / before < 2.2);
+        // a bend on another channel leaves the note alone
+        e.channelBend(2, 0.0f);
+        e.channelBend(3, 0.5f);
+        const double other = crossingsPerSecond(e);
+        CHECK(other / before > 0.9);
+        CHECK(other / before < 1.1);
+    }
+}
+
+TEST_CASE("MPE off: member channels are ordinary channels", "[engine][mpe]") {
+    chai::Engine e;
+    e.prepare(48000.0);
+    auto p = mpeProgram(false);
+    p.mpe.on = false;
+    e.setProgram(p);
+    e.noteOn(2, 57, 0.8f);
+    const double before = crossingsPerSecond(e);
+    e.channelBend(2, 0.5f);
+    const double after = crossingsPerSecond(e);
+    CHECK(after / before > 0.9);
+    CHECK(after / before < 1.1);
+}
+
+TEST_CASE("MPE: the same note on two channels sounds twice and ends apart", "[engine][mpe]") {
+    chai::Engine e;
+    e.prepare(48000.0);
+    e.setProgram(mpeProgram(true));
+    std::vector<float> l(512), r(512);
+    e.noteOn(2, 60, 0.8f);
+    e.noteOn(3, 60, 0.8f);
+    e.render(l.data(), r.data(), 512);
+    CHECK(e.textureVoices() == 2);
+    e.noteOff(2, 60);
+    for (int i = 0; i < 40; ++i) e.render(l.data(), r.data(), 512);
+    CHECK(e.textureVoices() == 1);
+    e.noteOff(3, 60);
+    for (int i = 0; i < 40; ++i) e.render(l.data(), r.data(), 512);
+    CHECK(e.textureVoices() == 0);
+}
+
+TEST_CASE("MPE: pressure sets the level of its note", "[engine][mpe]") {
+    for (const bool texture : {true, false}) {
+        INFO((texture ? "texture strings" : "lines"));
+        chai::Engine e;
+        e.prepare(48000.0);
+        auto p = mpeProgram(texture);
+        p.mpe.pressure = 1.0f;
+        e.setProgram(p);
+        e.noteOn(2, 60, 0.8f);
+        const double none = level(e);  // no pressure sent: full level
+        e.channelPressure(2, 0.0f);
+        const double soft = level(e);
+        e.channelPressure(2, 1.0f);
+        const double hard = level(e);
+        CHECK(none > 1e-3);
+        CHECK(soft < hard * 0.05);
+        CHECK(hard > none * 0.8);
+    }
+}

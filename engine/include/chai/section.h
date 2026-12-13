@@ -94,12 +94,14 @@ public:
     // swaps it under its own rules, see Engine::setLibrary).
     void setLibrary(const Library* lib) noexcept { lib_ = lib; }
     void setParams(const SectionParams& p) noexcept { p_ = p; }
+    void setExpression(const ExpressionSource& e) noexcept { expr_ = e; }
     void setControllers(float modWheel, float bendSemis) noexcept {
         mw_ = modWheel;
         bend_ = bendSemis;
     }
 
-    void noteOn(int note, float vel) noexcept {
+    // tag: the MPE member channel of the note (0: none).
+    void noteOn(int note, float vel, int tag = 0) noexcept {
         const Instrument* inst = instrument();
         if (!inst) return;
         Voice* v = nullptr;
@@ -128,6 +130,8 @@ public:
         }
         if (v->layers == 0) return;
         v->note = note;
+        v->tag = tag;
+        v->exStart = true;
         v->key = key;
         v->vel = vel;
         v->order = counter_++;
@@ -136,9 +140,9 @@ public:
         v->env.reset();
         v->env.gate(true);
     }
-    void noteOff(int note) noexcept {
+    void noteOff(int note, int tag = 0) noexcept {
         for (auto& v : voices_)
-            if (v.note == note && v.env.active()) v.env.gate(false);
+            if (v.note == note && v.tag == tag && v.env.active()) v.env.gate(false);
     }
     void allOff() noexcept {
         for (auto& v : voices_) v.env.reset();
@@ -164,16 +168,19 @@ public:
             for (auto& v : voices_) {
                 if (!v.env.active()) continue;
                 v.env.set(envSeconds(p_.attack), 1.0, 1.0, envSeconds(p_.release));
-                const double semis = bend_ + vib;
+                followExpression(v.ex, expr_.of(v.tag), v.exStart, m, rate_);
+                v.exStart = false;
+                const VoiceExpression& ex = v.ex;
+                const double semis = bend_ + vib + ex.bend;
                 for (int k = 0; k < v.layers; ++k) {
                     auto& L = v.layer[static_cast<std::size_t>(k)];
                     L.reader.setStep(stepFor(*L.zone, *L.reader.sample, v.key + semis));
                 }
                 const double fc = 200.0 * std::pow(100.0, std::clamp(p_.tone, 0.0f, 1.0f)) *
-                                  (0.5 + 0.5 * v.vel) * (0.35 + 0.65 * swell);
+                                  (0.5 + 0.5 * v.vel) * (0.35 + 0.65 * swell) * std::exp2(3.0 * ex.bright);
                 v.filterL.set(std::min(19000.0, fc), 0.0, rate_);
                 v.filterR.set(std::min(19000.0, fc), 0.0, rate_);
-                const float gain = (1.0f - p_.common.veloSens * (1.0f - v.vel)) * swell * 2.4f;
+                const float gain = (1.0f - p_.common.veloSens * (1.0f - v.vel)) * swell * 2.4f * ex.level;
                 for (int i = 0; i < m; ++i) {
                     float yl = 0.0f, yr = 0.0f;
                     bool alive = false;
@@ -214,12 +221,14 @@ private:
         float gl = 1.0f, gr = 1.0f;
     };
     struct Voice {
-        int note = 60, key = 60, layers = 0;
+        int note = 60, key = 60, layers = 0, tag = 0;
         float vel = 1.0f;
         unsigned order = 0;
         Adsr env;
         Zdf filterL, filterR;
         std::array<Layer, kLayers> layer{};
+        VoiceExpression ex;
+        bool exStart = true;
     };
 
     double stepFor(const Zone& z, const PreparedSample& s, double key) const noexcept {
@@ -230,6 +239,7 @@ private:
     const Library* lib_ = nullptr;
     SectionParams p_;
     float mw_ = 0.0f, bend_ = 0.0f;
+    ExpressionSource expr_;
     std::array<Voice, kVoices> voices_{};
     unsigned counter_ = 0;
     ModLfo vib_;

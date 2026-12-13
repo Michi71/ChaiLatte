@@ -161,6 +161,16 @@ std::vector<ParamSpec> build() {
     }
 
     v.push_back(flt("volume", "Volume", "Master", d.volume));
+
+    // ---- MPE (global: kept across presets)
+    const auto& m = d.mpe;
+    for (auto spec : {ch("mpe_on", "Mode", "MPE", {"Off", "On"}, m.on ? 1 : 0),
+                      in("mpe_bend", "Bend Range", "MPE", 1, 96, m.bendRange),
+                      flt("mpe_pressure", "Pressure > Level", "MPE", m.pressure),
+                      flt("mpe_slide", "Slide > Tone", "MPE", m.slide)}) {
+        spec.global = true;
+        v.push_back(spec);
+    }
     return v;
 }
 
@@ -247,7 +257,7 @@ namespace {
     X(ln_pan) X(ln_velo) X(ln_bend) X(ln_channel) X(ln_min_note) X(ln_max_note) \
     X(ln_transpose) X(ln_arp) X(ln_send) X(sc_volume) X(sc_pan) X(sc_velo) \
     X(sc_bend) X(sc_channel) X(sc_min_note) X(sc_max_note) X(sc_transpose) X(sc_arp) \
-    X(sc_send)
+    X(sc_send) X(mpe_on) X(mpe_bend) X(mpe_pressure) X(mpe_slide)
 
 struct Idx {
 #define CHAI_DECLARE(n) int n = -1;
@@ -389,6 +399,10 @@ chai::Program programFromValues(const std::vector<float>& values) noexcept {
         st.velocity = x.f(base + 3);
     }
     p.volume = x.f(n.volume);
+    p.mpe.on = x.b(n.mpe_on);
+    p.mpe.bendRange = x.i(n.mpe_bend);
+    p.mpe.pressure = x.f(n.mpe_pressure);
+    p.mpe.slide = x.f(n.mpe_slide);
     return p;
 }
 

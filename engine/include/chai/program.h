@@ -132,13 +132,78 @@ struct ArpParams {
     std::array<Step, kSteps> steps{};
 };
 
+// MPE (MIDI Polyphonic Expression), lower zone: channel 1 is the master
+// channel for the controls of all notes, channels 2..16 carry one note each
+// with its own pitch bend, pressure and slide (CC 74). With MPE on, the
+// parts take notes from every member channel whatever their own channel.
+struct MpeParams {
+    bool on = false;
+    int bendRange = 48;      // semitones of a member channel's full bend
+    float pressure = 0.5f;   // Pressure -> Level: 0 none, 1 silent without pressure
+    float slide = 0.5f;      // Slide -> Tone: how far CC 74 darkens / brightens a note
+};
+
+// The expression of one member channel, as the engine hands it to the parts.
+struct NoteExpression {
+    float bend = 0.0f;       // -1..1 of the MPE bend range
+    float pressure = -1.0f;  // 0..1, negative: none received (full level)
+    float slide = 0.5f;      // 0..1, 0.5 neutral
+};
+
 struct Program {
     TextureParams texture;
     LinesParams lines;
     SectionParams section;
     FxParams fx;
     ArpParams arp;
+    MpeParams mpe;
     float volume = 0.8f;
 };
+
+// What a voice takes from its note's expression: added pitch, the pressure
+// that stands in for aftertouch, a level factor and a brightness -1..1.
+struct VoiceExpression {
+    float bend = 0.0f, pressure = 0.0f, level = 1.0f, bright = 0.0f;
+};
+
+using ExpressionTable = std::array<NoteExpression, 17>;  // by MIDI channel 1..16
+
+// Where the parts look up a voice's expression: the engine's table and MPE
+// settings. A voice's tag is the member channel its note came on (0: none).
+struct ExpressionSource {
+    const ExpressionTable* table = nullptr;
+    const MpeParams* mpe = nullptr;
+    VoiceExpression of(int tag) const noexcept;
+};
+
+inline VoiceExpression voiceExpression(const MpeParams& m, const NoteExpression& e) noexcept {
+    VoiceExpression v;
+    v.bend = e.bend * static_cast<float>(m.bendRange);
+    const bool got = e.pressure >= 0.0f;
+    v.pressure = got ? e.pressure : 0.0f;
+    v.level = got ? 1.0f - m.pressure + m.pressure * e.pressure : 1.0f;
+    v.bright = (e.slide - 0.5f) * 2.0f * m.slide;
+    return v;
+}
+
+// A voice follows its note's expression over ~5 ms, so that pressure and
+// slide move level and tone without zipper noise; a new note starts on it.
+// m: samples since the last call.
+inline void followExpression(VoiceExpression& v, const VoiceExpression& target, bool start, int m, double rate) noexcept {
+    if (start) {
+        v = target;
+        return;
+    }
+    const auto k = static_cast<float>(1.0 - std::exp(-m / (0.005 * rate)));
+    v.bend += k * (target.bend - v.bend);
+    v.pressure += k * (target.pressure - v.pressure);
+    v.level += k * (target.level - v.level);
+    v.bright += k * (target.bright - v.bright);
+}
+
+inline VoiceExpression ExpressionSource::of(int tag) const noexcept {
+    if (!table || !mpe || !mpe->on || tag <= 0 || tag > 16) return {};
+    return voiceExpression(*mpe, (*table)[static_cast<std::size_t>(tag)]);
+}
 
 }  // namespace chai
