@@ -159,6 +159,7 @@ TEST_CASE("the keyboard greys out the keys a preset does not play", "[plugin][ed
         if (kb->playable(n)) first = n;
     CHECK(first == 42);   // the choir's lowest zone starts at F#1 (MIDI 42)
     CHECK(kb->playable(60));
+    CHECK(kb->getOctaveForMiddleC() == 4);  // the keys are named with C4 = MIDI 60
 
     p.setCurrentProgram(p.bank().indexOf("Chai Strings"));
     e->updateKeyboard();

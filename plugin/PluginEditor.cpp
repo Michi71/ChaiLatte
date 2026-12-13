@@ -369,6 +369,7 @@ ChaiLatteEditor::ChaiLatteEditor(ChaiLatteProcessor& p)
     };
     plate_.addAndMakeVisible(pitchWheel_);
     plate_.addAndMakeVisible(modWheel_);
+    keyboard_.setOctaveForMiddleC(4);  // MIDI 60 is C4 (scientific pitch)
     keyboard_.setAvailableRange(24, 108);
     keyboard_.setLowestVisibleKey(36);
     keyboard_.setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId, ChaiLook::kAccent.withAlpha(0.7f));
