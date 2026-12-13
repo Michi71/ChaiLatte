@@ -72,6 +72,8 @@ public:
         const double x = std::ldexp(c_[s] + inc_[s] * i, -k);
         return x - std::floor(x);
     }
+    // the master counter itself (0..kWrap), for a voice that runs its own
+    double counter(int pc) const noexcept { return c_[static_cast<std::size_t>(pc)]; }
     double increment(int pc, int k) const noexcept { return std::ldexp(inc_[static_cast<std::size_t>(pc)], -k); }
 
 private:

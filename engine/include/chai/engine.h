@@ -33,6 +33,13 @@ namespace chai {
 class Engine {
 public:
     static constexpr int kChunk = 256;  // internal block: effects and arp run per chunk
+
+    Engine() = default;
+    // the parts look up expression through pointers into the engine itself
+    Engine(const Engine&) = delete;
+    Engine& operator=(const Engine&) = delete;
+    Engine(Engine&&) = delete;
+    Engine& operator=(Engine&&) = delete;
     enum Part { kTexture = 0, kLines = 1, kSection = 2, kParts = 3 };
 
     void prepare(double rate) {
@@ -67,7 +74,11 @@ public:
 
     void setProgram(const Program& p) noexcept {
         const bool arpWas = p_.arp.mode != ArpMode::Off;
+        // held keys are kept by member channel only with MPE on: switching it
+        // over would leave their note-offs nowhere to go, so the keys let go
+        const bool mpeFlip = p.mpe.on != p_.mpe.on;
         p_ = p;
+        if (mpeFlip) releaseKeys();
         texture_.setParams(p.texture);
         lines_.setParams(p.lines);
         section_.setParams(p.section);
@@ -163,7 +174,7 @@ public:
     bool mpe() const noexcept { return p_.mpe.on; }
     float modWheelValue() const noexcept { return mw_; }
 
-    void allNotesOff() {
+    void allNotesOff() noexcept {
         texture_.allOff();
         lines_.allOff();
         section_.allOff();
@@ -239,6 +250,12 @@ private:
             case kLines: lines_.noteOff(note, tag); break;
             default: section_.noteOff(note, tag); break;
         }
+    }
+    // every sounding key goes into its release (the arp keeps its own keys)
+    void releaseKeys() noexcept {
+        for (int k = 0; k < kKeys; ++k) release(k);
+        held_.fill(false);
+        sustained_.fill(false);
     }
     void release(int key) noexcept {
         for (int part = 0; part < kParts; ++part) {

@@ -106,7 +106,7 @@ public:
             v->phase = 0.0;
             v->lp.fill(0.0f);
             // a voice of its own (MPE) starts where the shared master stands
-            v->cnt = divider_.phase(note % 12, 0) * DividerBank::kWrap;
+            v->cnt = divider_.counter(note % 12);
             v->filter.reset();
             v->brass.reset();
             v->mod.reset();

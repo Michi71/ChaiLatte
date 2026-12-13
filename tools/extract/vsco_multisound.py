@@ -49,10 +49,13 @@ Usage: vsco_multisound.py JOB.json SOURCE_DIR OUT_DIR
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
+import shutil
 import struct
 import sys
+import tempfile
 import wave
 from pathlib import Path
 
@@ -156,13 +159,19 @@ def k_weighted_db(x: np.ndarray, rate: int) -> float:
     """Mean square after the BS.1770 K-weighting (shelf + high-pass), in dB."""
     from scipy.signal import bilinear, lfilter
 
-    # the two analogue prototypes of BS.1770, matched at 48 kHz, mapped to `rate`
+    # the two analogue prototypes of BS.1770 (shelf, high-pass), their corners
+    # prewarped for the bilinear transform: at 48 kHz this gives the standard's
+    # coefficients, at other rates the same curve
+    def warp(f: float) -> float:
+        return 2 * rate * np.tan(np.pi * f / rate)
+
     f0, g, q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
-    w = 2 * np.pi * f0
+    w = warp(f0)
     vh, vb = 10 ** (g / 20), 10 ** (g / 40)
     b1, a1 = bilinear([vh, vb * w / q, w * w], [1, w / q, w * w], rate)
-    w2 = 2 * np.pi * 38.13547087602444
+    w2 = warp(38.13547087602444)
     b2, a2 = bilinear([1, 0, 0], [1, w2 / 0.5003270373238773, w2 * w2], rate)
+    b2 = b2 / b2[0]  # the standard's high-pass passes 1 at the top: [1, -2, 1]
     y = lfilter(b2, a2, lfilter(b1, a1, x))
     return 10 * np.log10(np.mean(y ** 2) + 1e-20)
 
@@ -256,6 +265,21 @@ def export(entry: dict, src: Path, out: Path, source: dict, manifest: list,
     return {"id": mid, "name": entry["name"], "regions": len(notes)}
 
 
+@contextlib.contextmanager
+def staged(out: Path):
+    """A fresh directory beside `out`; on success its files replace the
+    samples, multisounds and manifest in `out`, on failure it goes away."""
+    stage = Path(tempfile.mkdtemp(prefix=f".{out.name}.", dir=out.parent))
+    try:
+        yield stage
+        for old in list(out.glob("*.wav")) + list(out.glob("*.sfz")):
+            old.unlink()
+        for f in stage.iterdir():
+            f.replace(out / f.name)
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("job")
@@ -269,13 +293,13 @@ def main(argv=None) -> int:
             raise SystemExit(f"source needs '{need}'")
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("*.wav")) + list(out.glob("*.sfz")):
-        old.unlink()
     manifest: list = []
     done: dict[str, list[tuple[int, str, str]]] = {}
-    index = [alias(e, out, source, done) if e.get("mode") == "alias"
-             else export(e, Path(a.source_dir), out, source, manifest, done) for e in job["multisounds"]]
-    (out / "manifest.json").write_text(json.dumps({"multisounds": index, "samples": manifest}, indent=1) + "\n")
+    # everything is written aside first: a failed run leaves the samples there are
+    with staged(out) as stage:
+        index = [alias(e, stage, source, done) if e.get("mode") == "alias"
+                 else export(e, Path(a.source_dir), stage, source, manifest, done) for e in job["multisounds"]]
+        (stage / "manifest.json").write_text(json.dumps({"multisounds": index, "samples": manifest}, indent=1) + "\n")
     total = sum(f.stat().st_size for f in out.glob("*.wav"))
     weak = [s["id"] for s in manifest if s.get("loop_score", 1.0) < 0.6]
     print(f"{len(index)} multisounds, {len(manifest)} samples, {total / 1e6:.1f} MB -> {out}")

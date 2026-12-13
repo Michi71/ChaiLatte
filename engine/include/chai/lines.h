@@ -61,8 +61,8 @@ public:
             start(*v, note, vel, false);
             return;
         }
-        // mono / legato: a stack of held keys, the newest sounds
-        push(note);
+        // mono / legato: a stack of held keys (with their member channels), the newest sounds
+        push(note, tag);
         Voice& v = voices_[0];
         const bool legato = v.env.active() && !v.env.released() && held_ > 1;
         v.tag = tag;
@@ -75,11 +75,15 @@ public:
                 if (v.note == note && v.tag == tag && v.env.active()) v.env.gate(false);
             return;
         }
-        remove(note);
+        remove(note, tag);
         Voice& v = voices_[0];
         if (held_ > 0) {
-            if (v.note != stack_[static_cast<std::size_t>(held_ - 1)]) start(v, stack_[static_cast<std::size_t>(held_ - 1)], v.vel, true);
-        } else if (v.note == note) {
+            const Held& top = stack_[static_cast<std::size_t>(held_ - 1)];
+            if (v.note != top.note || v.tag != top.tag) {
+                v.tag = top.tag;  // the key it falls back to bends with its own channel
+                start(v, top.note, v.vel, true);
+            }
+        } else if (v.note == note && v.tag == tag) {
             v.env.gate(false);
         }
     }
@@ -225,14 +229,19 @@ private:
         return v.filter.process(x * 0.5f).low;
     }
 
-    void push(int note) noexcept {
-        remove(note);
-        if (held_ < static_cast<int>(stack_.size())) stack_[static_cast<std::size_t>(held_++)] = note;
+    struct Held {
+        int note = 0, tag = 0;
+    };
+    void push(int note, int tag) noexcept {
+        remove(note, tag);
+        if (held_ < static_cast<int>(stack_.size())) stack_[static_cast<std::size_t>(held_++)] = Held{note, tag};
     }
-    void remove(int note) noexcept {
+    void remove(int note, int tag) noexcept {
         int j = 0;
-        for (int i = 0; i < held_; ++i)
-            if (stack_[static_cast<std::size_t>(i)] != note) stack_[static_cast<std::size_t>(j++)] = stack_[static_cast<std::size_t>(i)];
+        for (int i = 0; i < held_; ++i) {
+            const Held h = stack_[static_cast<std::size_t>(i)];
+            if (h.note != note || h.tag != tag) stack_[static_cast<std::size_t>(j++)] = h;
+        }
         held_ = j;
     }
 
@@ -241,7 +250,7 @@ private:
     float mw_ = 0.0f, bend_ = 0.0f, panL_ = 1.0f, panR_ = 1.0f;
     ExpressionSource expr_;
     std::array<Voice, kVoices> voices_{};
-    std::array<int, 16> stack_{};
+    std::array<Held, 16> stack_{};
     int held_ = 0;
     unsigned counter_ = 0;
     ModLfo vib_, pwm_, trem_;

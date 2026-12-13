@@ -265,6 +265,72 @@ TEST_CASE("MPE: pressure sets the level of its note", "[engine][mpe]") {
     }
 }
 
+TEST_CASE("MPE: switching it while keys are held leaves no note hanging", "[engine][mpe]") {
+    for (const bool on : {true, false}) {
+        INFO((on ? "on -> off" : "off -> on"));
+        chai::Engine e;
+        e.prepare(48000.0);
+        auto p = mpeProgram(true);
+        p.mpe.on = on;
+        e.setProgram(p);
+        std::vector<float> l(512), r(512);
+        e.noteOn(5, 60, 0.8f);
+        e.render(l.data(), r.data(), 512);
+        REQUIRE(e.textureVoices() == 1);
+        p.mpe.on = !on;
+        e.setProgram(p);
+        e.noteOff(5, 60);
+        for (int i = 0; i < 40; ++i) e.render(l.data(), r.data(), 512);
+        CHECK(e.textureVoices() == 0);
+    }
+}
+
+TEST_CASE("MPE: an unbent string voice of its own sounds like the shared one", "[engine][mpe]") {
+    // the same note, once from the shared divider (MPE off), once from a
+    // voice that runs its own counter (MPE on, member channel, no bend)
+    const auto render = [](bool mpe) {
+        chai::Engine e;
+        e.prepare(48000.0);
+        auto p = mpeProgram(true);
+        p.mpe.on = mpe;
+        p.mpe.pressure = 0.0f;
+        p.mpe.slide = 0.0f;
+        e.setProgram(p);
+        std::vector<float> l(512), r(512), out;
+        for (int i = 0; i < 8; ++i) e.render(l.data(), r.data(), 512);  // the masters run on
+        e.noteOn(2, 60, 0.8f);
+        for (int i = 0; i < 8; ++i) {
+            e.render(l.data(), r.data(), 512);
+            out.insert(out.end(), l.begin(), l.end());
+        }
+        return out;
+    };
+    const auto shared = render(false), own = render(true);
+    double diff = 0.0, sum = 0.0;
+    for (std::size_t i = 0; i < shared.size(); ++i) {
+        diff += std::abs(static_cast<double>(shared[i]) - own[i]);
+        sum += std::abs(static_cast<double>(shared[i]));
+    }
+    REQUIRE(sum > 1.0);
+    CHECK(diff / sum < 0.05);
+}
+
+TEST_CASE("MPE: Lines mono falls back to a held key with that key's own bend", "[engine][mpe]") {
+    chai::Engine e;
+    e.prepare(48000.0);
+    auto p = mpeProgram(false);
+    p.lines.mode = chai::LinesMode::Mono;
+    e.setProgram(p);
+    e.noteOn(2, 57, 0.8f);
+    const double plain = crossingsPerSecond(e);
+    e.channelBend(2, 0.5f);  // the held A3 bends an octave up
+    e.noteOn(3, 64, 0.8f);   // a newer key on another channel sounds
+    e.noteOff(3, 64);        // ... and lets go: back to the bent A3
+    const double back = crossingsPerSecond(e);
+    CHECK(back / plain > 1.8);
+    CHECK(back / plain < 2.2);
+}
+
 TEST_CASE("the keyboard map shows where a program plays", "[engine][keymap]") {
     chai::Instrument choir;
     chai::Zone z;

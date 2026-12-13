@@ -37,6 +37,7 @@ Usage: choir_multisound.py JOB.json ZIP_DIR OUT_DIR
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import io
 import json
@@ -88,8 +89,14 @@ def index(zips: dict[str, zipfile.ZipFile]) -> dict[tuple[str, str, str, int], t
 
 
 def sustain_rms(x: np.ndarray, rate: int) -> float:
+    """The level of the held vowel: 1 to 4 s after the onset."""
     seg = x[int(1.0 * rate):int(4.0 * rate)]
-    return float(np.sqrt(np.mean(seg ** 2))) or 1.0
+    if len(seg) < rate // 2:
+        raise ValueError(f"{len(x) / rate:.2f} s is too short for a sustain level")
+    level = float(np.sqrt(np.mean(seg ** 2)))
+    if not np.isfinite(level) or level <= 0.0:
+        raise ValueError("silent or broken sustain")
+    return level
 
 
 def mix(members: list[tuple[str, str]], zips: dict[str, zipfile.ZipFile]) -> tuple[np.ndarray, int]:
@@ -100,7 +107,10 @@ def mix(members: list[tuple[str, str]], zips: dict[str, zipfile.ZipFile]) -> tup
             raise SystemExit("mixed sample rates")
         rate = r
         x = x[vm.onset(x, r):]
-        parts.append(x / sustain_rms(x, r))
+        try:
+            parts.append(x / sustain_rms(x, r))
+        except ValueError as err:
+            raise SystemExit(f"{name}: {err}") from err
     n = min(len(x) for x in parts)
     return sum(x[:n] for x in parts) / len(parts), rate
 
@@ -159,20 +169,22 @@ def main(argv=None) -> int:
     for need in ("license", "attribution", "url", "zips"):
         if not source.get(need):
             raise SystemExit(f"source needs '{need}'")
-    zips = {}
-    for part, z in source["zips"].items():
-        path = Path(a.zip_dir) / z["file"]
-        if sha256(path) != z["sha256"]:
-            raise SystemExit(f"{path}: SHA-256 differs from the job")
-        zips[part] = zipfile.ZipFile(path)
-    idx = index(zips)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("*.wav")) + list(out.glob("*.sfz")):
-        old.unlink()
     manifest: list = []
-    multisounds = [export(e, zips, idx, out, source, manifest) for e in job["multisounds"]]
-    (out / "manifest.json").write_text(json.dumps({"multisounds": multisounds, "samples": manifest}, indent=1) + "\n")
+    with contextlib.ExitStack() as files:
+        zips = {}
+        for part, z in source["zips"].items():
+            path = Path(a.zip_dir) / z["file"]
+            if sha256(path) != z["sha256"]:
+                raise SystemExit(f"{path}: SHA-256 differs from the job")
+            zips[part] = files.enter_context(zipfile.ZipFile(path))
+        idx = index(zips)
+        # written aside first: a failed run leaves the samples there are
+        with vm.staged(out) as stage:
+            multisounds = [export(e, zips, idx, stage, source, manifest) for e in job["multisounds"]]
+            (stage / "manifest.json").write_text(
+                json.dumps({"multisounds": multisounds, "samples": manifest}, indent=1) + "\n")
     total = sum(f.stat().st_size for f in out.glob("*.wav"))
     weak = [s["id"] for s in manifest if s.get("loop_score", 1.0) < 0.6]
     print(f"{len(multisounds)} multisounds, {len(manifest)} samples, {total / 1e6:.1f} MB -> {out}")
