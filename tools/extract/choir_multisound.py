@@ -11,7 +11,9 @@ dynamics. The samples are read straight from the zips, whose SHA-256 the
 job pins. For one multisound (a vowel at one dynamic) and each root:
 
   1. take every part that has a sample at that root (`parts`, optionally
-     limited by `lo` / `hi`), mix each to mono, cut it at its onset and set
+     limited by `lo` / `hi` or by `skip`, a list of roots to leave out:
+     a section singing breathily at the top of its range hisses in a
+     loop), mix each to mono, cut it at its onset and set
      it to the same sustain loudness, so that no part covers the others;
   2. sum them: a unison of the parts whose range holds the note, thinner at
      the ends of the range (one part), fuller in the middle;
@@ -108,8 +110,9 @@ def export(entry: dict, zips: dict[str, zipfile.ZipFile], idx: dict, out: Path, 
     roots: dict[int, list[tuple[str, str]]] = {}
     for p in entry["parts"]:
         part, lo, hi = (p, 0, 127) if isinstance(p, str) else (p["part"], p.get("lo", 0), p.get("hi", 127))
+        skip = set() if isinstance(p, str) else set(p.get("skip", []))
         for (pt, vowel, dyn, root), member in idx.items():
-            if pt == part and vowel == entry["vowel"] and dyn == entry["dynamic"] and lo <= root <= hi:
+            if pt == part and vowel == entry["vowel"] and dyn == entry["dynamic"] and lo <= root <= hi and root not in skip:
                 roots.setdefault(root, []).append(member)
     if not roots:
         raise SystemExit(f"{entry['id']}: no samples")
