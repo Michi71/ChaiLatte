@@ -1,6 +1,6 @@
 # Provenance
 
-Waldo Crème follows the way the Waldorf Crema works — a string machine with
+Chai Latte follows the way the Waldorf Crema works — a string machine with
 registrations, an ensemble, a second synth part, two effects and an
 arpeggiator / sequencer — as described in its public manual. It contains no
 code, wavetables, samples or presets of that instrument; its manual and

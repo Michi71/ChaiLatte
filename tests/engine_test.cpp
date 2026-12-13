@@ -8,9 +8,9 @@
 #include <cmath>
 #include <vector>
 
-#include <wc/engine.h>
-#include <wc/strings.h>
-#include <wc/wavetable.h>
+#include <chai/engine.h>
+#include <chai/strings.h>
+#include <chai/wavetable.h>
 
 namespace {
 struct Stats {
@@ -20,7 +20,7 @@ struct Stats {
 };
 
 // Plays a chord for `seconds` (then releases it for half a second).
-Stats play(wc::Engine& e, std::initializer_list<int> notes, double seconds, double rate = 48000.0) {
+Stats play(chai::Engine& e, std::initializer_list<int> notes, double seconds, double rate = 48000.0) {
     std::vector<float> l(512), r(512);
     Stats s;
     double sum = 0.0;
@@ -47,11 +47,11 @@ Stats play(wc::Engine& e, std::initializer_list<int> notes, double seconds, doub
 }  // namespace
 
 TEST_CASE("every texture type sounds, finite and not too loud", "[engine]") {
-    const int types = 1 + wc::Wavetables::kTables + static_cast<int>(wc::fmTypes().size());
+    const int types = 1 + chai::Wavetables::kTables + static_cast<int>(chai::fmTypes().size());
     for (int t = 0; t < types; ++t) {
-        wc::Engine e;
+        chai::Engine e;
         e.prepare(48000.0);
-        wc::Program p;
+        chai::Program p;
         p.texture.type = t;
         p.texture.attack = 0.1f;
         p.texture.variation = 0.3f;
@@ -66,9 +66,9 @@ TEST_CASE("every texture type sounds, finite and not too loud", "[engine]") {
 
 TEST_CASE("every string registration sounds", "[engine]") {
     for (int i = 0; i <= 10; ++i) {
-        wc::Engine e;
+        chai::Engine e;
         e.prepare(44100.0);
-        wc::Program p;
+        chai::Program p;
         p.texture.variation = static_cast<float>(i) / 10.0f;
         p.texture.attack = 0.1f;
         e.setProgram(p);
@@ -81,14 +81,14 @@ TEST_CASE("every string registration sounds", "[engine]") {
 
 TEST_CASE("the divider bank gives every octave the same pitch class", "[engine]") {
     // the top-octave masters divided down: note 69 one octave below 81
-    CHECK(wc::DividerBank::division(81, 0) + 1 == wc::DividerBank::division(69, 0));
-    CHECK(wc::DividerBank::division(60, -1) == wc::DividerBank::division(48, 0));
+    CHECK(chai::DividerBank::division(81, 0) + 1 == chai::DividerBank::division(69, 0));
+    CHECK(chai::DividerBank::division(60, -1) == chai::DividerBank::division(48, 0));
 }
 
 TEST_CASE("a part outside its key range stays silent", "[engine]") {
-    wc::Engine e;
+    chai::Engine e;
     e.prepare(48000.0);
-    wc::Program p;
+    chai::Program p;
     p.texture.common.minNote = 72;
     e.setProgram(p);
     CHECK(play(e, {48, 60}, 0.5).rms < 1e-6);
@@ -96,9 +96,9 @@ TEST_CASE("a part outside its key range stays silent", "[engine]") {
 }
 
 TEST_CASE("lines and section are silent in the init program and sound when raised", "[engine]") {
-    wc::Engine e;
+    chai::Engine e;
     e.prepare(48000.0);
-    wc::Program p;
+    chai::Program p;
     p.texture.common.volume = 0.0f;
     e.setProgram(p);
     CHECK(play(e, {60}, 0.3).rms < 1e-6);
@@ -110,12 +110,12 @@ TEST_CASE("lines and section are silent in the init program and sound when raise
 }
 
 TEST_CASE("the arpeggiator steps through held notes", "[engine]") {
-    wc::Engine e;
+    chai::Engine e;
     e.prepare(48000.0);
-    wc::Program p;
+    chai::Program p;
     p.texture.common.arp = true;
     p.texture.attack = 0.0f;
-    p.arp.mode = wc::ArpMode::Arp;
+    p.arp.mode = chai::ArpMode::Arp;
     p.arp.tempo = 120.0f;
     e.setProgram(p);
     e.setTransport(0.0, -1.0);
@@ -134,9 +134,9 @@ TEST_CASE("the arpeggiator steps through held notes", "[engine]") {
 }
 
 TEST_CASE("all notes off silences every part", "[engine]") {
-    wc::Engine e;
+    chai::Engine e;
     e.prepare(48000.0);
-    wc::Program p;
+    chai::Program p;
     p.lines.common.volume = 0.8f;
     e.setProgram(p);
     std::vector<float> l(512), r(512);

@@ -15,4 +15,4 @@
   material: read it, never copy from it, never commit it.
 - Before calling a change done: `cmake --build Builds && ctest --test-dir
   Builds --output-on-failure`; for level changes also render the presets
-  (`WC_RENDER_DIR=… Builds/Tests "[.render]"`).
+  (`CHAI_RENDER_DIR=… Builds/Tests "[.render]"`).

@@ -24,10 +24,10 @@
 #include <array>
 #include <cmath>
 
-#include "wc/dsp.h"
-#include "wc/fx/common.h"
+#include "chai/dsp.h"
+#include "chai/fx/common.h"
 
-namespace wc {
+namespace chai {
 
 class DividerBank {
 public:
@@ -201,4 +201,4 @@ private:
     fx::Lfo lfo_;
 };
 
-}  // namespace wc
+}  // namespace chai

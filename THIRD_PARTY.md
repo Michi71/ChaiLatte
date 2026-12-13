@@ -61,7 +61,7 @@ Released under the MIT license.
 
 ## Code shared with the sibling projects
 
-The sample reader (`engine/include/wc/sinc.h`, `sample.h`, `instrument.h`,
-`sfz.h`), the effect building blocks in `engine/include/wc/fx/`, the SFZ
+The sample reader (`engine/include/chai/sinc.h`, `sample.h`, `instrument.h`,
+`sfz.h`), the effect building blocks in `engine/include/chai/fx/`, the SFZ
 loader and MIDI learn in `plugin/` come from Kong M100 (same author, same
 licence).

@@ -6,7 +6,7 @@
 
 #include <FontData.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 namespace {
 const juce::Colour kLcdBack{theme::lcdBack}, kLcdInk{theme::lcdInk}, kLcdGlow{theme::lcdGlow};
@@ -167,10 +167,10 @@ StepGrid::StepGrid() {
 
 int StepGrid::stepAt(juce::Rectangle<float> a, float x) {
     if (x < a.getX() || x >= a.getRight()) return -1;
-    return std::clamp(static_cast<int>((x - a.getX()) / a.getWidth() * wc::ArpParams::kSteps), 0, wc::ArpParams::kSteps - 1);
+    return std::clamp(static_cast<int>((x - a.getX()) / a.getWidth() * chai::ArpParams::kSteps), 0, chai::ArpParams::kSteps - 1);
 }
 
-void StepGrid::set(const wc::ArpParams& a) {
+void StepGrid::set(const chai::ArpParams& a) {
     bool same = a.length == p_.length && a.mode == p_.mode;
     for (std::size_t i = 0; same && i < a.steps.size(); ++i) {
         const auto &x = a.steps[i], &y = p_.steps[i];
@@ -231,10 +231,10 @@ void StepGrid::mouseUp(const juce::MouseEvent&) {
 void StepGrid::paint(juce::Graphics& g) {
     const auto r = getLocalBounds().toFloat().reduced(1.0f);
     graphFrame(g, r);
-    graphTitle(g, r, p_.mode == wc::ArpMode::Seq ? "Sequencer steps" : "Sequencer steps (Mode: Seq to play them)");
+    graphTitle(g, r, p_.mode == chai::ArpMode::Seq ? "Sequencer steps" : "Sequencer steps (Mode: Seq to play them)");
     const auto a = area();
-    const float w = a.getWidth() / static_cast<float>(wc::ArpParams::kSteps);
-    for (int i = 0; i < wc::ArpParams::kSteps; ++i) {
+    const float w = a.getWidth() / static_cast<float>(chai::ArpParams::kSteps);
+    for (int i = 0; i < chai::ArpParams::kSteps; ++i) {
         const auto& s = p_.steps[static_cast<std::size_t>(i)];
         const bool inLen = i < p_.length;
         auto cell = juce::Rectangle<float>(a.getX() + w * static_cast<float>(i), a.getY(), w, a.getHeight()).reduced(2.0f, 0.0f);
@@ -315,4 +315,4 @@ void Wheel::paint(juce::Graphics& g) {
     g.fillRect(w.getX() + 2, my - 2, w.getWidth() - 4, 4.0f);
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

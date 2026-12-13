@@ -10,7 +10,7 @@
 #include "Parameters.h"
 #include "PresetBank.h"
 
-using wcplug::paramSpecs;
+using chaiplug::paramSpecs;
 
 TEST_CASE("parameter ids are unique and found by id", "[params]") {
     std::set<juce::String> ids;
@@ -19,26 +19,26 @@ TEST_CASE("parameter ids are unique and found by id", "[params]") {
         CHECK(ids.insert(s.id).second);
         CHECK(s.def >= s.min);
         CHECK(s.def <= s.max);
-        CHECK(wcplug::findSpec(s.id) == &s);
+        CHECK(chaiplug::findSpec(s.id) == &s);
     }
-    CHECK(wcplug::indexOfSpec("no_such_parameter") == -1);
+    CHECK(chaiplug::indexOfSpec("no_such_parameter") == -1);
 }
 
 TEST_CASE("the sequencer steps sit in one block of four", "[params]") {
-    const int first = wcplug::indexOfSpec("seq1_on");
+    const int first = chaiplug::indexOfSpec("seq1_on");
     REQUIRE(first >= 0);
-    for (int k = 1; k <= wc::ArpParams::kSteps; ++k) {
+    for (int k = 1; k <= chai::ArpParams::kSteps; ++k) {
         const juce::String p = "seq" + juce::String(k) + "_";
-        CHECK(wcplug::indexOfSpec(p + "on") == first + 4 * (k - 1));
-        CHECK(wcplug::indexOfSpec(p + "tr") == first + 4 * (k - 1) + 1);
-        CHECK(wcplug::indexOfSpec(p + "tie") == first + 4 * (k - 1) + 2);
-        CHECK(wcplug::indexOfSpec(p + "vel") == first + 4 * (k - 1) + 3);
+        CHECK(chaiplug::indexOfSpec(p + "on") == first + 4 * (k - 1));
+        CHECK(chaiplug::indexOfSpec(p + "tr") == first + 4 * (k - 1) + 1);
+        CHECK(chaiplug::indexOfSpec(p + "tie") == first + 4 * (k - 1) + 2);
+        CHECK(chaiplug::indexOfSpec(p + "vel") == first + 4 * (k - 1) + 3);
     }
 }
 
 TEST_CASE("the default values are the init program", "[params]") {
-    const wc::Program d;
-    const auto p = wcplug::programFromValues(wcplug::defaultValues());
+    const chai::Program d;
+    const auto p = chaiplug::programFromValues(chaiplug::defaultValues());
     CHECK(p.texture.type == d.texture.type);
     CHECK(p.texture.attack == d.texture.attack);
     CHECK(p.texture.ensemble == d.texture.ensemble);
@@ -54,33 +54,33 @@ TEST_CASE("the default values are the init program", "[params]") {
 }
 
 TEST_CASE("a value reaches its program field", "[params]") {
-    auto v = wcplug::defaultValues();
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("ln_mode"))] = 2.0f;
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("sc_send"))] = 2.0f;
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("seq7_tr"))] = -5.0f;
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("tx_channel"))] = 3.0f;
-    const auto p = wcplug::programFromValues(v);
-    CHECK(p.lines.mode == wc::LinesMode::Legato);
-    CHECK(p.section.common.send == wc::Send::Direct);
+    auto v = chaiplug::defaultValues();
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("ln_mode"))] = 2.0f;
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("sc_send"))] = 2.0f;
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("seq7_tr"))] = -5.0f;
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("tx_channel"))] = 3.0f;
+    const auto p = chaiplug::programFromValues(v);
+    CHECK(p.lines.mode == chai::LinesMode::Legato);
+    CHECK(p.section.common.send == chai::Send::Direct);
     CHECK(p.arp.steps[6].transpose == -5);
     CHECK(p.texture.common.channel == 3);
 }
 
 TEST_CASE("the factory samples are all there", "[params][samples]") {
-    const auto& names = wcplug::factorySampleNames();
+    const auto& names = chaiplug::factorySampleNames();
     CHECK(names.size() == 15);
-    const auto& lib = wcplug::factorySamples();
+    const auto& lib = chaiplug::factorySamples();
     REQUIRE(lib.size() == names.size());
     for (std::size_t i = 0; i < lib.size(); ++i) {
         INFO(names[i]);
         CHECK(lib[i] != nullptr);
     }
-    const auto& choices = wcplug::findSpec("sc_instrument")->choices;
+    const auto& choices = chaiplug::findSpec("sc_instrument")->choices;
     CHECK(choices.size() == static_cast<int>(names.size()));
 }
 
 TEST_CASE("the factory presets load", "[params][presets]") {
-    const auto& bank = wcplug::PresetBank::factory();
+    const auto& bank = chaiplug::PresetBank::factory();
     CHECK(bank.presets().size() >= 40);
     std::set<juce::String> names;
     for (const auto& p : bank.presets()) {
@@ -92,18 +92,18 @@ TEST_CASE("the factory presets load", "[params][presets]") {
     // a value the preset names, and one it leaves at the default
     const int i = bank.indexOf("Ghost Choir");
     REQUIRE(i >= 0);
-    const auto p = wcplug::programFromValues(bank.presets()[static_cast<std::size_t>(i)].values);
+    const auto p = chaiplug::programFromValues(bank.presets()[static_cast<std::size_t>(i)].values);
     CHECK(p.texture.variation == 1.0f);
     CHECK(p.texture.type == 0);
 }
 
 TEST_CASE("a preset survives its JSON", "[params][presets]") {
-    auto v = wcplug::defaultValues();
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("tx_type"))] = 5.0f;
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("tx_variation"))] = 0.375f;
-    v[static_cast<std::size_t>(wcplug::indexOfSpec("ln_octave"))] = -2.0f;
-    const auto json = wcplug::PresetBank::toJson("Round Trip", "Test", v);
-    wcplug::PresetBank b;
+    auto v = chaiplug::defaultValues();
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("tx_type"))] = 5.0f;
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("tx_variation"))] = 0.375f;
+    v[static_cast<std::size_t>(chaiplug::indexOfSpec("ln_octave"))] = -2.0f;
+    const auto json = chaiplug::PresetBank::toJson("Round Trip", "Test", v);
+    chaiplug::PresetBank b;
     juce::String err;
     REQUIRE(b.add(json, err, true));
     REQUIRE(b.presets().size() == 1);
@@ -115,7 +115,7 @@ TEST_CASE("a preset survives its JSON", "[params][presets]") {
 }
 
 TEST_CASE("bad presets are refused with a reason", "[params][presets]") {
-    wcplug::PresetBank b;
+    chaiplug::PresetBank b;
     juce::String err;
     CHECK_FALSE(b.add("not json", err));
     CHECK_FALSE(b.add(R"({"type":"program","name":"x"})", err));

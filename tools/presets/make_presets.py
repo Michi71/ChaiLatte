@@ -4,7 +4,7 @@
 """Writes the factory presets (assets/presets/*.json).
 
 A preset names only the values it changes; the plugin fills in the defaults
-(the init program, see engine/include/wc/program.h). Choices are written as
+(the init program, see engine/include/chai/program.h). Choices are written as
 their labels. Knob values are 0..1 unless noted:
 
   envelope times: 0.001 * 20000**k seconds (0.5 = 0.14 s, 0.7 = 1 s, 0.8 = 2.8 s)
@@ -46,7 +46,7 @@ def P(name, category, *parts, **values):
 
 PRESETS = [
     # ---- the string machine
-    P("Creme Strings", "Strings", PAD, REVERB, tx_variation=0.0, tx_ensemble=0.65),
+    P("Chai Strings", "Strings", PAD, REVERB, tx_variation=0.0, tx_ensemble=0.65),
     P("Viola Ensemble", "Strings", PAD, REVERB, tx_variation=0.2, tx_ensemble=0.7, tx_vib_depth=0.15),
     P("Cello Section", "Strings", PAD, REVERB, tx_variation=0.4, tx_ensemble=0.55, tx_pitch=-12),
     P("Phased Strings", "Strings", PAD, REVERB, tx_variation=0.1, tx_depth=0.7, tx_ensemble=0.6),
@@ -74,7 +74,7 @@ PRESETS = [
     P("Vibes Pad", "Wavetable", SLOW, REVERB, tx_type="Vibes", tx_variation=0.4, tx_animate=0.25, tx_cutoff=0.58),
 
     # ---- FM
-    P("Creme E.Piano", "FM", REVERB, tx_type="FM E.Piano", tx_variation=0.35, tx_depth=0.6, tx_attack=0.05, tx_decay=0.75,
+    P("Chai E.Piano", "FM", REVERB, tx_type="FM E.Piano", tx_variation=0.35, tx_depth=0.6, tx_attack=0.05, tx_decay=0.75,
       tx_sustain=0.3, tx_release=0.5, tx_mod_decay=0.6, tx_mod_sustain=0.1, tx_ensemble=0.3, fx1_on="On", fx1_type="Tremolo"),
     P("Glass Bell", "FM", REVERB, tx_type="FM Bell", tx_variation=0.45, tx_depth=0.5, tx_attack=0.02, tx_decay=0.78,
       tx_sustain=0.0, tx_release=0.7, tx_mod_decay=0.62, tx_mod_sustain=0.0, tx_ensemble=0.2),
@@ -102,7 +102,7 @@ PRESETS = [
       tx_variation=0.15),
     P("Choir + Celli", "Layer", SLOW, REVERB, section("Celli", volume=0.6, attack=0.45, release=0.5),
       tx_variation=1.0, tx_volume=0.7),
-    P("Crema Dream", "Layer", SLOW, section("GM Choir Aah", volume=0.45, ensemble=0.6), tx_variation=0.2,
+    P("Masala Dream", "Layer", SLOW, section("GM Choir Aah", volume=0.45, ensemble=0.6), tx_variation=0.2,
       fx2_on="On", fx2_mix=0.4, fx2_decay=0.75, fx2_shimmer=0.35),
 
     # ---- splits

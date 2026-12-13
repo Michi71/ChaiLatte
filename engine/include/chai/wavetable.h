@@ -23,9 +23,9 @@
 #include <string>
 #include <vector>
 
-#include "wc/dsp.h"
+#include "chai/dsp.h"
 
-namespace wc {
+namespace chai {
 
 namespace detail {
 
@@ -289,4 +289,4 @@ private:
     std::vector<float> data_;
 };
 
-}  // namespace wc
+}  // namespace chai

@@ -12,9 +12,9 @@
 
 #include <vector>
 
-#include <wc/program.h>
+#include <chai/program.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 struct ParamSpec {
     enum class Kind { Float, Int, Choice };
@@ -36,7 +36,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
 
 // Plain values, one per paramSpecs() entry (choices as their index).
 std::vector<float> defaultValues();
-wc::Program programFromValues(const std::vector<float>& values) noexcept;
+chai::Program programFromValues(const std::vector<float>& values) noexcept;
 
 // The names of the Texture types (strings, wavetables, FM).
 juce::StringArray textureTypeNames();
@@ -46,7 +46,7 @@ juce::StringArray textureTypeNames();
 class ProgramReader {
 public:
     explicit ProgramReader(juce::AudioProcessorValueTreeState& s);
-    wc::Program read() const noexcept;
+    chai::Program read() const noexcept;
     std::vector<float> values() const;  // message thread
 
 private:
@@ -54,4 +54,4 @@ private:
     mutable std::vector<float> values_;
 };
 
-}  // namespace wcplug
+}  // namespace chaiplug

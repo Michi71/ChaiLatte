@@ -21,14 +21,14 @@
 #include <cmath>
 #include <vector>
 
-#include "wc/dsp.h"
-#include "wc/fx/common.h"
-#include "wc/fx/delay.h"
-#include "wc/fx/modulation.h"
-#include "wc/fx/reverb.h"
-#include "wc/program.h"
+#include "chai/dsp.h"
+#include "chai/fx/common.h"
+#include "chai/fx/delay.h"
+#include "chai/fx/modulation.h"
+#include "chai/fx/reverb.h"
+#include "chai/program.h"
 
-namespace wc {
+namespace chai {
 
 inline const std::array<const char*, kFx1Types>& fx1Names() {
     static const std::array<const char*, kFx1Types> n{"Chorus 1",  "Chorus 2",  "Chorus 3", "Flanger 1", "Flanger 2",
@@ -338,4 +338,4 @@ private:
     std::vector<float> al_, ar_, bl_, br_, wl_, wr_;
 };
 
-}  // namespace wc
+}  // namespace chai

@@ -14,7 +14,7 @@
 
 namespace {
 // Renders `blocks` blocks after a note-on; returns the peak (or -1 on NaN).
-float render(WaldoCremeProcessor& p, int blocks, int note = 60) {
+float render(ChaiLatteProcessor& p, int blocks, int note = 60) {
     juce::AudioBuffer<float> buf(2, 512);
     juce::MidiBuffer midi;
     midi.addEvent(juce::MidiMessage::noteOn(1, note, 0.9f), 17);
@@ -34,21 +34,21 @@ float render(WaldoCremeProcessor& p, int blocks, int note = 60) {
 }  // namespace
 
 TEST_CASE("processor reports its name and stereo output", "[plugin]") {
-    WaldoCremeProcessor p;
-    CHECK(p.getName() == juce::String("Waldo Creme"));
+    ChaiLatteProcessor p;
+    CHECK(p.getName() == juce::String("Chai Latte"));
     CHECK(p.getTotalNumOutputChannels() == 2);
     CHECK(p.acceptsMidi());
     CHECK(p.getNumPrograms() == static_cast<int>(p.bank().presets().size()));
 }
 
 TEST_CASE("processor plays the init sound", "[plugin]") {
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     p.prepareToPlay(48000.0, 512);
     CHECK(render(p, 40) > 0.01f);
 }
 
 TEST_CASE("every factory preset plays, finite and below clipping", "[plugin][presets]") {
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     p.prepareToPlay(48000.0, 512);
     for (int i = 0; i < p.getNumPrograms(); ++i) {
         p.setCurrentProgram(i);
@@ -65,7 +65,7 @@ TEST_CASE("every factory preset plays, finite and below clipping", "[plugin][pre
 }
 
 TEST_CASE("state round-trips with the preset name", "[plugin]") {
-    WaldoCremeProcessor a;
+    ChaiLatteProcessor a;
     a.setCurrentProgram(3);
     auto* vol = a.parameters().getParameter("volume");
     REQUIRE(vol != nullptr);
@@ -73,18 +73,18 @@ TEST_CASE("state round-trips with the preset name", "[plugin]") {
     juce::MemoryBlock state;
     a.getStateInformation(state);
 
-    WaldoCremeProcessor b;
+    ChaiLatteProcessor b;
     b.setStateInformation(state.getData(), static_cast<int>(state.getSize()));
     CHECK(b.parameters().getParameter("volume")->getValue() == vol->getValue());
     CHECK(b.presetIndex() == 3);
 }
 
 TEST_CASE("init resets every parameter", "[plugin]") {
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     p.setCurrentProgram(10);
     p.resetToInit();
-    const auto d = wcplug::defaultValues();
-    const auto& specs = wcplug::paramSpecs();
+    const auto d = chaiplug::defaultValues();
+    const auto& specs = chaiplug::paramSpecs();
     for (std::size_t i = 0; i < specs.size(); ++i) {
         INFO(specs[i].id);
         CHECK(std::abs(p.value(specs[i].id) - d[i]) < 1e-3f);
@@ -93,26 +93,26 @@ TEST_CASE("init resets every parameter", "[plugin]") {
 }
 
 TEST_CASE("editor opens and shows every page", "[plugin][editor]") {
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor());
     REQUIRE(ed != nullptr);
     CHECK(ed->getWidth() > 0);
-    auto* e = dynamic_cast<WaldoCremeEditor*>(ed.get());
+    auto* e = dynamic_cast<ChaiLatteEditor*>(ed.get());
     REQUIRE(e != nullptr);
     CHECK(e->showsParameter("tx_variation"));
-    e->showPage(WaldoCremeEditor::Page::Lines);
+    e->showPage(ChaiLatteEditor::Page::Lines);
     CHECK(e->showsParameter("ln_shape"));
     CHECK_FALSE(e->showsParameter("tx_variation"));
-    e->showPage(WaldoCremeEditor::Page::Arp);
+    e->showPage(ChaiLatteEditor::Page::Arp);
     CHECK(e->showsParameter("arp_mode"));
 }
 
 TEST_CASE("every parameter group is on a page", "[plugin][editor]") {
-    for (const auto& s : wcplug::paramSpecs()) {
+    for (const auto& s : chaiplug::paramSpecs()) {
         if (s.group == "Steps" || s.group == "Master") continue;
         bool found = false;
-        for (int pg = 0; pg < WaldoCremeEditor::kPages; ++pg)
-            for (const auto& row : WaldoCremeEditor::rowsOf(static_cast<WaldoCremeEditor::Page>(pg)))
+        for (int pg = 0; pg < ChaiLatteEditor::kPages; ++pg)
+            for (const auto& row : ChaiLatteEditor::rowsOf(static_cast<ChaiLatteEditor::Page>(pg)))
                 found = found || row.contains(s.group);
         INFO(s.group);
         CHECK(found);
@@ -120,14 +120,14 @@ TEST_CASE("every parameter group is on a page", "[plugin][editor]") {
 }
 
 // Not run by default: renders every factory preset (a chord, 4 s held, 2 s
-// release) to WAV files in $WC_RENDER_DIR, for listening and level checks.
-//   WC_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"
+// release) to WAV files in $CHAI_RENDER_DIR, for listening and level checks.
+//   CHAI_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"
 TEST_CASE("render the factory presets", "[.render]") {
-    const char* dir = std::getenv("WC_RENDER_DIR");
+    const char* dir = std::getenv("CHAI_RENDER_DIR");
     REQUIRE(dir != nullptr);
     const juce::File out(dir);
     out.createDirectory();
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     const double rate = 48000.0;
     p.prepareToPlay(rate, 512);
     for (int i = 0; i < p.getNumPrograms(); ++i) {
@@ -158,19 +158,19 @@ TEST_CASE("render the factory presets", "[.render]") {
 }
 
 // Not run by default: draws every page of the editor to PNG files in
-// $WC_SNAPSHOT_DIR, to look at the layout without a host.
+// $CHAI_SNAPSHOT_DIR, to look at the layout without a host.
 TEST_CASE("snapshot the editor pages", "[.snapshot]") {
-    const char* dir = std::getenv("WC_SNAPSHOT_DIR");
+    const char* dir = std::getenv("CHAI_SNAPSHOT_DIR");
     REQUIRE(dir != nullptr);
     const juce::File out(dir);
     out.createDirectory();
-    WaldoCremeProcessor p;
+    ChaiLatteProcessor p;
     p.setCurrentProgram(p.bank().indexOf("Seq Pulse Strings"));
     std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor());
-    auto* e = dynamic_cast<WaldoCremeEditor*>(ed.get());
+    auto* e = dynamic_cast<ChaiLatteEditor*>(ed.get());
     REQUIRE(e != nullptr);
-    for (int pg = 0; pg < WaldoCremeEditor::kPages; ++pg) {
-        e->showPage(static_cast<WaldoCremeEditor::Page>(pg));
+    for (int pg = 0; pg < ChaiLatteEditor::kPages; ++pg) {
+        e->showPage(static_cast<ChaiLatteEditor::Page>(pg));
         juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
         const auto img = ed->createComponentSnapshot(ed->getLocalBounds(), true, 1.0f);
         const auto f = out.getChildFile("page" + juce::String(pg) + ".png");

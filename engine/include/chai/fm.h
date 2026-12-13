@@ -13,9 +13,9 @@
 #include <cmath>
 #include <cstdint>
 
-#include "wc/dsp.h"
+#include "chai/dsp.h"
 
-namespace wc {
+namespace chai {
 
 struct FmType {
     const char* name;
@@ -107,4 +107,4 @@ private:
     float fb_ = 0.0f, fbz_ = 0.0f;
 };
 
-}  // namespace wc
+}  // namespace chai

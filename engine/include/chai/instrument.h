@@ -8,9 +8,9 @@
 #include <string>
 #include <vector>
 
-#include "wc/sample.h"
+#include "chai/sample.h"
 
-namespace wc {
+namespace chai {
 
 struct Zone {
     int sample = 0;          // index into Instrument::samples
@@ -31,4 +31,4 @@ struct Instrument {
     std::vector<Zone> zones;
 };
 
-}  // namespace wc
+}  // namespace chai

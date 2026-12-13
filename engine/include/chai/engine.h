@@ -20,15 +20,15 @@
 #include <cmath>
 #include <vector>
 
-#include "wc/arp.h"
-#include "wc/effects.h"
-#include "wc/ensemble.h"
-#include "wc/lines.h"
-#include "wc/program.h"
-#include "wc/section.h"
-#include "wc/texture.h"
+#include "chai/arp.h"
+#include "chai/effects.h"
+#include "chai/ensemble.h"
+#include "chai/lines.h"
+#include "chai/program.h"
+#include "chai/section.h"
+#include "chai/texture.h"
 
-namespace wc {
+namespace chai {
 
 class Engine {
 public:
@@ -322,4 +322,4 @@ private:
     std::vector<float> tex_, texL_, texR_, linL_, linR_, secL_, secR_, ens_, f1L_, f1R_, f2L_, f2R_, dL_, dR_;
 };
 
-}  // namespace wc
+}  // namespace chai

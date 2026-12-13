@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace wc {
+namespace chai {
 
 class Sinc {
 public:
@@ -114,4 +114,4 @@ private:
     std::vector<float> h_;
 };
 
-}  // namespace wc
+}  // namespace chai

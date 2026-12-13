@@ -1,8 +1,9 @@
-# Waldo Crème
+# Chai Latte
 
-A string machine plugin (VST3, AU, CLAP, Standalone) in the spirit of the
-Waldorf Crema: the way such an instrument works, not a replica of it. Three
-parts play at once, layered or split:
+A string machine plugin (VST3, AU, CLAP, Standalone): tea instead of coffee.
+It works the way modern string machines do — a divide-down string section
+with a second synth part, two effects and an arpeggiator — without copying
+any of them. Three parts play at once, layered or split:
 
 - **Texture**, the string machine. A divide-down oscillator bank (twelve top-
   octave masters, every key a division of them, as in the instruments of the
@@ -26,7 +27,7 @@ arpeggiator (six patterns, 1–4 octaves) or a 32-step sequencer (per step:
 on, transpose, tie, velocity) plays any of the parts, synced to the host.
 
 50 factory presets; user presets are saved as JSON in
-`~/Music/Waldo Creme/Presets`. Every control can be MIDI-learned (right click).
+`~/Music/Chai Latte/Presets`. Every control can be MIDI-learned (right click).
 
 ## Building
 
@@ -38,19 +39,19 @@ cmake --build Builds
 ctest --test-dir Builds --output-on-failure
 ```
 
-Requires CMake 3.25+, Ninja and a C++20 compiler. `-DWC_LTO=ON` for a
-link-time optimised release. Plugins land in `Builds/WaldoCreme_artefacts/Release/`.
+Requires CMake 3.25+, Ninja and a C++20 compiler. `-DCHAI_LTO=ON` for a
+link-time optimised release. Plugins land in `Builds/ChaiLatte_artefacts/Release/`.
 
 **Preset renders** for listening and level checks:
-`WC_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"` writes one WAV per factory
+`CHAI_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"` writes one WAV per factory
 preset (a chord held for 4 s).
 
 ## Layout
 
 | Folder | Contents |
 |---|---|
-| `engine/` | the engine (`namespace wc`), header-only C++20, no JUCE |
-| `plugin/` | JUCE processor and editor (`namespace wcplug`) |
+| `engine/` | the engine (`namespace chai`), header-only C++20, no JUCE |
+| `plugin/` | JUCE processor and editor (`namespace chaiplug`) |
 | `tests/` | Catch2 tests |
 | `tools/extract/` | sample extraction: `sf2_multisound.py` (SoundFont), `vsco_multisound.py` (VSCO WAVs), with their jobs |
 | `tools/presets/` | the factory preset generator |
@@ -62,5 +63,5 @@ preset (a chord held for 4 s).
 ## License
 
 AGPL-3.0-or-later, see [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
-Waldo Crème is an independent project, not affiliated with or endorsed by
+Chai Latte is an independent project, not affiliated with or endorsed by
 Waldorf Music.

@@ -13,9 +13,9 @@
 #include "PanelComponents.h"
 #include "PluginProcessor.h"
 
-class CremeLook final : public juce::LookAndFeel_V4 {
+class ChaiLook final : public juce::LookAndFeel_V4 {
 public:
-    CremeLook();
+    ChaiLook();
     void drawRotarySlider(juce::Graphics&, int x, int y, int w, int h, float pos, float start, float end,
                           juce::Slider&) override;
     // buttons with the "led" property: a hardware key with an LED
@@ -32,10 +32,10 @@ public:
     static const juce::Colour kBack, kPanel, kAccent, kText, kDim;
 };
 
-class WaldoCremeEditor final : public juce::AudioProcessorEditor, private juce::Timer {
+class ChaiLatteEditor final : public juce::AudioProcessorEditor, private juce::Timer {
 public:
-    explicit WaldoCremeEditor(WaldoCremeProcessor&);
-    ~WaldoCremeEditor() override;
+    explicit ChaiLatteEditor(ChaiLatteProcessor&);
+    ~ChaiLatteEditor() override;
 
     void paint(juce::Graphics&) override;
     void resized() override;
@@ -74,25 +74,25 @@ private:
     void askSave();
     Control* control(const juce::String& id);
 
-    WaldoCremeProcessor& proc_;
-    CremeLook look_;
-    wcplug::Faceplate plate_;
+    ChaiLatteProcessor& proc_;
+    ChaiLook look_;
+    chaiplug::Faceplate plate_;
     Page page_ = Page::Texture;
 
     std::array<juce::TextButton, kPages> pageButtons_;
     juce::TextButton prev_{"<"}, next_{">"}, init_{"Init"}, save_{"Save"};
-    wcplug::ClickArea about_;
+    chaiplug::ClickArea about_;
     juce::Component::SafePointer<juce::CallOutBox> aboutBox_;
-    wcplug::Knob volume_;
+    chaiplug::Knob volume_;
     juce::AudioProcessorValueTreeState::SliderAttachment volumeAttachment_;
 
     std::vector<Control> controls_;
     juce::MidiKeyboardComponent keyboard_;
-    wcplug::Lcd lcd_;
-    wcplug::EnvGraph envGraph_;
-    wcplug::StepGrid steps_;
-    wcplug::Wheel pitchWheel_{true}, modWheel_{false};
-    wcplug::ProgramReader reader_;
+    chaiplug::Lcd lcd_;
+    chaiplug::EnvGraph envGraph_;
+    chaiplug::StepGrid steps_;
+    chaiplug::Wheel pitchWheel_{true}, modWheel_{false};
+    chaiplug::ProgramReader reader_;
     std::vector<float> lastValues_;
     juce::String lastTouched_;
 
@@ -104,5 +104,5 @@ private:
     bool sized_ = false;
     juce::TooltipWindow tooltips_{this, 700};
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(WaldoCremeEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ChaiLatteEditor)
 };

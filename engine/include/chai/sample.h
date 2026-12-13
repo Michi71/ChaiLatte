@@ -17,9 +17,9 @@
 #include <string>
 #include <vector>
 
-#include "wc/sinc.h"
+#include "chai/sinc.h"
 
-namespace wc {
+namespace chai {
 
 // A sample as it comes from a file.
 struct SampleData {
@@ -177,4 +177,4 @@ private:
     std::vector<MipLevel> levels_;
 };
 
-}  // namespace wc
+}  // namespace chai

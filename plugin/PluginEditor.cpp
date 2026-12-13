@@ -6,15 +6,15 @@
 
 #include <map>
 
-#include <wc/dsp.h>
-#include <wc/effects.h>
-#include <wc/texture.h>
+#include <chai/dsp.h>
+#include <chai/effects.h>
+#include <chai/texture.h>
 
 namespace {
-const char* kPageNames[WaldoCremeEditor::kPages] = {"Texture", "Lines", "Section", "FX", "Arp / Seq"};
+const char* kPageNames[ChaiLatteEditor::kPages] = {"Texture", "Lines", "Section", "FX", "Arp / Seq"};
 
 // A line of help on the free part of the graph column, per page.
-const char* kPageHelp[WaldoCremeEditor::kPages] = {
+const char* kPageHelp[ChaiLatteEditor::kPages] = {
     "TEXTURE is the string machine. Strings: Variation morphs Violin, Viola, Cello, Brass, Organ and Choir; "
     "Depth is the phaser. Wavetables: Variation is the wave, Depth the wave envelope (Mod Env). FM: Variation is "
     "the amount, Depth how much the Mod Env shapes it.",
@@ -27,18 +27,18 @@ const char* kPageHelp[WaldoCremeEditor::kPages] = {
     "",
 };
 
-juce::String wordmarkTail() { return juce::String(juce::CharPointer_UTF8("CR\xc3\x88ME")); }
+juce::String wordmarkTail() { return "LATTE"; }
 }  // namespace
 
 // ---- look
 
-const juce::Colour CremeLook::kBack{wcplug::theme::back};
-const juce::Colour CremeLook::kPanel{wcplug::theme::panel};
-const juce::Colour CremeLook::kAccent{wcplug::theme::accent};
-const juce::Colour CremeLook::kText{wcplug::theme::text};
-const juce::Colour CremeLook::kDim{wcplug::theme::dim};
+const juce::Colour ChaiLook::kBack{chaiplug::theme::back};
+const juce::Colour ChaiLook::kPanel{chaiplug::theme::panel};
+const juce::Colour ChaiLook::kAccent{chaiplug::theme::accent};
+const juce::Colour ChaiLook::kText{chaiplug::theme::text};
+const juce::Colour ChaiLook::kDim{chaiplug::theme::dim};
 
-CremeLook::CremeLook() {
+ChaiLook::ChaiLook() {
     setColour(juce::Slider::textBoxTextColourId, kText);
     setColour(juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
     setColour(juce::Slider::textBoxBackgroundColourId, kBack);
@@ -66,31 +66,31 @@ CremeLook::CremeLook() {
     setColour(juce::TextEditor::textColourId, kText);
 }
 
-juce::Font CremeLook::getLabelFont(juce::Label& l) {
+juce::Font ChaiLook::getLabelFont(juce::Label& l) {
     const auto f = l.getFont();
-    return wcplug::uiFont(f.getHeight(), f.isBold());
+    return chaiplug::uiFont(f.getHeight(), f.isBold());
 }
-juce::Font CremeLook::getComboBoxFont(juce::ComboBox& box) {
-    return wcplug::uiFont(juce::jmin(14.0f, static_cast<float>(box.getHeight()) * 0.8f));
+juce::Font ChaiLook::getComboBoxFont(juce::ComboBox& box) {
+    return chaiplug::uiFont(juce::jmin(14.0f, static_cast<float>(box.getHeight()) * 0.8f));
 }
-juce::Font CremeLook::getPopupMenuFont() { return wcplug::uiFont(15.0f); }
-juce::Component* CremeLook::getParentComponentForMenuOptions(const juce::PopupMenu::Options& options) {
+juce::Font ChaiLook::getPopupMenuFont() { return chaiplug::uiFont(15.0f); }
+juce::Component* ChaiLook::getParentComponentForMenuOptions(const juce::PopupMenu::Options& options) {
     if (auto* parent = options.getParentComponent()) return parent;
     auto* target = options.getTargetComponent();
     if (auto* editor = dynamic_cast<juce::AudioProcessorEditor*>(target)) return editor;
     return target != nullptr ? target->findParentComponentOfClass<juce::AudioProcessorEditor>() : nullptr;
 }
-juce::Font CremeLook::getTextButtonFont(juce::TextButton&, int buttonHeight) {
-    return wcplug::uiFont(juce::jmin(15.0f, static_cast<float>(buttonHeight) * 0.6f));
+juce::Font ChaiLook::getTextButtonFont(juce::TextButton&, int buttonHeight) {
+    return chaiplug::uiFont(juce::jmin(15.0f, static_cast<float>(buttonHeight) * 0.6f));
 }
 
-void CremeLook::drawRotarySlider(juce::Graphics& g, int x, int y, int w, int h, float pos, float start, float end,
+void ChaiLook::drawRotarySlider(juce::Graphics& g, int x, int y, int w, int h, float pos, float start, float end,
                                  juce::Slider& s) {
     const auto b = juce::Rectangle<int>(x, y, w, h).toFloat().reduced(4.0f);
     const float r = std::min(b.getWidth(), b.getHeight()) / 2.0f;
     const auto c = b.getCentre();
     const float angle = start + pos * (end - start);
-    // a cream cap on a dark ring, like the knobs of a coffee machine
+    // a milky-brown cap on a dark ring
     juce::Path track;
     track.addCentredArc(c.x, c.y, r - 2, r - 2, 0.0f, start, end, true);
     g.setColour(kBack);
@@ -109,7 +109,7 @@ void CremeLook::drawRotarySlider(juce::Graphics& g, int x, int y, int w, int h, 
     g.drawLine(c.x + (cap * 0.3f) * std::sin(angle), c.y - (cap * 0.3f) * std::cos(angle), tip.x, tip.y, 2.0f);
 }
 
-void CremeLook::drawButtonBackground(juce::Graphics& g, juce::Button& b, const juce::Colour& base, bool over, bool down) {
+void ChaiLook::drawButtonBackground(juce::Graphics& g, juce::Button& b, const juce::Colour& base, bool over, bool down) {
     if (!b.getProperties().contains("led")) {
         LookAndFeel_V4::drawButtonBackground(g, b, base, over, down);
         return;
@@ -131,21 +131,21 @@ void CremeLook::drawButtonBackground(juce::Graphics& g, juce::Button& b, const j
         g.setColour(kAccent.withAlpha(0.35f));
         g.fillEllipse(led.expanded(3.0f));
     }
-    g.setColour(on ? kAccent : juce::Colour(wcplug::theme::ledOff));
+    g.setColour(on ? kAccent : juce::Colour(chaiplug::theme::ledOff));
     g.fillEllipse(led);
 }
 
-void CremeLook::drawButtonText(juce::Graphics& g, juce::TextButton& b, bool over, bool down) {
+void ChaiLook::drawButtonText(juce::Graphics& g, juce::TextButton& b, bool over, bool down) {
     if (!b.getProperties().contains("led")) {
         LookAndFeel_V4::drawButtonText(g, b, over, down);
         return;
     }
     g.setColour(b.getToggleState() ? kText : kText.withAlpha(0.75f));
-    g.setFont(wcplug::uiFont(11.0f, true));
+    g.setFont(chaiplug::uiFont(11.0f, true));
     g.drawText(b.getButtonText().toUpperCase(), b.getLocalBounds().withTrimmedLeft(20), juce::Justification::centred);
 }
 
-void CremeLook::drawCallOutBoxBackground(juce::CallOutBox&, juce::Graphics& g, const juce::Path& path, juce::Image&) {
+void ChaiLook::drawCallOutBoxBackground(juce::CallOutBox&, juce::Graphics& g, const juce::Path& path, juce::Image&) {
     g.setColour(kPanel);
     g.fillPath(path);
     g.setColour(kDim.withAlpha(0.6f));
@@ -165,8 +165,8 @@ public:
         };
         for (const auto& [text, url] : links) {
             auto b = std::make_unique<juce::HyperlinkButton>(text, juce::URL(url));
-            b->setFont(wcplug::uiFont(12.0f), false);
-            b->setColour(juce::HyperlinkButton::textColourId, CremeLook::kAccent);
+            b->setFont(chaiplug::uiFont(12.0f), false);
+            b->setColour(juce::HyperlinkButton::textColourId, ChaiLook::kAccent);
             addAndMakeVisible(*b);
             links_.push_back(std::move(b));
         }
@@ -174,11 +174,11 @@ public:
     }
 
     void paint(juce::Graphics& g) override {
-        g.setColour(CremeLook::kText);
-        g.setFont(wcplug::uiFont(26.0f, true));
-        g.drawText("WALDO " + wordmarkTail(), 24, 16, 300, 32, juce::Justification::centredLeft);
-        g.setColour(CremeLook::kDim);
-        g.setFont(wcplug::uiFont(10.0f, true));
+        g.setColour(ChaiLook::kText);
+        g.setFont(chaiplug::uiFont(26.0f, true));
+        g.drawText("CHAI " + wordmarkTail(), 24, 16, 300, 32, juce::Justification::centredLeft);
+        g.setColour(ChaiLook::kDim);
+        g.setFont(chaiplug::uiFont(10.0f, true));
         g.drawText(juce::String(juce::CharPointer_UTF8("STRING MACHINE  \xc2\xb7  v")) + VERSION, 25, 48, 390, 14,
                    juce::Justification::centredLeft);
         paragraph(g, "A string machine with wavetables and FM, a small analog-style synth and sampled orchestral "
@@ -212,13 +212,13 @@ public:
 
 private:
     void heading(juce::Graphics& g, const juce::String& t, int y) {
-        g.setColour(CremeLook::kAccent);
-        g.setFont(wcplug::uiFont(10.0f, true));
+        g.setColour(ChaiLook::kAccent);
+        g.setFont(chaiplug::uiFont(10.0f, true));
         g.drawText(t, 24, y, 200, 12, juce::Justification::centredLeft);
     }
     void paragraph(juce::Graphics& g, const juce::String& t, int y, int h) {
-        g.setColour(CremeLook::kText);
-        g.setFont(wcplug::uiFont(12.0f));
+        g.setColour(ChaiLook::kText);
+        g.setFont(chaiplug::uiFont(12.0f));
         g.drawFittedText(t, juce::Rectangle<int>(24, y, getWidth() - 48, h), juce::Justification::topLeft, 4, 1.0f);
     }
 
@@ -228,7 +228,7 @@ private:
 
 // ---- editor
 
-std::vector<juce::StringArray> WaldoCremeEditor::rowsOf(Page p) {
+std::vector<juce::StringArray> ChaiLatteEditor::rowsOf(Page p) {
     switch (p) {
         case Page::Texture:
             return {{"Texture", "Ensemble"}, {"Texture Mods"}, {"Texture Filter"}, {"Texture Env", "Mod Env"}, {"Texture Part"}};
@@ -240,7 +240,7 @@ std::vector<juce::StringArray> WaldoCremeEditor::rowsOf(Page p) {
     return {};
 }
 
-WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
+ChaiLatteEditor::ChaiLatteEditor(ChaiLatteProcessor& p)
     : AudioProcessorEditor(p),
       proc_(p),
       volumeAttachment_(p.parameters(), "volume", volume_),
@@ -274,7 +274,7 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
         plate_.addAndMakeVisible(b);
     }
 
-    about_.setTooltip(juce::String(juce::CharPointer_UTF8("About Waldo Cr\xc3\xa8me")));
+    about_.setTooltip(juce::String(juce::CharPointer_UTF8("About Chai Latte")));
     about_.setMouseCursor(juce::MouseCursor::PointingHandCursor);
     about_.onClick = [this] { showAbout(); };
     plate_.addAndMakeVisible(about_);
@@ -285,7 +285,7 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
     volume_.onContext = [this] { showMidiMenu("volume", volume_); };
     plate_.addAndMakeVisible(volume_);
 
-    for (const auto& s : wcplug::paramSpecs()) {
+    for (const auto& s : chaiplug::paramSpecs()) {
         if (s.group == "Steps" || s.group == "Master") continue;  // the step grid and the volume knob
         Control c;
         c.id = s.id;
@@ -293,11 +293,11 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
         c.wide = s.wide;
         c.label = std::make_unique<juce::Label>(juce::String(), s.name);
         c.label->setJustificationType(juce::Justification::centred);
-        c.label->setFont(wcplug::uiFont(11.0f));
-        c.label->setColour(juce::Label::textColourId, CremeLook::kDim);
+        c.label->setFont(chaiplug::uiFont(11.0f));
+        c.label->setColour(juce::Label::textColourId, ChaiLook::kDim);
         plate_.addChildComponent(*c.label);
-        if (s.kind == wcplug::ParamSpec::Kind::Choice) {
-            auto choice = std::make_unique<wcplug::Choice>();
+        if (s.kind == chaiplug::ParamSpec::Kind::Choice) {
+            auto choice = std::make_unique<chaiplug::Choice>();
             choice->onContext = [this, id = s.id, target = choice.get()] { showMidiMenu(id, *target); };
             choice->setTooltip(s.group + " " + s.name + ": right click for MIDI learn");
             choice->addItemList(s.choices, 1);
@@ -305,7 +305,7 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
             plate_.addChildComponent(*c.combo);
             c.cAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.parameters(), s.id, *c.combo);
         } else {
-            auto knob = std::make_unique<wcplug::Knob>(juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow);
+            auto knob = std::make_unique<chaiplug::Knob>(juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow);
             knob->onContext = [this, id = s.id, target = knob.get()] { showMidiMenu(id, *target); };
             knob->setTooltip(s.group + " " + s.name + ": double click to reset, right click for MIDI learn");
             c.slider = std::move(knob);
@@ -320,18 +320,18 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
     plate_.addChildComponent(envGraph_);
     plate_.addChildComponent(steps_);
     // the steps write to their parameters, as knobs do
-    const auto stepParam = [this](int step, wcplug::StepGrid::Param which) -> juce::RangedAudioParameter* {
-        if (step < 0 || step >= wc::ArpParams::kSteps) return nullptr;
+    const auto stepParam = [this](int step, chaiplug::StepGrid::Param which) -> juce::RangedAudioParameter* {
+        if (step < 0 || step >= chai::ArpParams::kSteps) return nullptr;
         static constexpr const char* kSuffix[] = {"_on", "_tr", "_tie", "_vel"};
         return proc_.parameters().getParameter("seq" + juce::String(step + 1) + kSuffix[static_cast<int>(which)]);
     };
-    steps_.onEdit = [stepParam](int step, wcplug::StepGrid::Param which, float value) {
+    steps_.onEdit = [stepParam](int step, chaiplug::StepGrid::Param which, float value) {
         if (auto* par = stepParam(step, which)) {
             const float to = par->convertTo0to1(value);
             if (!juce::exactlyEqual(par->getValue(), to)) par->setValueNotifyingHost(to);
         }
     };
-    steps_.onGesture = [stepParam](int step, wcplug::StepGrid::Param which, bool begin) {
+    steps_.onGesture = [stepParam](int step, chaiplug::StepGrid::Param which, bool begin) {
         if (auto* par = stepParam(step, which)) begin ? par->beginChangeGesture() : par->endChangeGesture();
     };
 
@@ -345,8 +345,8 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
     plate_.addAndMakeVisible(modWheel_);
     keyboard_.setAvailableRange(24, 108);
     keyboard_.setLowestVisibleKey(36);
-    keyboard_.setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId, CremeLook::kAccent.withAlpha(0.7f));
-    keyboard_.setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId, CremeLook::kAccent.withAlpha(0.25f));
+    keyboard_.setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId, ChaiLook::kAccent.withAlpha(0.7f));
+    keyboard_.setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId, ChaiLook::kAccent.withAlpha(0.25f));
     keyboard_.setColour(juce::MidiKeyboardComponent::whiteNoteColourId, juce::Colour(0xfff3ead9));
     plate_.addAndMakeVisible(keyboard_);
 
@@ -360,25 +360,25 @@ WaldoCremeEditor::WaldoCremeEditor(WaldoCremeProcessor& p)
     startTimerHz(30);
 }
 
-WaldoCremeEditor::~WaldoCremeEditor() {
+ChaiLatteEditor::~ChaiLatteEditor() {
     stopTimer();
     if (aboutBox_ != nullptr) aboutBox_->dismiss();
     setLookAndFeel(nullptr);
 }
 
-WaldoCremeEditor::Control* WaldoCremeEditor::control(const juce::String& id) {
+ChaiLatteEditor::Control* ChaiLatteEditor::control(const juce::String& id) {
     for (auto& c : controls_)
         if (c.id == id) return &c;
     return nullptr;
 }
 
-void WaldoCremeEditor::showAbout() {
+void ChaiLatteEditor::showAbout() {
     if (aboutBox_ != nullptr) return;
     aboutBox_ = &juce::CallOutBox::launchAsynchronously(std::make_unique<AboutPanel>(),
                                                         getLocalArea(&about_, about_.getLocalBounds()), this);
 }
 
-void WaldoCremeEditor::showMidiMenu(const juce::String& id, juce::Component& target) {
+void ChaiLatteEditor::showMidiMenu(const juce::String& id, juce::Component& target) {
     auto* param = proc_.parameters().getParameter(id);
     if (param == nullptr) return;
     auto& learn = proc_.midiLearn();
@@ -392,7 +392,7 @@ void WaldoCremeEditor::showMidiMenu(const juce::String& id, juce::Component& tar
     menu.addSeparator();
     menu.addItem(3, "Remove all controllers", learn.any());
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&target),
-                       [safe = juce::Component::SafePointer<WaldoCremeEditor>(this), id, armed](int result) {
+                       [safe = juce::Component::SafePointer<ChaiLatteEditor>(this), id, armed](int result) {
                            if (safe == nullptr) return;
                            auto& l = safe->proc_.midiLearn();
                            if (result == 1) l.learn(armed ? juce::String() : id);
@@ -402,7 +402,7 @@ void WaldoCremeEditor::showMidiMenu(const juce::String& id, juce::Component& tar
                        });
 }
 
-bool WaldoCremeEditor::showsParameter(const juce::String& id) const {
+bool ChaiLatteEditor::showsParameter(const juce::String& id) const {
     for (const auto& c : controls_)
         if (c.id == id)
             for (const auto& row : rowsOf(page_))
@@ -410,7 +410,7 @@ bool WaldoCremeEditor::showsParameter(const juce::String& id) const {
     return false;
 }
 
-void WaldoCremeEditor::showPage(Page p) {
+void ChaiLatteEditor::showPage(Page p) {
     page_ = p;
     pageButtons_[static_cast<std::size_t>(p)].setToggleState(true, juce::dontSendNotification);
     const auto rows = rowsOf(p);
@@ -428,9 +428,9 @@ void WaldoCremeEditor::showPage(Page p) {
     repaint();
 }
 
-void WaldoCremeEditor::paint(juce::Graphics& g) { g.fillAll(CremeLook::kBack); }
+void ChaiLatteEditor::paint(juce::Graphics& g) { g.fillAll(ChaiLook::kBack); }
 
-void WaldoCremeEditor::resized() {
+void ChaiLatteEditor::resized() {
     if (sized_) proc_.setEditorWidth(getWidth());
     const float scale = juce::jmin(static_cast<float>(getWidth()) / static_cast<float>(kDesignWidth),
                                    static_cast<float>(getHeight()) / static_cast<float>(kDesignHeight));
@@ -445,7 +445,7 @@ namespace {
 constexpr int kRowsLeft = 8;
 }
 
-void WaldoCremeEditor::layout() {
+void ChaiLatteEditor::layout() {
     // header
     lcd_.setBounds(262, 12, 340, 90);
     prev_.setBounds(614, 14, 34, 26);
@@ -484,11 +484,11 @@ void WaldoCremeEditor::layout() {
     keyboard_.setKeyWidth(static_cast<float>(keyboard_.getWidth()) / 35.0f);  // five octaves of white keys
 }
 
-void WaldoCremeEditor::paintPlate(juce::Graphics& g) {
-    g.fillAll(CremeLook::kBack);
+void ChaiLatteEditor::paintPlate(juce::Graphics& g) {
+    g.fillAll(ChaiLook::kBack);
     // header plate: dark roast wood-brown with a fine grain
     const auto plate = juce::Rectangle<float>(0, 0, static_cast<float>(kDesignWidth), kHeader - 4.0f);
-    g.setGradientFill(juce::ColourGradient(juce::Colour(wcplug::theme::plateTop), 0, 0, juce::Colour(wcplug::theme::plateBottom), 0,
+    g.setGradientFill(juce::ColourGradient(juce::Colour(chaiplug::theme::plateTop), 0, 0, juce::Colour(chaiplug::theme::plateBottom), 0,
                                            plate.getBottom(), false));
     g.fillRect(plate);
     juce::Random grain(71);
@@ -496,17 +496,17 @@ void WaldoCremeEditor::paintPlate(juce::Graphics& g) {
         g.setColour(juce::Colours::white.withAlpha(0.01f + 0.015f * grain.nextFloat()));
         g.drawHorizontalLine(y, 0, plate.getRight());
     }
-    g.setColour(CremeLook::kAccent);
+    g.setColour(ChaiLook::kAccent);
     g.fillRect(0.0f, plate.getBottom() - 3.0f, plate.getWidth(), 3.0f);
     // wordmark
-    g.setFont(wcplug::uiFont(30.0f, true));
-    g.setColour(CremeLook::kText);
-    g.drawText("WALDO", 16, 14, 100, 34, juce::Justification::centredLeft);
-    const int gap = juce::roundToInt(juce::GlyphArrangement::getStringWidth(wcplug::uiFont(30.0f, true), "WALDO")) + 8;
-    g.setColour(CremeLook::kAccent);
+    g.setFont(chaiplug::uiFont(30.0f, true));
+    g.setColour(ChaiLook::kText);
+    g.drawText("CHAI", 16, 14, 100, 34, juce::Justification::centredLeft);
+    const int gap = juce::roundToInt(juce::GlyphArrangement::getStringWidth(chaiplug::uiFont(30.0f, true), "CHAI")) + 8;
+    g.setColour(ChaiLook::kAccent);
     g.drawText(wordmarkTail(), 16 + gap, 14, 140, 34, juce::Justification::centredLeft);
-    g.setFont(wcplug::uiFont(9.5f, true));
-    g.setColour(CremeLook::kDim);
+    g.setFont(chaiplug::uiFont(9.5f, true));
+    g.setColour(ChaiLook::kDim);
     g.drawText(juce::String(juce::CharPointer_UTF8("STRING MACHINE  \xc2\xb7  TEXTURE  LINES  SECTION")), 17, 46, 240, 14, juce::Justification::centredLeft);
     g.drawText("v" VERSION, 17, 60, 100, 12, juce::Justification::centredLeft);
     g.drawText("VOLUME", kDesignWidth - 84, 90, 70, 12, juce::Justification::centred);
@@ -516,10 +516,10 @@ void WaldoCremeEditor::paintPlate(juce::Graphics& g) {
     const int rowsWidth = kGroupLabel + 10 * kCell + 2 * kGap + 8;
     for (std::size_t ri = 0; ri < rows.size(); ++ri) {
         const int y = kHeader + 8 + static_cast<int>(ri) * kRow;
-        wcplug::drawPanel(g, juce::Rectangle<float>(kRowsLeft, static_cast<float>(y), static_cast<float>(rowsWidth), kRow - 6.0f), CremeLook::kPanel);
-        g.setFont(wcplug::uiFont(12.0f, true));
+        chaiplug::drawPanel(g, juce::Rectangle<float>(kRowsLeft, static_cast<float>(y), static_cast<float>(rowsWidth), kRow - 6.0f), ChaiLook::kPanel);
+        g.setFont(chaiplug::uiFont(12.0f, true));
         for (int gi = 0; gi < rows[ri].size(); ++gi) {
-            g.setColour(gi == 0 ? CremeLook::kAccent : CremeLook::kAccent.withAlpha(0.7f));
+            g.setColour(gi == 0 ? ChaiLook::kAccent : ChaiLook::kAccent.withAlpha(0.7f));
             g.drawText(rows[ri][gi].toUpperCase(), kRowsLeft + 12, y + 10 + gi * 18, kGroupLabel - 14, 16,
                        juce::Justification::centredLeft);
         }
@@ -542,27 +542,27 @@ void WaldoCremeEditor::paintPlate(juce::Graphics& g) {
         const int top = page_ == Page::Fx ? kHeader + 8 : kHeader + 8 + 3 * kRow;
         const int h = page_ == Page::Fx ? kRows * kRow - 6 : 2 * kRow - 6;
         const auto box = juce::Rectangle<float>(static_cast<float>(graphX), static_cast<float>(top), kGraph, static_cast<float>(h));
-        wcplug::drawPanel(g, box, CremeLook::kPanel.darker(0.2f));
+        chaiplug::drawPanel(g, box, ChaiLook::kPanel.darker(0.2f));
         auto t = box.reduced(12.0f, 10.0f);
         if (page_ == Page::Fx) {
-            g.setColour(CremeLook::kAccent);
-            g.setFont(wcplug::uiFont(11.0f, true));
+            g.setColour(ChaiLook::kAccent);
+            g.setFont(chaiplug::uiFont(11.0f, true));
             g.drawText("SIGNAL FLOW", t.removeFromTop(16.0f), juce::Justification::centredLeft);
             const bool parallel = proc_.value("fx_routing") > 0.5f;
             const char* lines[] = {"Texture  Lines  Section", "each part: Send To", parallel ? "FX 1 -> out,  FX 2 -> out" : "FX 1 -> FX 2 -> out",
                                    "Direct -> out", ""};
-            g.setFont(wcplug::monoFont(12.0f));
-            g.setColour(CremeLook::kText);
+            g.setFont(chaiplug::monoFont(12.0f));
+            g.setColour(ChaiLook::kText);
             for (const auto* l : lines) g.drawText(l, t.removeFromTop(20.0f), juce::Justification::centredLeft);
             t.removeFromTop(8.0f);
         }
-        g.setColour(CremeLook::kDim);
-        g.setFont(wcplug::uiFont(12.0f));
+        g.setColour(ChaiLook::kDim);
+        g.setFont(chaiplug::uiFont(12.0f));
         g.drawFittedText(kPageHelp[static_cast<int>(page_)], t.toNearestInt(), juce::Justification::topLeft, 12, 1.0f);
     }
 }
 
-void WaldoCremeEditor::timerCallback() {
+void ChaiLatteEditor::timerCallback() {
     updateGraphs();
     updateLabels();
     updateLcd();
@@ -570,9 +570,9 @@ void WaldoCremeEditor::timerCallback() {
     modWheel_.setShown(proc_.modWheel());
 }
 
-void WaldoCremeEditor::updateLabels() {
+void ChaiLatteEditor::updateLabels() {
     const int type = juce::roundToInt(proc_.value("tx_type"));
-    const bool strings = wc::isStrings(type), wavetable = wc::isWavetable(type), fm = wc::isFm(type);
+    const bool strings = chai::isStrings(type), wavetable = chai::isWavetable(type), fm = chai::isFm(type);
     const auto setLabel = [this](const juce::String& id, const juce::String& text) {
         if (auto* c = control(id); c && c->label->getText() != text) c->label->setText(text, juce::dontSendNotification);
     };
@@ -592,22 +592,22 @@ void WaldoCremeEditor::updateLabels() {
     for (const auto* id : {"tx_mod_attack", "tx_mod_decay", "tx_mod_sustain", "tx_mod_release"}) dim(id, !strings);
     dim("tx_feedback", fm);
 
-    const auto fx = wc::fx1Labels(static_cast<wc::Fx1Type>(juce::jlimit(0, wc::kFx1Types - 1, juce::roundToInt(proc_.value("fx1_type")))));
+    const auto fx = chai::fx1Labels(static_cast<chai::Fx1Type>(juce::jlimit(0, chai::kFx1Types - 1, juce::roundToInt(proc_.value("fx1_type")))));
     setLabel("fx1_amount", fx.amount);
     setLabel("fx1_control", fx.control);
     setLabel("fx1_amount2", fx.amount2);
     setLabel("fx1_control2", fx.control2);
 }
 
-void WaldoCremeEditor::updateGraphs() {
+void ChaiLatteEditor::updateGraphs() {
     const auto p = reader_.read();
-    using Env = wcplug::EnvGraph::Env;
-    const auto secs = [](float k) { return wc::envSeconds(k); };
+    using Env = chaiplug::EnvGraph::Env;
+    const auto secs = [](float k) { return chai::envSeconds(k); };
     switch (page_) {
         case Page::Texture: {
             const Env amp{secs(p.texture.attack), secs(p.texture.decay), p.texture.sustain, secs(p.texture.release), true};
             const Env mod{secs(p.texture.modAttack), secs(p.texture.modDecay), p.texture.modSustain, secs(p.texture.modRelease),
-                          !wc::isStrings(p.texture.type)};
+                          !chai::isStrings(p.texture.type)};
             envGraph_.set("Texture envelopes", amp, "Amp", mod, "Mod");
             break;
         }
@@ -627,9 +627,9 @@ void WaldoCremeEditor::updateGraphs() {
     steps_.set(p.arp);
 }
 
-void WaldoCremeEditor::updateLcd() {
+void ChaiLatteEditor::updateLcd() {
     // the parameter touched last, in the LCD's bottom line
-    const auto& specs = wcplug::paramSpecs();
+    const auto& specs = chaiplug::paramSpecs();
     auto now = reader_.values();
     if (lastValues_.size() == now.size())
         for (std::size_t i = 0; i < now.size(); ++i)
@@ -660,7 +660,7 @@ void WaldoCremeEditor::updateLcd() {
     lcd_.setLines(top, main, bottom);
 }
 
-void WaldoCremeEditor::showPresetMenu() {
+void ChaiLatteEditor::showPresetMenu() {
     const auto& bank = proc_.bank();
     juce::PopupMenu menu;
     menu.setLookAndFeel(&look_);
@@ -685,14 +685,14 @@ void WaldoCremeEditor::showPresetMenu() {
     });
 }
 
-void WaldoCremeEditor::stepPreset(int delta) {
+void ChaiLatteEditor::stepPreset(int delta) {
     const int n = static_cast<int>(proc_.bank().presets().size());
     if (n == 0) return;
     const int i = proc_.presetIndex();
     proc_.loadPreset(i < 0 ? (delta > 0 ? 0 : n - 1) : (i + delta + n) % n);
 }
 
-void WaldoCremeEditor::askSave() {
+void ChaiLatteEditor::askSave() {
     auto* w = new juce::AlertWindow("Save Preset", "Saved to " + proc_.userPresetFolder().getFullPathName(),
                                     juce::MessageBoxIconType::NoIcon);
     const int i = proc_.presetIndex();
@@ -701,7 +701,7 @@ void WaldoCremeEditor::askSave() {
     w->addButton("Save", 1, juce::KeyPress(juce::KeyPress::returnKey));
     w->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
     // the dialog is its own window and can outlive the editor
-    juce::Component::SafePointer<WaldoCremeEditor> self(this);
+    juce::Component::SafePointer<ChaiLatteEditor> self(this);
     w->enterModalState(true, juce::ModalCallbackFunction::create([self, w](int result) {
         if (self == nullptr || result != 1) return;
         auto cat = w->getTextEditorContents("category").trim();

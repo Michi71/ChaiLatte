@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Michi71
 """Turn VSCO 2 Community Edition string recordings into looped multisounds
-(16-bit mono WAV + SFZ + manifest.json) for Waldo Creme's Section part.
+(16-bit mono WAV + SFZ + manifest.json) for Chai Latte's Section part.
 
 The recordings are long sustained notes without loop points. For each note:
 

@@ -5,15 +5,15 @@
 #include <map>
 #include <optional>
 
-#include <wc/sfz.h>
+#include <chai/sfz.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 namespace {
 
 constexpr double kMaxSeconds = 60.0;
 
-std::optional<wc::SampleData> readSample(juce::AudioFormatManager& fm, std::unique_ptr<juce::InputStream> in,
+std::optional<chai::SampleData> readSample(juce::AudioFormatManager& fm, std::unique_ptr<juce::InputStream> in,
                                            const juce::String& name, juce::String& err) {
     if (!in) { err = "cannot open " + name; return std::nullopt; }
     std::unique_ptr<juce::AudioFormatReader> reader(fm.createReaderFor(std::move(in)));
@@ -27,7 +27,7 @@ std::optional<wc::SampleData> readSample(juce::AudioFormatManager& fm, std::uniq
     juce::AudioBuffer<float> buf(ch, n);
     reader->read(&buf, 0, n, 0, true, ch > 1);
 
-    wc::SampleData s;
+    chai::SampleData s;
     s.id = name.toStdString();
     s.rate = reader->sampleRate;
     s.data.resize(static_cast<std::size_t>(n));
@@ -63,20 +63,20 @@ LoadResult loadSfz(const juce::File& sfzFile) {
 
 LoadResult loadSfzText(const juce::String& name, const juce::String& text, const SampleOpener& open) {
     LoadResult res;
-    const auto parsed = wc::sfz::parse(text.toStdString());
+    const auto parsed = chai::sfz::parse(text.toStdString());
     for (const auto& w : parsed.warnings) res.messages.add(w);
 
     juce::AudioFormatManager fm;
     fm.registerBasicFormats();
 
-    auto inst = std::make_shared<wc::Instrument>();
+    auto inst = std::make_shared<chai::Instrument>();
     inst->name = name.toStdString();
     // a sample used by several regions with different loop settings is
     // prepared once per setting
     std::map<std::string, int> cache;
 
     for (const auto& r : parsed.regions) {
-        using LM = wc::sfz::Region::LoopMode;
+        using LM = chai::sfz::Region::LoopMode;
         const bool loops = !(r.loopMode == LM::NoLoop || r.loopMode == LM::OneShot);
         const std::string cacheKey = r.sample + "|" + std::to_string(r.loopStart.value_or(-1)) + "|" +
                                      std::to_string(r.loopEnd.value_or(-1)) + (loops ? "|loop" : "|shot");
@@ -98,7 +98,7 @@ LoadResult loadSfzText(const juce::String& name, const juce::String& text, const
             inst->samples.emplace_back(std::move(*s));
             cache[cacheKey] = index;
         }
-        wc::Zone z;
+        chai::Zone z;
         z.sample = index;
         z.loKey = r.loKey;
         z.hiKey = r.hiKey;
@@ -119,4 +119,4 @@ LoadResult loadSfzText(const juce::String& name, const juce::String& text, const
     return res;
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

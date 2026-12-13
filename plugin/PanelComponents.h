@@ -12,9 +12,9 @@
 
 #include <functional>
 
-#include <wc/program.h>
+#include <chai/program.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 // The panel's fonts, compiled in (assets/fonts): Roboto Condensed for
 // captions and values, Roboto Mono for the LCD.
@@ -75,7 +75,7 @@ class StepGrid final : public juce::Component, public juce::SettableTooltipClien
 public:
     enum class Param { On, Transpose, Tie, Velocity };
     StepGrid();
-    void set(const wc::ArpParams& a);
+    void set(const chai::ArpParams& a);
     void follow(int step);  // -1: none
     void paint(juce::Graphics&) override;
     void mouseDown(const juce::MouseEvent&) override;
@@ -91,7 +91,7 @@ public:
 private:
     juce::Rectangle<float> area() const { return getLocalBounds().toFloat().reduced(6.0f, 6.0f).withTrimmedTop(14.0f); }
 
-    wc::ArpParams p_;
+    chai::ArpParams p_;
     int held_ = -1, playing_ = -1;
     Param heldParam_ = Param::Velocity;
     bool dragged_ = false;
@@ -172,4 +172,4 @@ public:
 // Draws a bevelled hardware panel (used by the editor for its sections).
 void drawPanel(juce::Graphics& g, juce::Rectangle<float> r, juce::Colour base);
 
-}  // namespace wcplug
+}  // namespace chaiplug

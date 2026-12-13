@@ -4,15 +4,15 @@
 
 #include <unordered_map>
 
-#include <wc/arp.h>
-#include <wc/effects.h>
-#include <wc/fm.h>
-#include <wc/strings.h>
-#include <wc/wavetable.h>
+#include <chai/arp.h>
+#include <chai/effects.h>
+#include <chai/fm.h>
+#include <chai/strings.h>
+#include <chai/wavetable.h>
 
 #include "FactorySamples.h"
 
-namespace wcplug {
+namespace chaiplug {
 
 namespace {
 
@@ -40,7 +40,7 @@ ParamSpec ch(const juce::String& id, const juce::String& name, const juce::Strin
 }
 
 // The routing and range of a part: prefix_xx, in the row "<Part> Part".
-void addCommon(std::vector<ParamSpec>& v, const juce::String& p, const juce::String& group, const wc::PartCommon& d) {
+void addCommon(std::vector<ParamSpec>& v, const juce::String& p, const juce::String& group, const chai::PartCommon& d) {
     v.push_back(flt(p + "_volume", "Volume", group, d.volume));
     v.push_back(flt(p + "_pan", "Pan", group, d.pan, -1.0f, 1.0f));
     v.push_back(flt(p + "_velo", "Velo Sens", group, d.veloSens));
@@ -54,7 +54,7 @@ void addCommon(std::vector<ParamSpec>& v, const juce::String& p, const juce::Str
 }
 
 std::vector<ParamSpec> build() {
-    const wc::Program d;
+    const chai::Program d;
     std::vector<ParamSpec> v;
     const auto& t = d.texture;
     // ---- Texture
@@ -124,7 +124,7 @@ std::vector<ParamSpec> build() {
     // ---- Effects
     const auto& f = d.fx;
     juce::StringArray fx1;
-    for (const auto* n : wc::fx1Names()) fx1.add(n);
+    for (const auto* n : chai::fx1Names()) fx1.add(n);
     v.push_back(ch("fx1_on", "FX 1", "FX 1", kOnOff, f.fx1On ? 1 : 0));
     v.push_back(ch("fx1_type", "Type", "FX 1", fx1, static_cast<int>(f.fx1), true));
     v.push_back(flt("fx1_amount", "Amount", "FX 1", f.fx1Amount));
@@ -141,7 +141,7 @@ std::vector<ParamSpec> build() {
     // ---- Arpeggiator / sequencer
     const auto& a = d.arp;
     juce::StringArray div;
-    for (const auto* n : wc::arpDivisionNames()) div.add(n);
+    for (const auto* n : chai::arpDivisionNames()) div.add(n);
     v.push_back(ch("arp_mode", "Mode", "Arp", {"Off", "Arp", "Seq"}, static_cast<int>(a.mode)));
     v.push_back(ch("arp_pattern", "Pattern", "Arp", {"Up", "Down", "Up/Down", "Random", "Order", "Chord"}, static_cast<int>(a.pattern)));
     v.push_back(in("arp_octaves", "Octaves", "Arp", 1, 4, a.octaves));
@@ -150,8 +150,8 @@ std::vector<ParamSpec> build() {
     v.push_back(flt("arp_swing", "Swing", "Arp", a.swing));
     v.push_back(ch("arp_hold", "Hold", "Arp", kOnOff, a.hold ? 1 : 0));
     v.push_back(in("arp_tempo", "Tempo", "Arp", 40, 240, static_cast<int>(a.tempo)));
-    v.push_back(in("seq_length", "Steps", "Arp", 1, wc::ArpParams::kSteps, a.length));
-    for (int k = 1; k <= wc::ArpParams::kSteps; ++k) {
+    v.push_back(in("seq_length", "Steps", "Arp", 1, chai::ArpParams::kSteps, a.length));
+    for (int k = 1; k <= chai::ArpParams::kSteps; ++k) {
         const juce::String p = "seq" + juce::String(k) + "_", n = "Step " + juce::String(k) + " ";
         const auto& st = a.steps[static_cast<std::size_t>(k - 1)];
         v.push_back(ch(p + "on", n + "On", "Steps", kOnOff, st.on ? 1 : 0));
@@ -168,8 +168,8 @@ std::vector<ParamSpec> build() {
 
 juce::StringArray textureTypeNames() {
     juce::StringArray a{"Strings"};
-    for (const auto* n : wc::Wavetables::names()) a.add(n);
-    for (const auto& t : wc::fmTypes()) a.add(t.name);
+    for (const auto* n : chai::Wavetables::names()) a.add(n);
+    for (const auto& t : chai::fmTypes()) a.add(t.name);
     return a;
 }
 
@@ -229,7 +229,7 @@ namespace {
 // The index of every parameter the program reads, found once (on the message
 // thread: ProgramReader's constructor asks first), so that the audio thread
 // reads by index without building a string or touching a map.
-#define WC_PARAM_IDS(X) \
+#define CHAI_PARAM_IDS(X) \
     X(tx_type) X(tx_variation) X(tx_animate) X(tx_depth) X(tx_pitch) X(tx_ens_type) \
     X(tx_ensemble) X(tx_ani_speed) X(tx_ani_by) X(tx_ani_wave) X(tx_vib_depth) X(tx_vib_speed) \
     X(tx_vib_by) X(tx_feedback) X(tx_cutoff) X(tx_resonance) X(tx_filter_env) X(tx_cut_depth) \
@@ -250,17 +250,17 @@ namespace {
     X(sc_send)
 
 struct Idx {
-#define WC_DECLARE(n) int n = -1;
-    WC_PARAM_IDS(WC_DECLARE)
-#undef WC_DECLARE
+#define CHAI_DECLARE(n) int n = -1;
+    CHAI_PARAM_IDS(CHAI_DECLARE)
+#undef CHAI_DECLARE
 };
 
 const Idx& idx() {
     static const Idx i = [] {
         Idx r;
-#define WC_FIND(n) r.n = indexOfSpec(#n);
-        WC_PARAM_IDS(WC_FIND)
-#undef WC_FIND
+#define CHAI_FIND(n) r.n = indexOfSpec(#n);
+        CHAI_PARAM_IDS(CHAI_FIND)
+#undef CHAI_FIND
         return r;
     }();
     return i;
@@ -277,7 +277,7 @@ struct CommonIdx {
     int volume, pan, velo, bend, channel, minNote, maxNote, transpose, arp, send;
 };
 
-void readCommon(const Values& x, const CommonIdx& d, wc::PartCommon& c) noexcept {
+void readCommon(const Values& x, const CommonIdx& d, chai::PartCommon& c) noexcept {
     c.volume = x.f(d.volume);
     c.pan = x.f(d.pan);
     c.veloSens = x.f(d.velo);
@@ -287,13 +287,13 @@ void readCommon(const Values& x, const CommonIdx& d, wc::PartCommon& c) noexcept
     c.maxNote = x.i(d.maxNote);
     c.transpose = x.i(d.transpose);
     c.arp = x.b(d.arp);
-    c.send = static_cast<wc::Send>(std::clamp(x.i(d.send), 0, 2));
+    c.send = static_cast<chai::Send>(std::clamp(x.i(d.send), 0, 2));
 }
 
 }  // namespace
 
-wc::Program programFromValues(const std::vector<float>& values) noexcept {
-    wc::Program p;
+chai::Program programFromValues(const std::vector<float>& values) noexcept {
+    chai::Program p;
     const Values x{values};
     const Idx& n = idx();
     auto& t = p.texture;
@@ -305,18 +305,18 @@ wc::Program programFromValues(const std::vector<float>& values) noexcept {
     t.ensembleType = x.i(n.tx_ens_type);
     t.ensemble = x.f(n.tx_ensemble);
     t.aniSpeed = x.f(n.tx_ani_speed);
-    t.aniBy = static_cast<wc::ModBy>(x.i(n.tx_ani_by));
+    t.aniBy = static_cast<chai::ModBy>(x.i(n.tx_ani_by));
     t.aniWave = x.i(n.tx_ani_wave);
     t.vibDepth = x.f(n.tx_vib_depth);
     t.vibSpeed = x.f(n.tx_vib_speed);
-    t.vibBy = static_cast<wc::ModBy>(x.i(n.tx_vib_by));
+    t.vibBy = static_cast<chai::ModBy>(x.i(n.tx_vib_by));
     t.feedback = x.f(n.tx_feedback);
     t.cutoff = x.f(n.tx_cutoff);
     t.resonance = x.f(n.tx_resonance);
     t.filterEnv = x.f(n.tx_filter_env);
     t.cutDepth = x.f(n.tx_cut_depth);
     t.cutSpeed = x.f(n.tx_cut_speed);
-    t.cutBy = static_cast<wc::ModBy>(x.i(n.tx_cut_by));
+    t.cutBy = static_cast<chai::ModBy>(x.i(n.tx_cut_by));
     t.cutWave = x.i(n.tx_cut_wave);
     t.attack = x.f(n.tx_attack);
     t.decay = x.f(n.tx_decay);
@@ -339,8 +339,8 @@ wc::Program programFromValues(const std::vector<float>& values) noexcept {
     l.decay = x.f(n.ln_decay);
     l.sustain = x.b(n.ln_env);
     l.octave = x.i(n.ln_octave);
-    l.mode = static_cast<wc::LinesMode>(x.i(n.ln_mode));
-    l.glide = static_cast<wc::Glide>(x.i(n.ln_glide));
+    l.mode = static_cast<chai::LinesMode>(x.i(n.ln_mode));
+    l.glide = static_cast<chai::Glide>(x.i(n.ln_glide));
     l.glideTime = x.f(n.ln_glide_time);
     readCommon(x, {n.ln_volume, n.ln_pan, n.ln_velo, n.ln_bend, n.ln_channel, n.ln_min_note, n.ln_max_note, n.ln_transpose, n.ln_arp, n.ln_send}, l.common);
 
@@ -357,7 +357,7 @@ wc::Program programFromValues(const std::vector<float>& values) noexcept {
 
     auto& f = p.fx;
     f.fx1On = x.b(n.fx1_on);
-    f.fx1 = static_cast<wc::Fx1Type>(std::clamp(x.i(n.fx1_type), 0, wc::kFx1Types - 1));
+    f.fx1 = static_cast<chai::Fx1Type>(std::clamp(x.i(n.fx1_type), 0, chai::kFx1Types - 1));
     f.fx1Amount = x.f(n.fx1_amount);
     f.fx1Control = x.f(n.fx1_control);
     f.fx1Amount2 = x.f(n.fx1_amount2);
@@ -370,8 +370,8 @@ wc::Program programFromValues(const std::vector<float>& values) noexcept {
     f.parallel = x.b(n.fx_routing);
 
     auto& a = p.arp;
-    a.mode = static_cast<wc::ArpMode>(x.i(n.arp_mode));
-    a.pattern = static_cast<wc::ArpPattern>(x.i(n.arp_pattern));
+    a.mode = static_cast<chai::ArpMode>(x.i(n.arp_mode));
+    a.pattern = static_cast<chai::ArpPattern>(x.i(n.arp_pattern));
     a.octaves = x.i(n.arp_octaves);
     a.division = x.i(n.arp_division);
     a.gate = x.f(n.arp_gate);
@@ -380,7 +380,7 @@ wc::Program programFromValues(const std::vector<float>& values) noexcept {
     a.tempo = x.f(n.arp_tempo);
     a.length = x.i(n.seq_length);
     // the steps sit in one block, four values each: on, transpose, tie, velocity
-    for (int k = 0; k < wc::ArpParams::kSteps; ++k) {
+    for (int k = 0; k < chai::ArpParams::kSteps; ++k) {
         const int base = n.seq1_on + 4 * k;
         auto& st = a.steps[static_cast<std::size_t>(k)];
         st.on = x.b(base);
@@ -398,7 +398,7 @@ ProgramReader::ProgramReader(juce::AudioProcessorValueTreeState& s) {
     values_.resize(v_.size());
 }
 
-wc::Program ProgramReader::read() const noexcept {
+chai::Program ProgramReader::read() const noexcept {
     for (std::size_t i = 0; i < v_.size(); ++i) values_[i] = v_[i] ? v_[i]->load(std::memory_order_relaxed) : 0.0f;
     return programFromValues(values_);
 }
@@ -409,4 +409,4 @@ std::vector<float> ProgramReader::values() const {
     return out;
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

@@ -16,7 +16,7 @@
 #include <string_view>
 #include <vector>
 
-namespace wc::sfz {
+namespace chai::sfz {
 
 struct Region {
     std::string sample;      // path relative to the .sfz (default_path applied)
@@ -232,4 +232,4 @@ inline Result parse(std::string_view text) {
     return r;
 }
 
-}  // namespace wc::sfz
+}  // namespace chai::sfz

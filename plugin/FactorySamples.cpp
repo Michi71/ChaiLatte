@@ -9,7 +9,7 @@
 
 #include "SfzLoader.h"
 
-namespace wcplug {
+namespace chaiplug {
 
 namespace {
 
@@ -66,9 +66,9 @@ const std::vector<std::string>& factorySampleNames() {
     return names;
 }
 
-const wc::Library& factorySamples() {
-    static const wc::Library list = [] {
-        wc::Library v;
+const chai::Library& factorySamples() {
+    static const chai::Library list = [] {
+        chai::Library v;
         for (const auto& e : entries()) {
             const Bank* bank = e.bank;
             const auto opener = [bank](const juce::String& path) -> std::unique_ptr<juce::InputStream> {
@@ -78,7 +78,7 @@ const wc::Library& factorySamples() {
                 return std::make_unique<juce::MemoryInputStream>(d, static_cast<size_t>(size), false);
             };
             int size = 0;
-            std::shared_ptr<const wc::Instrument> inst;
+            std::shared_ptr<const chai::Instrument> inst;
             if (const char* sfz = bank->resource(juce::String(e.id) + ".sfz", size)) {
                 auto res = loadSfzText(juce::String(e.name), juce::String::fromUTF8(sfz, size), opener);
                 jassert(res.instrument != nullptr);
@@ -91,4 +91,4 @@ const wc::Library& factorySamples() {
     return list;
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

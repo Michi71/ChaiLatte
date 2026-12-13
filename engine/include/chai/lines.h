@@ -17,10 +17,10 @@
 #include <array>
 #include <cmath>
 
-#include "wc/dsp.h"
-#include "wc/program.h"
+#include "chai/dsp.h"
+#include "chai/program.h"
 
-namespace wc {
+namespace chai {
 
 class LinesPart {
 public:
@@ -236,4 +236,4 @@ private:
     ModLfo vib_, pwm_, trem_;
 };
 
-}  // namespace wc
+}  // namespace chai

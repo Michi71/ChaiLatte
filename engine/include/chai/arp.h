@@ -20,10 +20,10 @@
 #include <cmath>
 #include <cstdint>
 
-#include "wc/dsp.h"
-#include "wc/program.h"
+#include "chai/dsp.h"
+#include "chai/program.h"
 
-namespace wc {
+namespace chai {
 
 // quarter notes per step
 inline const std::array<double, 6>& arpDivisions() {
@@ -265,4 +265,4 @@ private:
     Rng rng_{4242};
 };
 
-}  // namespace wc
+}  // namespace chai

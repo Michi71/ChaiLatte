@@ -7,9 +7,9 @@
 // three-band EQ.
 #pragma once
 
-#include "wc/fx/common.h"
+#include "chai/fx/common.h"
 
-namespace wc::fx {
+namespace chai::fx {
 
 // tanh with ADAA: y = (F(x) - F(x1)) / (x - x1), F = log cosh
 class SoftClip {
@@ -160,4 +160,4 @@ private:
     Biquad l1_, l2_, l3_, r1_, r2_, r3_;
 };
 
-}  // namespace wc::fx
+}  // namespace chai::fx

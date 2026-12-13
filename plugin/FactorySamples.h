@@ -11,15 +11,15 @@
 #include <string>
 #include <vector>
 
-#include <wc/section.h>
+#include <chai/section.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 // Names in library order (from the manifests, without loading any audio).
 const std::vector<std::string>& factorySampleNames();
 
 // The prepared multisounds, same order. The first call loads them (about
 // 45 MB of PCM); later calls return the same library.
-const wc::Library& factorySamples();
+const chai::Library& factorySamples();
 
-}  // namespace wcplug
+}  // namespace chaiplug

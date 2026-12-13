@@ -19,12 +19,12 @@
 #include <memory>
 #include <vector>
 
-#include "wc/dsp.h"
-#include "wc/instrument.h"
-#include "wc/program.h"
-#include "wc/sinc.h"
+#include "chai/dsp.h"
+#include "chai/instrument.h"
+#include "chai/program.h"
+#include "chai/sinc.h"
 
-namespace wc {
+namespace chai {
 
 // One read head on a prepared sample: mip level, position and step.
 struct Reader {
@@ -235,4 +235,4 @@ private:
     ModLfo vib_;
 };
 
-}  // namespace wc
+}  // namespace chai

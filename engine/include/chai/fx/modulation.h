@@ -8,9 +8,9 @@
 
 #include <array>
 
-#include "wc/fx/common.h"
+#include "chai/fx/common.h"
 
-namespace wc::fx {
+namespace chai::fx {
 
 class Chorus {
 public:
@@ -142,4 +142,4 @@ private:
     Lfo lfo_;
 };
 
-}  // namespace wc::fx
+}  // namespace chai::fx

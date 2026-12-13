@@ -19,13 +19,13 @@
 #include <cmath>
 #include <vector>
 
-#include "wc/dsp.h"
-#include "wc/fm.h"
-#include "wc/program.h"
-#include "wc/strings.h"
-#include "wc/wavetable.h"
+#include "chai/dsp.h"
+#include "chai/fm.h"
+#include "chai/program.h"
+#include "chai/strings.h"
+#include "chai/wavetable.h"
 
-namespace wc {
+namespace chai {
 
 constexpr int kControlBlock = 32;
 
@@ -287,4 +287,4 @@ private:
     std::vector<float> wt_;
 };
 
-}  // namespace wc
+}  // namespace chai

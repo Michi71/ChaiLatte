@@ -13,7 +13,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 class MidiLearn {
 public:
@@ -56,4 +56,4 @@ private:
     std::atomic<int> armed_{-1};
 };
 
-}  // namespace wcplug
+}  // namespace chaiplug

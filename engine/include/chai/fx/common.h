@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace wc::fx {
+namespace chai::fx {
 
 constexpr double kPi = 3.14159265358979323846;
 
@@ -171,4 +171,4 @@ private:
 inline double lin(int k, double lo, double hi) { return lo + (hi - lo) * std::clamp(k, 0, 99) / 99.0; }
 inline double expo(int k, double lo, double hi) { return lo * std::pow(hi / lo, std::clamp(k, 0, 99) / 99.0); }
 
-}  // namespace wc::fx
+}  // namespace chai::fx

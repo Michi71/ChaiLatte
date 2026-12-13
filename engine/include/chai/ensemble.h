@@ -15,10 +15,10 @@
 #include <algorithm>
 #include <cmath>
 
-#include "wc/dsp.h"
-#include "wc/fx/common.h"
+#include "chai/dsp.h"
+#include "chai/fx/common.h"
 
-namespace wc {
+namespace chai {
 
 class Ensemble {
 public:
@@ -85,4 +85,4 @@ private:
     double slow_ = 0.0, fast_ = 0.0, chorus_ = 0.0;
 };
 
-}  // namespace wc
+}  // namespace chai

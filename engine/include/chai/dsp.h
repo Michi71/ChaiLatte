@@ -12,7 +12,7 @@
 #include <cmath>
 #include <cstdint>
 
-namespace wc {
+namespace chai {
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kTwoPi = 2.0 * kPi;
@@ -230,4 +230,4 @@ private:
     std::uint32_t s_;
 };
 
-}  // namespace wc
+}  // namespace chai

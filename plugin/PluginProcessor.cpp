@@ -5,12 +5,12 @@
 #include "FactorySamples.h"
 #include "PluginEditor.h"
 
-WaldoCremeProcessor::WaldoCremeProcessor()
+ChaiLatteProcessor::ChaiLatteProcessor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts_(*this, nullptr, "WaldoCreme", wcplug::createLayout()),
+      apvts_(*this, nullptr, "ChaiLatte", chaiplug::createLayout()),
       programReader_(apvts_) {
     // shared by every instance, loaded once per process
-    engine_.setLibrary(&wcplug::factorySamples());
+    engine_.setLibrary(&chaiplug::factorySamples());
     userFolder_ = defaultUserPresetFolder();
     reloadUserPresets();
     // A learned controller reaches its parameter within 10 ms. The timer only
@@ -19,7 +19,7 @@ WaldoCremeProcessor::WaldoCremeProcessor()
     midiLearn_.onActive = [this] { updateLearnTimer(); };
 }
 
-void WaldoCremeProcessor::updateLearnTimer() {
+void ChaiLatteProcessor::updateLearnTimer() {
     const juce::ScopedLock lock(learnTimerLock_);
     if (playing_ && midiLearn_.active()) {
         if (!isTimerRunning()) startTimerHz(100);
@@ -28,38 +28,38 @@ void WaldoCremeProcessor::updateLearnTimer() {
     }
 }
 
-void WaldoCremeProcessor::timerCallback() {
+void ChaiLatteProcessor::timerCallback() {
     midiLearn_.apply();
     updateLearnTimer();
 }
 
 // ---- presets
 
-float WaldoCremeProcessor::value(const juce::String& id) const {
+float ChaiLatteProcessor::value(const juce::String& id) const {
     const auto* v = apvts_.getRawParameterValue(id);
     return v ? v->load() : 0.0f;
 }
 
-void WaldoCremeProcessor::setValue(int specIndex, float plain) {
+void ChaiLatteProcessor::setValue(int specIndex, float plain) {
     if (specIndex < 0) return;
-    const auto& s = wcplug::paramSpecs()[static_cast<std::size_t>(specIndex)];
+    const auto& s = chaiplug::paramSpecs()[static_cast<std::size_t>(specIndex)];
     if (auto* p = apvts_.getParameter(s.id)) p->setValueNotifyingHost(p->convertTo0to1(plain));
 }
 
-void WaldoCremeProcessor::resetToInit() {
-    const auto defaults = wcplug::defaultValues();
+void ChaiLatteProcessor::resetToInit() {
+    const auto defaults = chaiplug::defaultValues();
     for (std::size_t i = 0; i < defaults.size(); ++i) setValue(static_cast<int>(i), defaults[i]);
     presetIndex_ = -1;
 }
 
-int WaldoCremeProcessor::getNumPrograms() { return std::max(1, static_cast<int>(bank_.presets().size())); }
+int ChaiLatteProcessor::getNumPrograms() { return std::max(1, static_cast<int>(bank_.presets().size())); }
 
-const juce::String WaldoCremeProcessor::getProgramName(int index) {
+const juce::String ChaiLatteProcessor::getProgramName(int index) {
     const auto& p = bank_.presets();
     return index >= 0 && index < static_cast<int>(p.size()) ? p[static_cast<std::size_t>(index)].name : juce::String("Init");
 }
 
-void WaldoCremeProcessor::loadPreset(int index) {
+void ChaiLatteProcessor::loadPreset(int index) {
     const auto& p = bank_.presets();
     if (index < 0 || index >= static_cast<int>(p.size())) return;
     const auto& values = p[static_cast<std::size_t>(index)].values;
@@ -67,24 +67,24 @@ void WaldoCremeProcessor::loadPreset(int index) {
     presetIndex_ = index;
 }
 
-juce::File WaldoCremeProcessor::defaultUserPresetFolder() {
-    return juce::File::getSpecialLocation(juce::File::userMusicDirectory).getChildFile("Waldo Creme").getChildFile("Presets");
+juce::File ChaiLatteProcessor::defaultUserPresetFolder() {
+    return juce::File::getSpecialLocation(juce::File::userMusicDirectory).getChildFile("Chai Latte").getChildFile("Presets");
 }
 
-void WaldoCremeProcessor::setUserPresetFolder(const juce::File& dir) {
+void ChaiLatteProcessor::setUserPresetFolder(const juce::File& dir) {
     userFolder_ = dir;
     reloadUserPresets();
 }
 
-void WaldoCremeProcessor::reloadUserPresets() {
+void ChaiLatteProcessor::reloadUserPresets() {
     const juce::String current = presetIndex_ >= 0 ? bank_.presets()[static_cast<std::size_t>(presetIndex_)].name : juce::String();
-    bank_ = wcplug::PresetBank::factory();
+    bank_ = chaiplug::PresetBank::factory();
     if (userFolder_.isDirectory()) bank_.addFolder(userFolder_);
     presetIndex_ = current.isEmpty() ? -1 : bank_.indexOf(current);
     updateHostDisplay(ChangeDetails().withProgramChanged(true));
 }
 
-juce::String WaldoCremeProcessor::savePreset(const juce::String& rawName, const juce::String& category) {
+juce::String ChaiLatteProcessor::savePreset(const juce::String& rawName, const juce::String& category) {
     const auto name = rawName.trim();
     if (name.isEmpty()) return "The preset needs a name.";
     const int existing = bank_.indexOf(name);
@@ -100,7 +100,7 @@ juce::String WaldoCremeProcessor::savePreset(const juce::String& rawName, const 
         if (other.isNotEmpty() && other != name)
             return "\"" + name + "\" would replace the file of \"" + other + "\"; choose another name.";
     }
-    if (!f.replaceWithText(wcplug::PresetBank::toJson(name, category, programReader_.values())))
+    if (!f.replaceWithText(chaiplug::PresetBank::toJson(name, category, programReader_.values())))
         return "Cannot write " + f.getFullPathName();
     reloadUserPresets();
     presetIndex_ = bank_.indexOf(name);
@@ -109,7 +109,7 @@ juce::String WaldoCremeProcessor::savePreset(const juce::String& rawName, const 
 
 // ---- audio
 
-void WaldoCremeProcessor::prepareToPlay(double sampleRate, int) {
+void ChaiLatteProcessor::prepareToPlay(double sampleRate, int) {
     engine_.prepare(sampleRate);
     {
         const juce::ScopedLock lock(learnTimerLock_);
@@ -118,7 +118,7 @@ void WaldoCremeProcessor::prepareToPlay(double sampleRate, int) {
     updateLearnTimer();
 }
 
-void WaldoCremeProcessor::releaseResources() {
+void ChaiLatteProcessor::releaseResources() {
     {
         const juce::ScopedLock lock(learnTimerLock_);
         playing_ = false;
@@ -126,11 +126,11 @@ void WaldoCremeProcessor::releaseResources() {
     updateLearnTimer();
 }
 
-bool WaldoCremeProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
+bool ChaiLatteProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
     return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
 }
 
-void WaldoCremeProcessor::handleMidi(const juce::MidiMessage& msg) {
+void ChaiLatteProcessor::handleMidi(const juce::MidiMessage& msg) {
     const int ch = msg.getChannel();  // 1..16
     if (msg.isController()) midiLearn_.controller(msg.getControllerNumber(), msg.getControllerValue());
     if (msg.isNoteOn())
@@ -160,7 +160,7 @@ void WaldoCremeProcessor::handleMidi(const juce::MidiMessage& msg) {
 
 // Events take effect at their sample position: the block is rendered in
 // pieces between them.
-void WaldoCremeProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) {
+void ChaiLatteProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) {
     juce::ScopedNoDenormals noDenormals;
     for (int c = 2; c < buffer.getNumChannels(); ++c) buffer.clear(c, 0, buffer.getNumSamples());
     engine_.setProgram(programReader_.read());
@@ -196,11 +196,11 @@ void WaldoCremeProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::M
     modWheel_.store(engine_.modWheelValue(), std::memory_order_relaxed);
 }
 
-juce::AudioProcessorEditor* WaldoCremeProcessor::createEditor() { return new WaldoCremeEditor(*this); }
+juce::AudioProcessorEditor* ChaiLatteProcessor::createEditor() { return new ChaiLatteEditor(*this); }
 
 // ---- state
 
-void WaldoCremeProcessor::getStateInformation(juce::MemoryBlock& destData) {
+void ChaiLatteProcessor::getStateInformation(juce::MemoryBlock& destData) {
     auto state = apvts_.copyState();
     state.setProperty("preset", presetIndex_ >= 0 ? getProgramName(presetIndex_) : juce::String(), nullptr);
     if (midiLearn_.any()) state.setProperty("midiLearn", juce::JSON::toString(midiLearn_.toVar(), true), nullptr);
@@ -208,7 +208,7 @@ void WaldoCremeProcessor::getStateInformation(juce::MemoryBlock& destData) {
     if (auto xml = state.createXml()) copyXmlToBinary(*xml, destData);
 }
 
-void WaldoCremeProcessor::setStateInformation(const void* data, int sizeInBytes) {
+void ChaiLatteProcessor::setStateInformation(const void* data, int sizeInBytes) {
     auto xml = getXmlFromBinary(data, sizeInBytes);
     if (!xml || !xml->hasTagName(apvts_.state.getType())) return;
     auto state = juce::ValueTree::fromXml(*xml);
@@ -220,4 +220,4 @@ void WaldoCremeProcessor::setStateInformation(const void* data, int sizeInBytes)
     presetIndex_ = bank_.indexOf(presetName);
 }
 
-juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new WaldoCremeProcessor(); }
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new ChaiLatteProcessor(); }

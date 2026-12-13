@@ -6,7 +6,7 @@
 
 #include "Parameters.h"
 
-namespace wcplug {
+namespace chaiplug {
 
 bool valueFor(int specIndex, const juce::var& v, float& out) {
     if (specIndex < 0) return false;
@@ -55,7 +55,7 @@ bool PresetBank::add(const juce::String& json, juce::String& error, bool user) {
         return false;
     }
     if (!root.isObject() || root["type"].toString() != "program") {
-        error = "not a Waldo Creme program";
+        error = "not a Chai Latte program";
         return false;
     }
     Preset p;
@@ -134,4 +134,4 @@ juce::StringArray PresetBank::categories() const {
     return c;
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

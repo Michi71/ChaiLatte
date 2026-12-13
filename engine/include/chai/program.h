@@ -14,7 +14,7 @@
 #include <array>
 #include <cstdint>
 
-namespace wc {
+namespace chai {
 
 enum class ModBy : std::uint8_t { Fixed, ModWheel, Aftertouch };
 enum class Send : std::uint8_t { Fx1, Fx2, Direct };
@@ -141,4 +141,4 @@ struct Program {
     float volume = 0.8f;
 };
 
-}  // namespace wc
+}  // namespace chai

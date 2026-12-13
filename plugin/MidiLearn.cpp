@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michi71
 #include "MidiLearn.h"
 
-namespace wcplug {
+namespace chaiplug {
 
 MidiLearn::MidiLearn(juce::AudioProcessorValueTreeState& apvts) {
     for (auto* base : apvts.processor.getParameters())
@@ -104,4 +104,4 @@ void MidiLearn::fromVar(const juce::var& v) {
             assign(prop.name.toString().fromFirstOccurrenceOf("cc", false, false).getIntValue(), prop.value.toString());
 }
 
-}  // namespace wcplug
+}  // namespace chaiplug

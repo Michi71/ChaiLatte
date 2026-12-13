@@ -12,9 +12,9 @@
 
 #include <array>
 
-#include "wc/fx/common.h"
+#include "chai/fx/common.h"
 
-namespace wc::fx {
+namespace chai::fx {
 
 class Fdn {
 public:
@@ -213,4 +213,4 @@ private:
     OnePole dl_, dr_;
 };
 
-}  // namespace wc::fx
+}  // namespace chai::fx

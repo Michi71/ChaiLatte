@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Michi71
 //
-// Builds an wc::Instrument from an .sfz file and the WAV / AIFF / FLAC
+// Builds an chai::Instrument from an .sfz file and the WAV / AIFF / FLAC
 // files it names. Runs on the message thread; not real-time safe.
 #pragma once
 
@@ -10,12 +10,12 @@
 #include <functional>
 #include <memory>
 
-#include <wc/instrument.h>
+#include <chai/instrument.h>
 
-namespace wcplug {
+namespace chaiplug {
 
 struct LoadResult {
-    std::shared_ptr<const wc::Instrument> instrument;  // null on failure
+    std::shared_ptr<const chai::Instrument> instrument;  // null on failure
     juce::StringArray messages;                          // warnings or the error
 };
 
@@ -29,4 +29,4 @@ LoadResult loadSfz(const juce::File& sfzFile);
 using SampleOpener = std::function<std::unique_ptr<juce::InputStream>(const juce::String&)>;
 LoadResult loadSfzText(const juce::String& name, const juce::String& text, const SampleOpener& open);
 
-}  // namespace wcplug
+}  // namespace chaiplug

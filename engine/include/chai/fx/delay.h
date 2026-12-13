@@ -6,9 +6,9 @@
 // changes glide instead of jumping.
 #pragma once
 
-#include "wc/fx/common.h"
+#include "chai/fx/common.h"
 
-namespace wc::fx {
+namespace chai::fx {
 
 class StereoDelay {
 public:
@@ -67,4 +67,4 @@ private:
     bool cross_ = false, monoIn_ = false, first_ = true;
 };
 
-}  // namespace wc::fx
+}  // namespace chai::fx

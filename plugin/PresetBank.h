@@ -12,7 +12,7 @@
 
 #include <vector>
 
-namespace wcplug {
+namespace chaiplug {
 
 struct Preset {
     juce::String name, category;
@@ -46,4 +46,4 @@ private:
 // Converts a preset value (a number, or a choice label) for the spec at index.
 bool valueFor(int specIndex, const juce::var& v, float& out);
 
-}  // namespace wcplug
+}  // namespace chaiplug

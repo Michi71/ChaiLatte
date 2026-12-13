@@ -5,7 +5,7 @@
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <juce_audio_processors/juce_audio_processors.h>
 
-#include <wc/engine.h>
+#include <chai/engine.h>
 
 #include "MidiLearn.h"
 #include "Parameters.h"
@@ -14,11 +14,11 @@
 // The host parameters are the program being played and edited. Presets
 // (factory and user) are loaded into them; the host's program list is the
 // preset list.
-class WaldoCremeProcessor final : public juce::AudioProcessor, private juce::Timer {
+class ChaiLatteProcessor final : public juce::AudioProcessor, private juce::Timer {
 public:
-    WaldoCremeProcessor();
+    ChaiLatteProcessor();
     // A host may delete the plugin on another thread than the timer's.
-    ~WaldoCremeProcessor() override { stopTimer(); }
+    ~ChaiLatteProcessor() override { stopTimer(); }
 
     void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -48,7 +48,7 @@ public:
     juce::AudioProcessorValueTreeState& parameters() noexcept { return apvts_; }
     // Controllers assigned to parameters (right click on a control); kept
     // with the session, not with a preset.
-    wcplug::MidiLearn& midiLearn() noexcept { return midiLearn_; }
+    chaiplug::MidiLearn& midiLearn() noexcept { return midiLearn_; }
     bool learnTimerRunning() const noexcept { return isTimerRunning(); }
     int editorWidth() const noexcept { return editorWidth_; }
     void setEditorWidth(int width) noexcept { editorWidth_ = width; }
@@ -62,8 +62,8 @@ public:
     void loadPreset(int index);
     int presetIndex() const noexcept { return presetIndex_; }  // -1: edited / init
     void resetToInit();
-    const wcplug::PresetBank& bank() const noexcept { return bank_; }
-    static juce::File defaultUserPresetFolder();  // ~/Music/Waldo Creme/Presets
+    const chaiplug::PresetBank& bank() const noexcept { return bank_; }
+    static juce::File defaultUserPresetFolder();  // ~/Music/Chai Latte/Presets
     const juce::File& userPresetFolder() const noexcept { return userFolder_; }
     void setUserPresetFolder(const juce::File& dir);
     // Saves the parameters as a user preset; the same name overwrites.
@@ -89,21 +89,21 @@ private:
     void reloadUserPresets();
 
     juce::AudioProcessorValueTreeState apvts_;
-    wcplug::MidiLearn midiLearn_{apvts_};
+    chaiplug::MidiLearn midiLearn_{apvts_};
     juce::CriticalSection learnTimerLock_;
     bool playing_ = false;
     int editorWidth_ = 0;
-    wcplug::ProgramReader programReader_;
-    wc::Engine engine_;
+    chaiplug::ProgramReader programReader_;
+    chai::Engine engine_;
     juce::MidiKeyboardState keyboard_;
     juce::SpinLock uiLock_;
     juce::MidiBuffer uiMidi_;
     std::atomic<int> arpStep_{-1}, voices_{0};
     std::atomic<float> modWheel_{0.0f};
 
-    wcplug::PresetBank bank_ = wcplug::PresetBank::factory();
+    chaiplug::PresetBank bank_ = chaiplug::PresetBank::factory();
     juce::File userFolder_;
     int presetIndex_ = -1;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(WaldoCremeProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ChaiLatteProcessor)
 };
