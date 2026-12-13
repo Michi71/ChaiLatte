@@ -1,0 +1,16 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Phased Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.55,
+  "tx_depth": 0.7,
+  "tx_ensemble": 0.6,
+  "tx_release": 0.66,
+  "tx_variation": 0.1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "category": "Split",
+ "format": 1,
+ "name": "Celli | Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.3,
+  "sc_instrument": "Celli",
+  "sc_max_note": 54,
+  "sc_volume": 0.75,
+  "tx_attack": 0.55,
+  "tx_min_note": 55,
+  "tx_release": 0.66,
+  "tx_variation": 0.05
+ }
+}

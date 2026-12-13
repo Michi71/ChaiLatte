@@ -1,0 +1,18 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Air Pad",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_ani_speed": 0.15,
+  "tx_animate": 0.3,
+  "tx_attack": 0.68,
+  "tx_cutoff": 0.6,
+  "tx_release": 0.72,
+  "tx_type": "Air Strings",
+  "tx_variation": 0.2
+ }
+}

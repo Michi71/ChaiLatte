@@ -1,0 +1,15 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Ghost Choir",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.4,
+  "fx2_on": "On",
+  "tx_attack": 0.68,
+  "tx_ensemble": 0.7,
+  "tx_release": 0.72,
+  "tx_variation": 1.0
+ }
+}

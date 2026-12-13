@@ -1,0 +1,16 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Hollow Reeds",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.3,
+  "tx_cutoff": 0.6,
+  "tx_release": 0.5,
+  "tx_type": "Reed",
+  "tx_variation": 0.4
+ }
+}

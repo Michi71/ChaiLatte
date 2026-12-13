@@ -1,0 +1,18 @@
+// Solo Violin -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
+// VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
+
+<region> sample=solo_violin_055.wav lokey=43 hikey=56 pitch_keycenter=55 loop_mode=loop_continuous
+<region> sample=solo_violin_057.wav lokey=57 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
+<region> sample=solo_violin_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
+<region> sample=solo_violin_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
+<region> sample=solo_violin_067.wav lokey=66 hikey=68 pitch_keycenter=67 loop_mode=loop_continuous
+<region> sample=solo_violin_069.wav lokey=69 hikey=70 pitch_keycenter=69 loop_mode=loop_continuous
+<region> sample=solo_violin_072.wav lokey=71 hikey=74 pitch_keycenter=72 loop_mode=loop_continuous
+<region> sample=solo_violin_076.wav lokey=75 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous
+<region> sample=solo_violin_079.wav lokey=78 hikey=80 pitch_keycenter=79 loop_mode=loop_continuous
+<region> sample=solo_violin_081.wav lokey=81 hikey=82 pitch_keycenter=81 loop_mode=loop_continuous
+<region> sample=solo_violin_084.wav lokey=83 hikey=86 pitch_keycenter=84 loop_mode=loop_continuous
+<region> sample=solo_violin_088.wav lokey=87 hikey=89 pitch_keycenter=88 loop_mode=loop_continuous
+<region> sample=solo_violin_091.wav lokey=90 hikey=92 pitch_keycenter=91 loop_mode=loop_continuous
+<region> sample=solo_violin_093.wav lokey=93 hikey=94 pitch_keycenter=93 loop_mode=loop_continuous
+<region> sample=solo_violin_096.wav lokey=95 hikey=108 pitch_keycenter=96 loop_mode=loop_continuous

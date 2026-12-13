@@ -1,0 +1,16 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Tremolo Tension",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.25,
+  "sc_instrument": "Tremolo Section",
+  "sc_release": 0.4,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

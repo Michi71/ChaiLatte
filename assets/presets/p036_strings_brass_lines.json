@@ -1,0 +1,19 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Strings + Brass Lines",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_attack": 0.35,
+  "ln_decay": 0.6,
+  "ln_detune": 0.2,
+  "ln_shape": 0.55,
+  "ln_volume": 0.45,
+  "tx_attack": 0.55,
+  "tx_release": 0.66,
+  "tx_variation": 0.15
+ }
+}

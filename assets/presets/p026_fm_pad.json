@@ -1,0 +1,18 @@
+{
+ "category": "FM",
+ "format": 1,
+ "name": "FM Pad",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_animate": 0.2,
+  "tx_attack": 0.68,
+  "tx_depth": 0.4,
+  "tx_feedback": 0.2,
+  "tx_release": 0.72,
+  "tx_type": "FM Pad",
+  "tx_variation": 0.35
+ }
+}

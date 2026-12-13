@@ -1,0 +1,20 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Machine + Orchestra",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.4,
+  "sc_ensemble": 0.3,
+  "sc_instrument": "Full Section",
+  "sc_release": 0.5,
+  "sc_volume": 0.55,
+  "tx_attack": 0.55,
+  "tx_release": 0.66,
+  "tx_variation": 0.1,
+  "tx_volume": 0.6
+ }
+}

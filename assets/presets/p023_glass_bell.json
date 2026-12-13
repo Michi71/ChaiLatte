@@ -1,0 +1,21 @@
+{
+ "category": "FM",
+ "format": 1,
+ "name": "Glass Bell",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.02,
+  "tx_decay": 0.78,
+  "tx_depth": 0.5,
+  "tx_ensemble": 0.2,
+  "tx_mod_decay": 0.62,
+  "tx_mod_sustain": 0.0,
+  "tx_release": 0.7,
+  "tx_sustain": 0.0,
+  "tx_type": "FM Bell",
+  "tx_variation": 0.45
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Orchestra Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.35,
+  "sc_expression": 0.4,
+  "sc_instrument": "Full Section",
+  "sc_release": 0.45,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

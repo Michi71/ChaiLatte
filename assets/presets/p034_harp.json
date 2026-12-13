@@ -1,0 +1,16 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Harp",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.0,
+  "sc_instrument": "GM Harp",
+  "sc_release": 0.55,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

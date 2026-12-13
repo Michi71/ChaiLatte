@@ -1,0 +1,16 @@
+// Contrabass -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
+// VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
+
+<region> sample=basses_018.wav lokey=6 hikey=18 pitch_keycenter=18 loop_mode=loop_continuous
+<region> sample=basses_019.wav lokey=19 hikey=20 pitch_keycenter=19 loop_mode=loop_continuous
+<region> sample=basses_022.wav lokey=21 hikey=23 pitch_keycenter=22 loop_mode=loop_continuous
+<region> sample=basses_024.wav lokey=24 hikey=25 pitch_keycenter=24 loop_mode=loop_continuous
+<region> sample=basses_026.wav lokey=26 hikey=27 pitch_keycenter=26 loop_mode=loop_continuous
+<region> sample=basses_028.wav lokey=28 hikey=29 pitch_keycenter=28 loop_mode=loop_continuous
+<region> sample=basses_030.wav lokey=30 hikey=31 pitch_keycenter=30 loop_mode=loop_continuous
+<region> sample=basses_032.wav lokey=32 hikey=32 pitch_keycenter=32 loop_mode=loop_continuous
+<region> sample=basses_033.wav lokey=33 hikey=35 pitch_keycenter=33 loop_mode=loop_continuous
+<region> sample=basses_037.wav lokey=36 hikey=38 pitch_keycenter=37 loop_mode=loop_continuous
+<region> sample=basses_040.wav lokey=39 hikey=42 pitch_keycenter=40 loop_mode=loop_continuous
+<region> sample=basses_044.wav lokey=43 hikey=45 pitch_keycenter=44 loop_mode=loop_continuous
+<region> sample=basses_047.wav lokey=46 hikey=59 pitch_keycenter=47 loop_mode=loop_continuous

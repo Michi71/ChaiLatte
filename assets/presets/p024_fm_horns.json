@@ -1,0 +1,18 @@
+{
+ "category": "FM",
+ "format": 1,
+ "name": "FM Horns",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.3,
+  "tx_depth": 0.7,
+  "tx_ensemble": 0.35,
+  "tx_mod_attack": 0.4,
+  "tx_mod_sustain": 0.6,
+  "tx_type": "FM Brass",
+  "tx_variation": 0.5
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "category": "Split",
+ "format": 1,
+ "name": "Lines Bass | Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_decay": 0.55,
+  "ln_glide": "Legato",
+  "ln_max_note": 52,
+  "ln_mode": "Mono",
+  "ln_octave": -1,
+  "ln_select": "Saw",
+  "ln_send": "Direct",
+  "ln_shape": 0.15,
+  "ln_volume": 0.75,
+  "tx_attack": 0.55,
+  "tx_min_note": 53,
+  "tx_release": 0.66,
+  "tx_variation": 0.1
+ }
+}

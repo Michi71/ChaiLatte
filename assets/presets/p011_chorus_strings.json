@@ -1,0 +1,17 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Chorus Strings",
+ "type": "program",
+ "values": {
+  "fx1_amount": 0.6,
+  "fx1_on": "On",
+  "fx1_type": "Chorus 2",
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.55,
+  "tx_release": 0.66,
+  "tx_variation": 0.15
+ }
+}

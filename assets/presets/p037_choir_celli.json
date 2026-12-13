@@ -1,0 +1,19 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Choir + Celli",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.45,
+  "sc_instrument": "Celli",
+  "sc_release": 0.5,
+  "sc_volume": 0.6,
+  "tx_attack": 0.68,
+  "tx_release": 0.72,
+  "tx_variation": 1.0,
+  "tx_volume": 0.7
+ }
+}

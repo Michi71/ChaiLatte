@@ -1,0 +1,16 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Pizzicato",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.0,
+  "sc_instrument": "Pizzicato",
+  "sc_release": 0.35,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}

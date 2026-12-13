@@ -1,0 +1,17 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Wide Seventies",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.68,
+  "tx_depth": 0.35,
+  "tx_ens_type": "Wide",
+  "tx_ensemble": 0.85,
+  "tx_release": 0.72,
+  "tx_variation": 0.25
+ }
+}

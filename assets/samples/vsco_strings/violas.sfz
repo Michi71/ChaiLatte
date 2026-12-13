@@ -1,0 +1,16 @@
+// Violas -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
+// VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
+
+<region> sample=violas_036.wav lokey=24 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous
+<region> sample=violas_038.wav lokey=38 hikey=39 pitch_keycenter=38 loop_mode=loop_continuous
+<region> sample=violas_040.wav lokey=40 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous
+<region> sample=violas_043.wav lokey=42 hikey=45 pitch_keycenter=43 loop_mode=loop_continuous
+<region> sample=violas_047.wav lokey=46 hikey=48 pitch_keycenter=47 loop_mode=loop_continuous
+<region> sample=violas_050.wav lokey=49 hikey=51 pitch_keycenter=50 loop_mode=loop_continuous
+<region> sample=violas_053.wav lokey=52 hikey=55 pitch_keycenter=53 loop_mode=loop_continuous
+<region> sample=violas_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
+<region> sample=violas_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
+<region> sample=violas_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
+<region> sample=violas_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous
+<region> sample=violas_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=loop_continuous
+<region> sample=violas_074.wav lokey=73 hikey=86 pitch_keycenter=74 loop_mode=loop_continuous

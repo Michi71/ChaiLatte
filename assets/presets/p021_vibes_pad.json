@@ -1,0 +1,17 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Vibes Pad",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_animate": 0.25,
+  "tx_attack": 0.68,
+  "tx_cutoff": 0.58,
+  "tx_release": 0.72,
+  "tx_type": "Vibes",
+  "tx_variation": 0.4
+ }
+}

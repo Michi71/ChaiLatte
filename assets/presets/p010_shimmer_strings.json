@@ -1,0 +1,16 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Shimmer Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.78,
+  "fx2_mix": 0.4,
+  "fx2_on": "On",
+  "fx2_shimmer": 0.55,
+  "tx_attack": 0.68,
+  "tx_release": 0.72,
+  "tx_variation": 0.1,
+  "tx_volume": 0.7
+ }
+}

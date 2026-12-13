@@ -1,0 +1,20 @@
+{
+ "category": "Arp/Seq",
+ "format": 1,
+ "name": "Arp Strings",
+ "type": "program",
+ "values": {
+  "arp_division": "1/16",
+  "arp_gate": 0.5,
+  "arp_mode": "Arp",
+  "arp_octaves": 2,
+  "arp_pattern": "Up/Down",
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_arp": "On",
+  "tx_attack": 0.1,
+  "tx_release": 0.45,
+  "tx_variation": 0.1
+ }
+}

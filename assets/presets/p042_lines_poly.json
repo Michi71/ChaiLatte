@@ -1,0 +1,17 @@
+{
+ "category": "Lines",
+ "format": 1,
+ "name": "Lines Poly",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_attack": 0.1,
+  "ln_decay": 0.55,
+  "ln_detune": 0.15,
+  "ln_shape": 0.3,
+  "ln_volume": 0.8,
+  "tx_volume": 0.0
+ }
+}

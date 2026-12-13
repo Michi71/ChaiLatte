@@ -1,0 +1,23 @@
+{
+ "category": "Lines",
+ "format": 1,
+ "name": "Lines Lead",
+ "type": "program",
+ "values": {
+  "fx1_amount": 0.3,
+  "fx1_on": "On",
+  "fx1_type": "Delay 2",
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_attack": 0.05,
+  "ln_decay": 0.55,
+  "ln_glide": "Legato",
+  "ln_glide_time": 0.25,
+  "ln_mode": "Legato",
+  "ln_shape": 0.45,
+  "ln_vibrato": 0.5,
+  "ln_volume": 1.0,
+  "tx_volume": 0.0
+ }
+}

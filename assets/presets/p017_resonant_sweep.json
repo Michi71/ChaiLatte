@@ -1,0 +1,18 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Resonant Sweep",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.55,
+  "tx_cut_depth": 0.4,
+  "tx_cut_speed": 0.25,
+  "tx_cutoff": 0.35,
+  "tx_release": 0.66,
+  "tx_resonance": 0.55,
+  "tx_type": "Resonant"
+ }
+}

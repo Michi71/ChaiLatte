@@ -1,0 +1,18 @@
+// GM Choir Aah -- exported from MuseScore_General.sf2 (bank 0, program 52, velocity 100) by tools/extract/sf2_multisound.py
+// License: MIT. MuseScore_General.sf2 v0.2: FluidR3 (original version) by Frank Wen, Copyright (c) 2000-02; Mono conversion (FluidR3Mono) by Michael Cowgill, Copyright (c) 2014-17; Adaptation for MuseScore_General.sf2 by S. Christian Collins, Copyright (c) 2018-19; Temple Blocks instrument provided by Ethan Winer, Copyright (c) 2002; Drumline Cymbals provided by Michael Schorsch, Copyright (c) 2016
+
+<region> sample=gm_choir_038.wav lokey=0 hikey=39 pitch_keycenter=39 tune=-37 pan=-100 volume=-6.8 loop_mode=loop_continuous
+<region> sample=gm_choir_039.wav lokey=40 hikey=42 pitch_keycenter=42 tune=-19 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_040.wav lokey=43 hikey=45 pitch_keycenter=45 tune=-12 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_041.wav lokey=46 hikey=48 pitch_keycenter=48 tune=-20 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_042.wav lokey=49 hikey=51 pitch_keycenter=51 tune=-39 pan=-100 volume=-8.0 loop_mode=loop_continuous
+<region> sample=gm_choir_043.wav lokey=52 hikey=54 pitch_keycenter=54 tune=-28 pan=-100 volume=-8.0 loop_mode=loop_continuous
+<region> sample=gm_choir_044.wav lokey=55 hikey=57 pitch_keycenter=57 tune=-33 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_045.wav lokey=58 hikey=60 pitch_keycenter=60 tune=-12 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_046.wav lokey=61 hikey=63 pitch_keycenter=63 tune=-19 pan=-100 volume=-2.8 loop_mode=loop_continuous
+<region> sample=gm_choir_047.wav lokey=64 hikey=66 pitch_keycenter=66 tune=-12 pan=-100 volume=-8.8 loop_mode=loop_continuous
+<region> sample=gm_choir_048.wav lokey=67 hikey=69 pitch_keycenter=69 tune=3 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_049.wav lokey=70 hikey=72 pitch_keycenter=72 tune=-3 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_050.wav lokey=73 hikey=75 pitch_keycenter=75 tune=-28 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_051.wav lokey=76 hikey=78 pitch_keycenter=78 tune=-10 pan=-100 volume=-5.6 loop_mode=loop_continuous
+<region> sample=gm_choir_052.wav lokey=79 hikey=96 pitch_keycenter=81 tune=-14 pan=-100 volume=-5.6 loop_mode=loop_continuous

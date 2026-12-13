@@ -1,0 +1,18 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Poly Glass",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.55,
+  "tx_cutoff": 0.55,
+  "tx_depth": 0.4,
+  "tx_filter_env": 0.3,
+  "tx_release": 0.66,
+  "tx_type": "Glass",
+  "tx_variation": 0.3
+ }
+}

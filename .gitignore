@@ -1,0 +1,25 @@
+build/
+build-*/
+cmake-build-*/
+.cache/
+.DS_Store
+*.user
+.vscode/
+.idea/
+compile_commands.json
+__pycache__/
+*.pyc
+Builds/*
+!Builds/.gitkeep
+.env
+demo-render/
+bank-render/
+
+# The feature video (tools/video) and the MP3 clips (tools/demo/make_demo.py):
+# built locally, never committed
+/video/
+/clips/
+
+# Research material on the instrument this follows (manual, audio examples):
+# third-party copyright, kept locally, never committed
+/doc/

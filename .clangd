@@ -1,0 +1,4 @@
+# clangd: use the compile commands CMake writes into Builds/ (configure once
+# with `cmake -B Builds -G Ninja`), so JUCE and the engine headers resolve.
+CompileFlags:
+  CompilationDatabase: Builds

@@ -1,0 +1,18 @@
+{
+ "category": "Lines",
+ "format": 1,
+ "name": "Lines Brass",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_attack": 0.32,
+  "ln_decay": 0.6,
+  "ln_detune": 0.25,
+  "ln_shape": 0.6,
+  "ln_vibrato": 0.4,
+  "ln_volume": 0.8,
+  "tx_volume": 0.0
+ }
+}

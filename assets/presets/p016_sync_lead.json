@@ -1,0 +1,20 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Sync Lead",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.1,
+  "tx_cutoff": 0.65,
+  "tx_depth": 0.7,
+  "tx_ensemble": 0.2,
+  "tx_mod_decay": 0.55,
+  "tx_mod_sustain": 0.2,
+  "tx_release": 0.4,
+  "tx_type": "Sync Sweep",
+  "tx_variation": 0.1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Swell by Wheel",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_ani_by": "Mod Wheel",
+  "tx_animate": 0.5,
+  "tx_attack": 0.55,
+  "tx_release": 0.66,
+  "tx_variation": 0.05,
+  "tx_vib_depth": 0.25
+ }
+}

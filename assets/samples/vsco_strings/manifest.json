@@ -1,0 +1,1414 @@
+{
+ "multisounds": [
+  {
+   "id": "violins",
+   "name": "Violins",
+   "regions": 11
+  },
+  {
+   "id": "violas",
+   "name": "Violas",
+   "regions": 13
+  },
+  {
+   "id": "celli",
+   "name": "Celli",
+   "regions": 13
+  },
+  {
+   "id": "basses",
+   "name": "Contrabass",
+   "regions": 13
+  },
+  {
+   "id": "section",
+   "name": "Full Section",
+   "regions": 21
+  },
+  {
+   "id": "solo_violin",
+   "name": "Solo Violin",
+   "regions": 15
+  },
+  {
+   "id": "tremolo",
+   "name": "Tremolo Section",
+   "regions": 14
+  },
+  {
+   "id": "pizzicato",
+   "name": "Pizzicato",
+   "regions": 15
+  }
+ ],
+ "samples": [
+  {
+   "id": "violins_043",
+   "file": "violins_043.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 157357,
+   "loop_end": 220488,
+   "loop_score": 0.608
+  },
+  {
+   "id": "violins_045",
+   "file": "violins_045.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 142132,
+   "loop_end": 220468,
+   "loop_score": 0.829
+  },
+  {
+   "id": "violins_047",
+   "file": "violins_047.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 53340,
+   "loop_end": 220437,
+   "loop_score": 0.689
+  },
+  {
+   "id": "violins_050",
+   "file": "violins_050.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 124887,
+   "loop_end": 220454,
+   "loop_score": 0.58
+  },
+  {
+   "id": "violins_054",
+   "file": "violins_054.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 153220,
+   "loop_end": 220492,
+   "loop_score": 0.403
+  },
+  {
+   "id": "violins_057",
+   "file": "violins_057.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 137026,
+   "loop_end": 220489,
+   "loop_score": 0.582
+  },
+  {
+   "id": "violins_060",
+   "file": "violins_060.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 112041,
+   "loop_end": 220490,
+   "loop_score": 0.866
+  },
+  {
+   "id": "violins_064",
+   "file": "violins_064.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 109308,
+   "loop_end": 220490,
+   "loop_score": 0.474
+  },
+  {
+   "id": "violins_067",
+   "file": "violins_067.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 81380,
+   "loop_end": 220477,
+   "loop_score": 0.521
+  },
+  {
+   "id": "violins_071",
+   "file": "violins_071.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 106139,
+   "loop_end": 220479,
+   "loop_score": 0.648
+  },
+  {
+   "id": "violins_074",
+   "file": "violins_074.wav",
+   "multisound": "violins",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 157658,
+   "loop_end": 220486,
+   "loop_score": 0.559
+  },
+  {
+   "id": "violas_036",
+   "file": "violas_036.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 153923,
+   "loop_end": 220417,
+   "loop_score": 0.748
+  },
+  {
+   "id": "violas_038",
+   "file": "violas_038.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 62233,
+   "loop_end": 220474,
+   "loop_score": 0.896
+  },
+  {
+   "id": "violas_040",
+   "file": "violas_040.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 159557,
+   "loop_end": 220456,
+   "loop_score": 0.803
+  },
+  {
+   "id": "violas_043",
+   "file": "violas_043.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 84050,
+   "loop_end": 220461,
+   "loop_score": 0.613
+  },
+  {
+   "id": "violas_047",
+   "file": "violas_047.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 162109,
+   "loop_end": 220438,
+   "loop_score": 0.775
+  },
+  {
+   "id": "violas_050",
+   "file": "violas_050.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 100424,
+   "loop_end": 220479,
+   "loop_score": 0.748
+  },
+  {
+   "id": "violas_053",
+   "file": "violas_053.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 145742,
+   "loop_end": 220474,
+   "loop_score": 0.65
+  },
+  {
+   "id": "violas_057",
+   "file": "violas_057.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 44540,
+   "loop_end": 220440,
+   "loop_score": 0.92
+  },
+  {
+   "id": "violas_060",
+   "file": "violas_060.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 94521,
+   "loop_end": 220493,
+   "loop_score": 0.683
+  },
+  {
+   "id": "violas_064",
+   "file": "violas_064.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 132167,
+   "loop_end": 220468,
+   "loop_score": 0.751
+  },
+  {
+   "id": "violas_067",
+   "file": "violas_067.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 129142,
+   "loop_end": 220493,
+   "loop_score": 0.607
+  },
+  {
+   "id": "violas_071",
+   "file": "violas_071.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 114763,
+   "loop_end": 220494,
+   "loop_score": 0.692
+  },
+  {
+   "id": "violas_074",
+   "file": "violas_074.wav",
+   "multisound": "violas",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 120471,
+   "loop_end": 220463,
+   "loop_score": 0.652
+  },
+  {
+   "id": "celli_024",
+   "file": "celli_024.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 57651,
+   "loop_end": 220347,
+   "loop_score": 0.878
+  },
+  {
+   "id": "celli_028",
+   "file": "celli_028.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 162632,
+   "loop_end": 220489,
+   "loop_score": 0.673
+  },
+  {
+   "id": "celli_031",
+   "file": "celli_031.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 133951,
+   "loop_end": 220409,
+   "loop_score": 0.771
+  },
+  {
+   "id": "celli_035",
+   "file": "celli_035.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 53690,
+   "loop_end": 220440,
+   "loop_score": 0.839
+  },
+  {
+   "id": "celli_038",
+   "file": "celli_038.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 150847,
+   "loop_end": 220470,
+   "loop_score": 0.883
+  },
+  {
+   "id": "celli_041",
+   "file": "celli_041.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 111863,
+   "loop_end": 220486,
+   "loop_score": 0.885
+  },
+  {
+   "id": "celli_045",
+   "file": "celli_045.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 86252,
+   "loop_end": 220463,
+   "loop_score": 0.632
+  },
+  {
+   "id": "celli_048",
+   "file": "celli_048.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 85110,
+   "loop_end": 220446,
+   "loop_score": 0.852
+  },
+  {
+   "id": "celli_052",
+   "file": "celli_052.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 142571,
+   "loop_end": 220386,
+   "loop_score": 0.723
+  },
+  {
+   "id": "celli_055",
+   "file": "celli_055.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 103765,
+   "loop_end": 220471,
+   "loop_score": 0.805
+  },
+  {
+   "id": "celli_059",
+   "file": "celli_059.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 135004,
+   "loop_end": 220478,
+   "loop_score": 0.548
+  },
+  {
+   "id": "celli_062",
+   "file": "celli_062.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 130339,
+   "loop_end": 220474,
+   "loop_score": 0.534
+  },
+  {
+   "id": "celli_065",
+   "file": "celli_065.wav",
+   "multisound": "celli",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/susvib/susvib_F4_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 162662,
+   "loop_end": 220488,
+   "loop_score": 0.6
+  },
+  {
+   "id": "basses_018",
+   "file": "basses_018.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 101301,
+   "loop_end": 220490,
+   "loop_score": 0.979
+  },
+  {
+   "id": "basses_019",
+   "file": "basses_019.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 153659,
+   "loop_end": 220302,
+   "loop_score": 0.931
+  },
+  {
+   "id": "basses_022",
+   "file": "basses_022.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 56773,
+   "loop_end": 220259,
+   "loop_score": 0.998
+  },
+  {
+   "id": "basses_024",
+   "file": "basses_024.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 101476,
+   "loop_end": 220159,
+   "loop_score": 0.989
+  },
+  {
+   "id": "basses_026",
+   "file": "basses_026.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 65916,
+   "loop_end": 220386,
+   "loop_score": 0.896
+  },
+  {
+   "id": "basses_028",
+   "file": "basses_028.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 149791,
+   "loop_end": 220453,
+   "loop_score": 0.901
+  },
+  {
+   "id": "basses_030",
+   "file": "basses_030.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 167036,
+   "loop_end": 220424,
+   "loop_score": 0.98
+  },
+  {
+   "id": "basses_032",
+   "file": "basses_032.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 166854,
+   "loop_end": 220362,
+   "loop_score": 0.967
+  },
+  {
+   "id": "basses_033",
+   "file": "basses_033.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 166334,
+   "loop_end": 220449,
+   "loop_score": 0.964
+  },
+  {
+   "id": "basses_037",
+   "file": "basses_037.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 79828,
+   "loop_end": 220468,
+   "loop_score": 0.62
+  },
+  {
+   "id": "basses_040",
+   "file": "basses_040.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 166156,
+   "loop_end": 220471,
+   "loop_score": 0.771
+  },
+  {
+   "id": "basses_044",
+   "file": "basses_044.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 158237,
+   "loop_end": 220428,
+   "loop_score": 0.935
+  },
+  {
+   "id": "basses_047",
+   "file": "basses_047.wav",
+   "multisound": "basses",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 164925,
+   "loop_end": 220407,
+   "loop_score": 0.974
+  },
+  {
+   "id": "solo_violin_055",
+   "file": "solo_violin_055.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 126554,
+   "loop_end": 220491,
+   "loop_score": 0.625
+  },
+  {
+   "id": "solo_violin_057",
+   "file": "solo_violin_057.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 55630,
+   "loop_end": 220498,
+   "loop_score": 0.466
+  },
+  {
+   "id": "solo_violin_060",
+   "file": "solo_violin_060.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 166774,
+   "loop_end": 220466,
+   "loop_score": 0.922
+  },
+  {
+   "id": "solo_violin_064",
+   "file": "solo_violin_064.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 44892,
+   "loop_end": 220497,
+   "loop_score": 0.715
+  },
+  {
+   "id": "solo_violin_067",
+   "file": "solo_violin_067.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 47181,
+   "loop_end": 220491,
+   "loop_score": 0.488
+  },
+  {
+   "id": "solo_violin_069",
+   "file": "solo_violin_069.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 122774,
+   "loop_end": 220480,
+   "loop_score": 0.633
+  },
+  {
+   "id": "solo_violin_072",
+   "file": "solo_violin_072.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 115912,
+   "loop_end": 220487,
+   "loop_score": 0.936
+  },
+  {
+   "id": "solo_violin_076",
+   "file": "solo_violin_076.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 67683,
+   "loop_end": 220467,
+   "loop_score": 0.746
+  },
+  {
+   "id": "solo_violin_079",
+   "file": "solo_violin_079.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 70732,
+   "loop_end": 220494,
+   "loop_score": 0.357
+  },
+  {
+   "id": "solo_violin_081",
+   "file": "solo_violin_081.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 73971,
+   "loop_end": 220466,
+   "loop_score": 0.607
+  },
+  {
+   "id": "solo_violin_084",
+   "file": "solo_violin_084.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 53344,
+   "loop_end": 220492,
+   "loop_score": 0.557
+  },
+  {
+   "id": "solo_violin_088",
+   "file": "solo_violin_088.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 80797,
+   "loop_end": 220484,
+   "loop_score": 0.614
+  },
+  {
+   "id": "solo_violin_091",
+   "file": "solo_violin_091.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 114936,
+   "loop_end": 220495,
+   "loop_score": 0.468
+  },
+  {
+   "id": "solo_violin_093",
+   "file": "solo_violin_093.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 124545,
+   "loop_end": 220499,
+   "loop_score": 0.614
+  },
+  {
+   "id": "solo_violin_096",
+   "file": "solo_violin_096.wav",
+   "multisound": "solo_violin",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 144952,
+   "loop_end": 220496,
+   "loop_score": 0.579
+  },
+  {
+   "id": "tremolo_028",
+   "file": "tremolo_028.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_E1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 53226,
+   "loop_end": 198447,
+   "loop_score": 0.585
+  },
+  {
+   "id": "tremolo_031",
+   "file": "tremolo_031.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_G1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 92488,
+   "loop_end": 198375,
+   "loop_score": 0.8
+  },
+  {
+   "id": "tremolo_035",
+   "file": "tremolo_035.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_B1_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 129617,
+   "loop_end": 198441,
+   "loop_score": 0.544
+  },
+  {
+   "id": "tremolo_038",
+   "file": "tremolo_038.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_D2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 64940,
+   "loop_end": 198335,
+   "loop_score": 0.655
+  },
+  {
+   "id": "tremolo_041",
+   "file": "tremolo_041.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_F2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 76642,
+   "loop_end": 198378,
+   "loop_score": 0.595,
+   "limited_db": -1.5
+  },
+  {
+   "id": "tremolo_045",
+   "file": "tremolo_045.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_A2_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 129176,
+   "loop_end": 198439,
+   "loop_score": 0.446
+  },
+  {
+   "id": "tremolo_048",
+   "file": "tremolo_048.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_C3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 54114,
+   "loop_end": 198412,
+   "loop_score": 0.439
+  },
+  {
+   "id": "tremolo_052",
+   "file": "tremolo_052.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/trem/trem_E3_v1_1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 70481,
+   "loop_end": 198353,
+   "loop_score": 0.621
+  },
+  {
+   "id": "tremolo_057",
+   "file": "tremolo_057.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 80070,
+   "loop_end": 198449,
+   "loop_score": 0.475
+  },
+  {
+   "id": "tremolo_060",
+   "file": "tremolo_060.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 51469,
+   "loop_end": 198441,
+   "loop_score": 0.495
+  },
+  {
+   "id": "tremolo_064",
+   "file": "tremolo_064.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 120486,
+   "loop_end": 198437,
+   "loop_score": 0.574
+  },
+  {
+   "id": "tremolo_067",
+   "file": "tremolo_067.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 112399,
+   "loop_end": 198433,
+   "loop_score": 0.636
+  },
+  {
+   "id": "tremolo_071",
+   "file": "tremolo_071.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_B4_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 129219,
+   "loop_end": 198411,
+   "loop_score": 0.532
+  },
+  {
+   "id": "tremolo_074",
+   "file": "tremolo_074.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_D5_v1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 73397,
+   "loop_end": 198440,
+   "loop_score": 0.503
+  },
+  {
+   "id": "pizzicato_024",
+   "file": "pizzicato_024.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_028",
+   "file": "pizzicato_028.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_031",
+   "file": "pizzicato_031.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_035",
+   "file": "pizzicato_035.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_038",
+   "file": "pizzicato_038.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_041",
+   "file": "pizzicato_041.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_045",
+   "file": "pizzicato_045.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_048",
+   "file": "pizzicato_048.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_052",
+   "file": "pizzicato_052.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_E3_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_057",
+   "file": "pizzicato_057.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_060",
+   "file": "pizzicato_060.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_064",
+   "file": "pizzicato_064.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_067",
+   "file": "pizzicato_067.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_071",
+   "file": "pizzicato_071.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "limited_db": -2.3
+  },
+  {
+   "id": "pizzicato_074",
+   "file": "pizzicato_074.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "limited_db": -2.5
+  }
+ ]
+}

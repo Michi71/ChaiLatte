@@ -1,0 +1,29 @@
+{
+ "category": "Arp/Seq",
+ "format": 1,
+ "name": "Seq Lines Bass",
+ "type": "program",
+ "values": {
+  "arp_division": "1/16",
+  "arp_mode": "Seq",
+  "ln_arp": "On",
+  "ln_decay": 0.45,
+  "ln_env": "Trigger",
+  "ln_mode": "Mono",
+  "ln_octave": -1,
+  "ln_send": "Direct",
+  "ln_shape": 0.2,
+  "ln_volume": 1.0,
+  "seq1_tr": 0,
+  "seq2_tr": 0,
+  "seq3_tr": 12,
+  "seq4_tie": "On",
+  "seq4_tr": 0,
+  "seq5_tr": 3,
+  "seq6_tr": 0,
+  "seq7_tr": 10,
+  "seq8_tr": 12,
+  "seq_length": 8,
+  "tx_volume": 0.0
+ }
+}

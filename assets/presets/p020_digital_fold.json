@@ -1,0 +1,16 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Digital Fold",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.15,
+  "tx_cutoff": 0.8,
+  "tx_depth": 0.6,
+  "tx_type": "Fold",
+  "tx_variation": 0.2
+ }
+}

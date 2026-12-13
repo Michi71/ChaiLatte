@@ -1,0 +1,17 @@
+// GM Pizzicato -- exported from MuseScore_General.sf2 (bank 0, program 45, velocity 100) by tools/extract/sf2_multisound.py
+// License: MIT. MuseScore_General.sf2 v0.2: FluidR3 (original version) by Frank Wen, Copyright (c) 2000-02; Mono conversion (FluidR3Mono) by Michael Cowgill, Copyright (c) 2014-17; Adaptation for MuseScore_General.sf2 by S. Christian Collins, Copyright (c) 2018-19; Temple Blocks instrument provided by Ethan Winer, Copyright (c) 2002; Drumline Cymbals provided by Michael Schorsch, Copyright (c) 2016
+
+<region> sample=gm_pizz_024.wav lokey=0 hikey=37 pitch_keycenter=36 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_025.wav lokey=38 hikey=41 pitch_keycenter=39 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_026.wav lokey=42 hikey=45 pitch_keycenter=45 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_027.wav lokey=46 hikey=48 pitch_keycenter=48 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_028.wav lokey=49 hikey=52 pitch_keycenter=52 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_029.wav lokey=53 hikey=56 pitch_keycenter=56 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_030.wav lokey=57 hikey=59 pitch_keycenter=59 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_031.wav lokey=60 hikey=63 pitch_keycenter=63 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_032.wav lokey=64 hikey=66 pitch_keycenter=66 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_033.wav lokey=67 hikey=70 pitch_keycenter=70 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_034.wav lokey=71 hikey=74 pitch_keycenter=74 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_035.wav lokey=75 hikey=78 pitch_keycenter=78 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_036.wav lokey=79 hikey=83 pitch_keycenter=83 pan=-100 volume=-4.8 loop_mode=no_loop
+<region> sample=gm_pizz_037.wav lokey=84 hikey=108 pitch_keycenter=88 pan=-100 volume=-4.8 loop_mode=no_loop

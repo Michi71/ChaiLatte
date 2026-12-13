@@ -1,0 +1,18 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Formant Drift",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_ani_speed": 0.2,
+  "tx_animate": 0.45,
+  "tx_attack": 0.55,
+  "tx_cutoff": 0.62,
+  "tx_release": 0.66,
+  "tx_type": "Formant",
+  "tx_variation": 0.1
+ }
+}

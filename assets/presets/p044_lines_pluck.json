@@ -1,0 +1,19 @@
+{
+ "category": "Lines",
+ "format": 1,
+ "name": "Lines Pluck",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "ln_attack": 0.0,
+  "ln_decay": 0.45,
+  "ln_env": "Trigger",
+  "ln_pwm": 0.5,
+  "ln_select": "Pulse",
+  "ln_shape": 0.8,
+  "ln_volume": 0.8,
+  "tx_volume": 0.0
+ }
+}

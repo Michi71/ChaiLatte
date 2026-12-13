@@ -1,0 +1,20 @@
+// GM Strings -- exported from MuseScore_General.sf2 (bank 0, program 48, velocity 100) by tools/extract/sf2_multisound.py
+// License: MIT. MuseScore_General.sf2 v0.2: FluidR3 (original version) by Frank Wen, Copyright (c) 2000-02; Mono conversion (FluidR3Mono) by Michael Cowgill, Copyright (c) 2014-17; Adaptation for MuseScore_General.sf2 by S. Christian Collins, Copyright (c) 2018-19; Temple Blocks instrument provided by Ethan Winer, Copyright (c) 2002; Drumline Cymbals provided by Michael Schorsch, Copyright (c) 2016
+
+<region> sample=gm_strings_000.wav lokey=0 hikey=31 pitch_keycenter=31 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_001.wav lokey=32 hikey=34 pitch_keycenter=34 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_002.wav lokey=35 hikey=37 pitch_keycenter=37 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_003.wav lokey=38 hikey=40 pitch_keycenter=40 tune=-2 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_004.wav lokey=41 hikey=43 pitch_keycenter=43 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_005.wav lokey=44 hikey=47 pitch_keycenter=47 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_006.wav lokey=48 hikey=51 pitch_keycenter=49 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_007.wav lokey=52 hikey=54 pitch_keycenter=52 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_008.wav lokey=55 hikey=59 pitch_keycenter=58 tune=-6 pan=-100 volume=-6.0 loop_mode=no_loop
+<region> sample=gm_strings_009.wav lokey=60 hikey=62 pitch_keycenter=61 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_010.wav lokey=63 hikey=65 pitch_keycenter=64 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_011.wav lokey=66 hikey=68 pitch_keycenter=67 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_012.wav lokey=69 hikey=71 pitch_keycenter=70 tune=-5 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_013.wav lokey=72 hikey=74 pitch_keycenter=73 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_014.wav lokey=75 hikey=77 pitch_keycenter=76 pan=-100 volume=-6.0 loop_mode=loop_continuous
+<region> sample=gm_strings_015.wav lokey=78 hikey=81 pitch_keycenter=79 tune=2 pan=-100 volume=-7.2 loop_mode=loop_continuous
+<region> sample=gm_strings_016.wav lokey=82 hikey=127 pitch_keycenter=83 tune=-2 pan=-100 volume=-4.8 loop_mode=loop_continuous

@@ -1,0 +1,15 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Organ Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.2,
+  "tx_ens_type": "Str+Ch",
+  "tx_release": 0.45,
+  "tx_variation": 0.72
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "category": "Wavetable",
+ "format": 1,
+ "name": "Spectral Bells",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.05,
+  "tx_cutoff": 0.7,
+  "tx_decay": 0.72,
+  "tx_release": 0.68,
+  "tx_sustain": 0.2,
+  "tx_type": "Bell Air",
+  "tx_variation": 0.5
+ }
+}

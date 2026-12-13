@@ -1,0 +1,26 @@
+{
+ "category": "Arp/Seq",
+ "format": 1,
+ "name": "Arp Glass",
+ "type": "program",
+ "values": {
+  "arp_division": "1/8T",
+  "arp_mode": "Arp",
+  "arp_octaves": 3,
+  "arp_pattern": "Up",
+  "fx1_amount": 0.35,
+  "fx1_on": "On",
+  "fx1_type": "Delay 1",
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_arp": "On",
+  "tx_attack": 0.05,
+  "tx_decay": 0.55,
+  "tx_release": 0.5,
+  "tx_sustain": 0.7,
+  "tx_type": "Glass",
+  "tx_variation": 0.35,
+  "tx_volume": 1.0
+ }
+}

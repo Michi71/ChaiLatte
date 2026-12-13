@@ -1,0 +1,23 @@
+{
+ "category": "FM",
+ "format": 1,
+ "name": "Creme E.Piano",
+ "type": "program",
+ "values": {
+  "fx1_on": "On",
+  "fx1_type": "Tremolo",
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "tx_attack": 0.05,
+  "tx_decay": 0.75,
+  "tx_depth": 0.6,
+  "tx_ensemble": 0.3,
+  "tx_mod_decay": 0.6,
+  "tx_mod_sustain": 0.1,
+  "tx_release": 0.5,
+  "tx_sustain": 0.3,
+  "tx_type": "FM E.Piano",
+  "tx_variation": 0.35
+ }
+}
