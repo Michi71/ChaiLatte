@@ -1,24 +1,24 @@
 // Full Section -- VSCO 2 CE (CC0-1.0), notes of basses, celli, violas, violins by root range
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=basses_018.wav lokey=6 hikey=18 pitch_keycenter=18 loop_mode=loop_continuous
-<region> sample=basses_019.wav lokey=19 hikey=20 pitch_keycenter=19 loop_mode=loop_continuous
-<region> sample=basses_022.wav lokey=21 hikey=23 pitch_keycenter=22 loop_mode=loop_continuous
-<region> sample=basses_024.wav lokey=24 hikey=25 pitch_keycenter=24 loop_mode=loop_continuous
-<region> sample=basses_026.wav lokey=26 hikey=27 pitch_keycenter=26 loop_mode=loop_continuous
-<region> sample=basses_028.wav lokey=28 hikey=29 pitch_keycenter=28 loop_mode=loop_continuous
-<region> sample=basses_030.wav lokey=30 hikey=31 pitch_keycenter=30 loop_mode=loop_continuous
-<region> sample=basses_032.wav lokey=32 hikey=32 pitch_keycenter=32 loop_mode=loop_continuous
-<region> sample=basses_033.wav lokey=33 hikey=35 pitch_keycenter=33 loop_mode=loop_continuous
-<region> sample=basses_037.wav lokey=36 hikey=39 pitch_keycenter=37 loop_mode=loop_continuous
-<region> sample=celli_041.wav lokey=40 hikey=43 pitch_keycenter=41 loop_mode=loop_continuous
-<region> sample=celli_045.wav lokey=44 hikey=46 pitch_keycenter=45 loop_mode=loop_continuous
-<region> sample=celli_048.wav lokey=47 hikey=50 pitch_keycenter=48 loop_mode=loop_continuous
-<region> sample=celli_052.wav lokey=51 hikey=52 pitch_keycenter=52 loop_mode=loop_continuous
-<region> sample=violas_053.wav lokey=53 hikey=55 pitch_keycenter=53 loop_mode=loop_continuous
-<region> sample=violas_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
-<region> sample=violas_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
-<region> sample=violins_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
-<region> sample=violins_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous
-<region> sample=violins_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=loop_continuous
-<region> sample=violins_074.wav lokey=73 hikey=86 pitch_keycenter=74 loop_mode=loop_continuous
+<region> sample=basses_030.wav lokey=18 hikey=30 pitch_keycenter=30 loop_mode=loop_continuous
+<region> sample=basses_031.wav lokey=31 hikey=32 pitch_keycenter=31 loop_mode=loop_continuous
+<region> sample=basses_034.wav lokey=33 hikey=35 pitch_keycenter=34 loop_mode=loop_continuous
+<region> sample=basses_036.wav lokey=36 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous
+<region> sample=basses_038.wav lokey=38 hikey=39 pitch_keycenter=38 loop_mode=loop_continuous
+<region> sample=basses_040.wav lokey=40 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous
+<region> sample=basses_042.wav lokey=42 hikey=43 pitch_keycenter=42 loop_mode=loop_continuous
+<region> sample=basses_044.wav lokey=44 hikey=44 pitch_keycenter=44 loop_mode=loop_continuous
+<region> sample=basses_045.wav lokey=45 hikey=47 pitch_keycenter=45 loop_mode=loop_continuous
+<region> sample=basses_049.wav lokey=48 hikey=51 pitch_keycenter=49 loop_mode=loop_continuous
+<region> sample=celli_053.wav lokey=52 hikey=55 pitch_keycenter=53 loop_mode=loop_continuous
+<region> sample=celli_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
+<region> sample=celli_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
+<region> sample=celli_064.wav lokey=63 hikey=64 pitch_keycenter=64 loop_mode=loop_continuous
+<region> sample=violas_065.wav lokey=65 hikey=67 pitch_keycenter=65 loop_mode=loop_continuous
+<region> sample=violas_069.wav lokey=68 hikey=70 pitch_keycenter=69 loop_mode=loop_continuous
+<region> sample=violas_072.wav lokey=71 hikey=74 pitch_keycenter=72 loop_mode=loop_continuous
+<region> sample=violins_076.wav lokey=75 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous
+<region> sample=violins_079.wav lokey=78 hikey=81 pitch_keycenter=79 loop_mode=loop_continuous
+<region> sample=violins_083.wav lokey=82 hikey=84 pitch_keycenter=83 loop_mode=loop_continuous
+<region> sample=violins_086.wav lokey=85 hikey=98 pitch_keycenter=86 loop_mode=loop_continuous

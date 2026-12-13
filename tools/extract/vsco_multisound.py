@@ -16,7 +16,11 @@ The recordings are long sustained notes without loop points. For each note:
      the loop end, so the jump back to the loop start is seamless;
   3. a one-shot (pizzicato) is cut at `max_seconds` with a 30 ms fade;
   4. every note is set to the same sustain loudness (RMS of the loop, or of
-     the first 300 ms of a one-shot), so that a multisound plays evenly.
+     the first 300 ms of a one-shot), so that a multisound plays evenly;
+     with `"level": "held"` the measure is instead the K-weighted loudness
+     (ITU-R BS.1770) of the held note from 0.3 s to the loop end, attack
+     included: closer to what is heard when the takes differ in attack or
+     in how hard they are played.
 
 Key ranges: each note covers the keys up to half-way to its neighbours; the
 outer notes reach `stretch` semitones beyond their root.
@@ -32,7 +36,13 @@ Job file:
   ]
 }
 `match` picks the files of one dynamic layer; `lo`/`hi` limit the roots a
-part contributes (for the combined section).
+part contributes (for the combined section), counted after `transpose`.
+`transpose` (semitones) corrects the note names of a folder: VSCO's section
+and contrabass recordings are named an octave low (middle C is "C3"; the
+violin section's lowest note, G3, is "G2"), the solo violin's are not.
+`gain_db` shifts the sustain
+level of a part's notes (a take played harder sounds louder at the same
+RMS).
 
 Usage: vsco_multisound.py JOB.json SOURCE_DIR OUT_DIR
 """
@@ -142,7 +152,22 @@ def bake_crossfade(x: np.ndarray, start: int, end: int, xf: int) -> np.ndarray:
     return y
 
 
-def process(path: Path, entry: dict) -> tuple[np.ndarray, int, tuple[int, int] | None, dict]:
+def k_weighted_db(x: np.ndarray, rate: int) -> float:
+    """Mean square after the BS.1770 K-weighting (shelf + high-pass), in dB."""
+    from scipy.signal import bilinear, lfilter
+
+    # the two analogue prototypes of BS.1770, matched at 48 kHz, mapped to `rate`
+    f0, g, q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
+    w = 2 * np.pi * f0
+    vh, vb = 10 ** (g / 20), 10 ** (g / 40)
+    b1, a1 = bilinear([vh, vb * w / q, w * w], [1, w / q, w * w], rate)
+    w2 = 2 * np.pi * 38.13547087602444
+    b2, a2 = bilinear([1, 0, 0], [1, w2 / 0.5003270373238773, w2 * w2], rate)
+    y = lfilter(b2, a2, lfilter(b1, a1, x))
+    return 10 * np.log10(np.mean(y ** 2) + 1e-20)
+
+
+def process(path: Path, entry: dict, gain_db: float = 0.0) -> tuple[np.ndarray, int, tuple[int, int] | None, dict]:
     x, rate = read_wav(path)
     x = x[onset(x, rate):]
     info: dict = {}
@@ -155,6 +180,8 @@ def process(path: Path, entry: dict) -> tuple[np.ndarray, int, tuple[int, int] |
         y = bake_crossfade(x, s, e, xf)
         loop: tuple[int, int] | None = (s, e)
         level = np.sqrt(np.mean(y[s:e] ** 2))
+        if entry.get("level") == "held":
+            level = 10 ** (k_weighted_db(y[int(0.3 * rate):e], rate) / 20)
         info = {"loop_start": s, "loop_end": e, "loop_score": round(sc, 3)}
     else:
         y = x[:max_n].copy()
@@ -162,7 +189,7 @@ def process(path: Path, entry: dict) -> tuple[np.ndarray, int, tuple[int, int] |
         y[len(y) - fade:] *= np.linspace(1.0, 0.0, fade)
         loop = None
         level = np.sqrt(np.mean(y[: int(0.3 * rate)] ** 2))
-    target = 10 ** (entry.get("rms_db", -18.0) / 20)
+    target = 10 ** ((entry.get("rms_db", -18.0) + gain_db) / 20)
     y *= target / (level or 1.0)
     peak = np.max(np.abs(y))
     if peak > 0.98:  # a strong attack: keep it unclipped, the note a little softer
@@ -193,16 +220,18 @@ def alias(entry: dict, out: Path, source: dict, done: dict[str, list[tuple[int, 
 
 def export(entry: dict, src: Path, out: Path, source: dict, manifest: list,
            done: dict[str, list[tuple[int, str, str]]]) -> dict:
-    notes: list[tuple[int, Path]] = []
+    notes: list[tuple[int, Path, float]] = []
     for part in entry["parts"]:
         rx = re.compile(part["match"])
         for f in sorted((src / part["dir"]).glob("*.wav")):
             n = note_of(f.name)
+            if n is not None:
+                n += part.get("transpose", 0)
             if n is None or not rx.search(f.name) or not (part.get("lo", 0) <= n <= part.get("hi", 127)):
                 continue
-            if any(k == n for k, _ in notes):  # one file per root
+            if any(k == n for k, _, _ in notes):  # one file per root
                 continue
-            notes.append((n, f))
+            notes.append((n, f, part.get("gain_db", 0.0)))
     if not notes:
         raise SystemExit(f"{entry['id']}: no files")
     notes.sort()
@@ -210,10 +239,10 @@ def export(entry: dict, src: Path, out: Path, source: dict, manifest: list,
     mid = entry["id"]
     lines = [f"// {entry['name']} -- {source['name']} ({source['license']}), prepared by "
              "tools/extract/vsco_multisound.py", f"// {source['attribution']}", ""]
-    for i, (root, f) in enumerate(notes):
+    for i, (root, f, gain) in enumerate(notes):
         lo = max(0, root - stretch) if i == 0 else (notes[i - 1][0] + root) // 2 + 1
         hi = min(127, root + stretch) if i == len(notes) - 1 else (root + notes[i + 1][0]) // 2
-        y, rate, loop, info = process(f, entry)
+        y, rate, loop, info = process(f, entry, gain)
         fname = f"{mid}_{root:03d}.wav"
         write_wav16(out / fname, y, rate, root, loop)
         manifest.append({"id": fname[:-4], "file": fname, "multisound": mid,

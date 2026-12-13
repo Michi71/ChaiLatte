@@ -1,14 +1,14 @@
 // Violins -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=violins_043.wav lokey=31 hikey=44 pitch_keycenter=43 loop_mode=loop_continuous
-<region> sample=violins_045.wav lokey=45 hikey=46 pitch_keycenter=45 loop_mode=loop_continuous
-<region> sample=violins_047.wav lokey=47 hikey=48 pitch_keycenter=47 loop_mode=loop_continuous
-<region> sample=violins_050.wav lokey=49 hikey=52 pitch_keycenter=50 loop_mode=loop_continuous
-<region> sample=violins_054.wav lokey=53 hikey=55 pitch_keycenter=54 loop_mode=loop_continuous
-<region> sample=violins_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
-<region> sample=violins_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
-<region> sample=violins_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
-<region> sample=violins_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous
-<region> sample=violins_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=loop_continuous
-<region> sample=violins_074.wav lokey=73 hikey=86 pitch_keycenter=74 loop_mode=loop_continuous
+<region> sample=violins_055.wav lokey=43 hikey=56 pitch_keycenter=55 loop_mode=loop_continuous
+<region> sample=violins_057.wav lokey=57 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
+<region> sample=violins_059.wav lokey=59 hikey=60 pitch_keycenter=59 loop_mode=loop_continuous
+<region> sample=violins_062.wav lokey=61 hikey=64 pitch_keycenter=62 loop_mode=loop_continuous
+<region> sample=violins_066.wav lokey=65 hikey=67 pitch_keycenter=66 loop_mode=loop_continuous
+<region> sample=violins_069.wav lokey=68 hikey=70 pitch_keycenter=69 loop_mode=loop_continuous
+<region> sample=violins_072.wav lokey=71 hikey=74 pitch_keycenter=72 loop_mode=loop_continuous
+<region> sample=violins_076.wav lokey=75 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous
+<region> sample=violins_079.wav lokey=78 hikey=81 pitch_keycenter=79 loop_mode=loop_continuous
+<region> sample=violins_083.wav lokey=82 hikey=84 pitch_keycenter=83 loop_mode=loop_continuous
+<region> sample=violins_086.wav lokey=85 hikey=98 pitch_keycenter=86 loop_mode=loop_continuous

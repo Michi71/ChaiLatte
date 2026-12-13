@@ -33,7 +33,7 @@
   {
    "id": "tremolo",
    "name": "Tremolo Section",
-   "regions": 14
+   "regions": 15
   },
   {
    "id": "pizzicato",
@@ -43,8 +43,8 @@
  ],
  "samples": [
   {
-   "id": "violins_043",
-   "file": "violins_043.wav",
+   "id": "violins_055",
+   "file": "violins_055.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -58,8 +58,8 @@
    "loop_score": 0.608
   },
   {
-   "id": "violins_045",
-   "file": "violins_045.wav",
+   "id": "violins_057",
+   "file": "violins_057.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -73,8 +73,8 @@
    "loop_score": 0.829
   },
   {
-   "id": "violins_047",
-   "file": "violins_047.wav",
+   "id": "violins_059",
+   "file": "violins_059.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -88,8 +88,8 @@
    "loop_score": 0.689
   },
   {
-   "id": "violins_050",
-   "file": "violins_050.wav",
+   "id": "violins_062",
+   "file": "violins_062.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -103,8 +103,8 @@
    "loop_score": 0.58
   },
   {
-   "id": "violins_054",
-   "file": "violins_054.wav",
+   "id": "violins_066",
+   "file": "violins_066.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -118,8 +118,8 @@
    "loop_score": 0.403
   },
   {
-   "id": "violins_057",
-   "file": "violins_057.wav",
+   "id": "violins_069",
+   "file": "violins_069.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -133,8 +133,8 @@
    "loop_score": 0.582
   },
   {
-   "id": "violins_060",
-   "file": "violins_060.wav",
+   "id": "violins_072",
+   "file": "violins_072.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -148,8 +148,8 @@
    "loop_score": 0.866
   },
   {
-   "id": "violins_064",
-   "file": "violins_064.wav",
+   "id": "violins_076",
+   "file": "violins_076.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -163,8 +163,8 @@
    "loop_score": 0.474
   },
   {
-   "id": "violins_067",
-   "file": "violins_067.wav",
+   "id": "violins_079",
+   "file": "violins_079.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -178,8 +178,8 @@
    "loop_score": 0.521
   },
   {
-   "id": "violins_071",
-   "file": "violins_071.wav",
+   "id": "violins_083",
+   "file": "violins_083.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -193,8 +193,8 @@
    "loop_score": 0.648
   },
   {
-   "id": "violins_074",
-   "file": "violins_074.wav",
+   "id": "violins_086",
+   "file": "violins_086.wav",
    "multisound": "violins",
    "source": {
     "collection": "VSCO 2 CE",
@@ -208,8 +208,8 @@
    "loop_score": 0.559
   },
   {
-   "id": "violas_036",
-   "file": "violas_036.wav",
+   "id": "violas_048",
+   "file": "violas_048.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -223,8 +223,8 @@
    "loop_score": 0.748
   },
   {
-   "id": "violas_038",
-   "file": "violas_038.wav",
+   "id": "violas_050",
+   "file": "violas_050.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -238,8 +238,8 @@
    "loop_score": 0.896
   },
   {
-   "id": "violas_040",
-   "file": "violas_040.wav",
+   "id": "violas_052",
+   "file": "violas_052.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -253,8 +253,8 @@
    "loop_score": 0.803
   },
   {
-   "id": "violas_043",
-   "file": "violas_043.wav",
+   "id": "violas_055",
+   "file": "violas_055.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -268,8 +268,8 @@
    "loop_score": 0.613
   },
   {
-   "id": "violas_047",
-   "file": "violas_047.wav",
+   "id": "violas_059",
+   "file": "violas_059.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -283,8 +283,8 @@
    "loop_score": 0.775
   },
   {
-   "id": "violas_050",
-   "file": "violas_050.wav",
+   "id": "violas_062",
+   "file": "violas_062.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -298,8 +298,8 @@
    "loop_score": 0.748
   },
   {
-   "id": "violas_053",
-   "file": "violas_053.wav",
+   "id": "violas_065",
+   "file": "violas_065.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -313,8 +313,8 @@
    "loop_score": 0.65
   },
   {
-   "id": "violas_057",
-   "file": "violas_057.wav",
+   "id": "violas_069",
+   "file": "violas_069.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -328,8 +328,8 @@
    "loop_score": 0.92
   },
   {
-   "id": "violas_060",
-   "file": "violas_060.wav",
+   "id": "violas_072",
+   "file": "violas_072.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -343,8 +343,8 @@
    "loop_score": 0.683
   },
   {
-   "id": "violas_064",
-   "file": "violas_064.wav",
+   "id": "violas_076",
+   "file": "violas_076.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -358,8 +358,8 @@
    "loop_score": 0.751
   },
   {
-   "id": "violas_067",
-   "file": "violas_067.wav",
+   "id": "violas_079",
+   "file": "violas_079.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -373,8 +373,8 @@
    "loop_score": 0.607
   },
   {
-   "id": "violas_071",
-   "file": "violas_071.wav",
+   "id": "violas_083",
+   "file": "violas_083.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -388,8 +388,8 @@
    "loop_score": 0.692
   },
   {
-   "id": "violas_074",
-   "file": "violas_074.wav",
+   "id": "violas_086",
+   "file": "violas_086.wav",
    "multisound": "violas",
    "source": {
     "collection": "VSCO 2 CE",
@@ -403,8 +403,8 @@
    "loop_score": 0.652
   },
   {
-   "id": "celli_024",
-   "file": "celli_024.wav",
+   "id": "celli_036",
+   "file": "celli_036.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -418,8 +418,8 @@
    "loop_score": 0.878
   },
   {
-   "id": "celli_028",
-   "file": "celli_028.wav",
+   "id": "celli_040",
+   "file": "celli_040.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -433,8 +433,8 @@
    "loop_score": 0.673
   },
   {
-   "id": "celli_031",
-   "file": "celli_031.wav",
+   "id": "celli_043",
+   "file": "celli_043.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -448,8 +448,8 @@
    "loop_score": 0.771
   },
   {
-   "id": "celli_035",
-   "file": "celli_035.wav",
+   "id": "celli_047",
+   "file": "celli_047.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -463,8 +463,8 @@
    "loop_score": 0.839
   },
   {
-   "id": "celli_038",
-   "file": "celli_038.wav",
+   "id": "celli_050",
+   "file": "celli_050.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -478,8 +478,8 @@
    "loop_score": 0.883
   },
   {
-   "id": "celli_041",
-   "file": "celli_041.wav",
+   "id": "celli_053",
+   "file": "celli_053.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -493,8 +493,8 @@
    "loop_score": 0.885
   },
   {
-   "id": "celli_045",
-   "file": "celli_045.wav",
+   "id": "celli_057",
+   "file": "celli_057.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -508,8 +508,8 @@
    "loop_score": 0.632
   },
   {
-   "id": "celli_048",
-   "file": "celli_048.wav",
+   "id": "celli_060",
+   "file": "celli_060.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -523,8 +523,8 @@
    "loop_score": 0.852
   },
   {
-   "id": "celli_052",
-   "file": "celli_052.wav",
+   "id": "celli_064",
+   "file": "celli_064.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -538,8 +538,8 @@
    "loop_score": 0.723
   },
   {
-   "id": "celli_055",
-   "file": "celli_055.wav",
+   "id": "celli_067",
+   "file": "celli_067.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -553,8 +553,8 @@
    "loop_score": 0.805
   },
   {
-   "id": "celli_059",
-   "file": "celli_059.wav",
+   "id": "celli_071",
+   "file": "celli_071.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -568,8 +568,8 @@
    "loop_score": 0.548
   },
   {
-   "id": "celli_062",
-   "file": "celli_062.wav",
+   "id": "celli_074",
+   "file": "celli_074.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -583,8 +583,8 @@
    "loop_score": 0.534
   },
   {
-   "id": "celli_065",
-   "file": "celli_065.wav",
+   "id": "celli_077",
+   "file": "celli_077.wav",
    "multisound": "celli",
    "source": {
     "collection": "VSCO 2 CE",
@@ -598,8 +598,8 @@
    "loop_score": 0.6
   },
   {
-   "id": "basses_018",
-   "file": "basses_018.wav",
+   "id": "basses_030",
+   "file": "basses_030.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -613,8 +613,8 @@
    "loop_score": 0.979
   },
   {
-   "id": "basses_019",
-   "file": "basses_019.wav",
+   "id": "basses_031",
+   "file": "basses_031.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -628,8 +628,8 @@
    "loop_score": 0.931
   },
   {
-   "id": "basses_022",
-   "file": "basses_022.wav",
+   "id": "basses_034",
+   "file": "basses_034.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -643,8 +643,8 @@
    "loop_score": 0.998
   },
   {
-   "id": "basses_024",
-   "file": "basses_024.wav",
+   "id": "basses_036",
+   "file": "basses_036.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -658,8 +658,8 @@
    "loop_score": 0.989
   },
   {
-   "id": "basses_026",
-   "file": "basses_026.wav",
+   "id": "basses_038",
+   "file": "basses_038.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -673,8 +673,8 @@
    "loop_score": 0.896
   },
   {
-   "id": "basses_028",
-   "file": "basses_028.wav",
+   "id": "basses_040",
+   "file": "basses_040.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -688,8 +688,8 @@
    "loop_score": 0.901
   },
   {
-   "id": "basses_030",
-   "file": "basses_030.wav",
+   "id": "basses_042",
+   "file": "basses_042.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -703,8 +703,8 @@
    "loop_score": 0.98
   },
   {
-   "id": "basses_032",
-   "file": "basses_032.wav",
+   "id": "basses_044",
+   "file": "basses_044.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -718,8 +718,8 @@
    "loop_score": 0.967
   },
   {
-   "id": "basses_033",
-   "file": "basses_033.wav",
+   "id": "basses_045",
+   "file": "basses_045.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -733,8 +733,8 @@
    "loop_score": 0.964
   },
   {
-   "id": "basses_037",
-   "file": "basses_037.wav",
+   "id": "basses_049",
+   "file": "basses_049.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -748,8 +748,8 @@
    "loop_score": 0.62
   },
   {
-   "id": "basses_040",
-   "file": "basses_040.wav",
+   "id": "basses_052",
+   "file": "basses_052.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -763,8 +763,8 @@
    "loop_score": 0.771
   },
   {
-   "id": "basses_044",
-   "file": "basses_044.wav",
+   "id": "basses_056",
+   "file": "basses_056.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -778,8 +778,8 @@
    "loop_score": 0.935
   },
   {
-   "id": "basses_047",
-   "file": "basses_047.wav",
+   "id": "basses_059",
+   "file": "basses_059.wav",
    "multisound": "basses",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1018,125 +1018,96 @@
    "loop_score": 0.579
   },
   {
-   "id": "tremolo_028",
-   "file": "tremolo_028.wav",
+   "id": "tremolo_036",
+   "file": "tremolo_036.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_E1_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_C1_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 53226,
-   "loop_end": 198447,
-   "loop_score": 0.585
+   "loop_start": 138767,
+   "loop_end": 198425,
+   "loop_score": 0.487,
+   "limited_db": -0.5
   },
   {
-   "id": "tremolo_031",
-   "file": "tremolo_031.wav",
+   "id": "tremolo_040",
+   "file": "tremolo_040.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_G1_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_E1_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 92488,
-   "loop_end": 198375,
-   "loop_score": 0.8
+   "loop_start": 44876,
+   "loop_end": 198396,
+   "loop_score": 0.56
   },
   {
-   "id": "tremolo_035",
-   "file": "tremolo_035.wav",
+   "id": "tremolo_043",
+   "file": "tremolo_043.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_B1_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_G1_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 129617,
-   "loop_end": 198441,
-   "loop_score": 0.544
+   "loop_start": 140784,
+   "loop_end": 198449,
+   "loop_score": 0.576
   },
   {
-   "id": "tremolo_038",
-   "file": "tremolo_038.wav",
+   "id": "tremolo_047",
+   "file": "tremolo_047.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_D2_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_B2_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 64940,
-   "loop_end": 198335,
-   "loop_score": 0.655
+   "loop_start": 112455,
+   "loop_end": 198420,
+   "loop_score": 0.46
   },
   {
-   "id": "tremolo_041",
-   "file": "tremolo_041.wav",
+   "id": "tremolo_050",
+   "file": "tremolo_050.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_F2_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_D2_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 76642,
-   "loop_end": 198378,
-   "loop_score": 0.595,
-   "limited_db": -1.5
+   "loop_start": 93894,
+   "loop_end": 198321,
+   "loop_score": 0.642,
+   "limited_db": -0.9
   },
   {
-   "id": "tremolo_045",
-   "file": "tremolo_045.wav",
+   "id": "tremolo_053",
+   "file": "tremolo_053.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_A2_v1_1.wav",
+    "file": "Strings/Cello Section/trem/trem_F2_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 129176,
-   "loop_end": 198439,
-   "loop_score": 0.446
-  },
-  {
-   "id": "tremolo_048",
-   "file": "tremolo_048.wav",
-   "multisound": "tremolo",
-   "source": {
-    "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_C3_v1_1.wav",
-    "license": "CC0-1.0",
-    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
-    "url": "https://github.com/sgossner/VSCO-2-CE"
-   },
-   "loop_start": 54114,
-   "loop_end": 198412,
-   "loop_score": 0.439
-  },
-  {
-   "id": "tremolo_052",
-   "file": "tremolo_052.wav",
-   "multisound": "tremolo",
-   "source": {
-    "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/trem/trem_E3_v1_1.wav",
-    "license": "CC0-1.0",
-    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
-    "url": "https://github.com/sgossner/VSCO-2-CE"
-   },
-   "loop_start": 70481,
-   "loop_end": 198353,
-   "loop_score": 0.621
+   "loop_start": 122923,
+   "loop_end": 198387,
+   "loop_score": 0.581
   },
   {
    "id": "tremolo_057",
@@ -1144,14 +1115,14 @@
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav",
+    "file": "Strings/Cello Section/trem/trem_A2_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 80070,
-   "loop_end": 198449,
-   "loop_score": 0.475
+   "loop_start": 74442,
+   "loop_end": 198432,
+   "loop_score": 0.406
   },
   {
    "id": "tremolo_060",
@@ -1159,14 +1130,14 @@
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav",
+    "file": "Strings/Cello Section/trem/trem_C3_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 51469,
-   "loop_end": 198441,
-   "loop_score": 0.495
+   "loop_start": 120551,
+   "loop_end": 198446,
+   "loop_score": 0.574
   },
   {
    "id": "tremolo_064",
@@ -1174,63 +1145,108 @@
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav",
+    "file": "Strings/Cello Section/trem/trem_E3_v2_1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 120486,
-   "loop_end": 198437,
-   "loop_score": 0.574
+   "loop_start": 118530,
+   "loop_end": 198393,
+   "loop_score": 0.658
   },
   {
-   "id": "tremolo_067",
-   "file": "tremolo_067.wav",
+   "id": "tremolo_069",
+   "file": "tremolo_069.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 112399,
-   "loop_end": 198433,
-   "loop_score": 0.636
+   "loop_start": 127588,
+   "loop_end": 198449,
+   "loop_score": 0.772
   },
   {
-   "id": "tremolo_071",
-   "file": "tremolo_071.wav",
+   "id": "tremolo_072",
+   "file": "tremolo_072.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_B4_v1.wav",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_C4_v2.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 129219,
+   "loop_start": 71971,
    "loop_end": 198411,
-   "loop_score": 0.532
+   "loop_score": 0.666
   },
   {
-   "id": "tremolo_074",
-   "file": "tremolo_074.wav",
+   "id": "tremolo_076",
+   "file": "tremolo_076.wav",
    "multisound": "tremolo",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Trem/VlnEns_Trem_D5_v1.wav",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_E4_v2.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
    },
-   "loop_start": 73397,
-   "loop_end": 198440,
-   "loop_score": 0.503
+   "loop_start": 82010,
+   "loop_end": 198441,
+   "loop_score": 0.555
   },
   {
-   "id": "pizzicato_024",
-   "file": "pizzicato_024.wav",
+   "id": "tremolo_079",
+   "file": "tremolo_079.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 130729,
+   "loop_end": 198448,
+   "loop_score": 0.485
+  },
+  {
+   "id": "tremolo_083",
+   "file": "tremolo_083.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_B4_v2.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 62121,
+   "loop_end": 198444,
+   "loop_score": 0.646
+  },
+  {
+   "id": "tremolo_086",
+   "file": "tremolo_086.wav",
+   "multisound": "tremolo",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Trem/VlnEns_Trem_D5_v2.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   },
+   "loop_start": 67826,
+   "loop_end": 198448,
+   "loop_score": 0.556
+  },
+  {
+   "id": "pizzicato_036",
+   "file": "pizzicato_036.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1241,8 +1257,8 @@
    }
   },
   {
-   "id": "pizzicato_028",
-   "file": "pizzicato_028.wav",
+   "id": "pizzicato_040",
+   "file": "pizzicato_040.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1253,8 +1269,8 @@
    }
   },
   {
-   "id": "pizzicato_031",
-   "file": "pizzicato_031.wav",
+   "id": "pizzicato_043",
+   "file": "pizzicato_043.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1265,8 +1281,8 @@
    }
   },
   {
-   "id": "pizzicato_035",
-   "file": "pizzicato_035.wav",
+   "id": "pizzicato_047",
+   "file": "pizzicato_047.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1277,8 +1293,8 @@
    }
   },
   {
-   "id": "pizzicato_038",
-   "file": "pizzicato_038.wav",
+   "id": "pizzicato_050",
+   "file": "pizzicato_050.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1289,48 +1305,12 @@
    }
   },
   {
-   "id": "pizzicato_041",
-   "file": "pizzicato_041.wav",
+   "id": "pizzicato_053",
+   "file": "pizzicato_053.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
     "file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
-    "license": "CC0-1.0",
-    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
-    "url": "https://github.com/sgossner/VSCO-2-CE"
-   }
-  },
-  {
-   "id": "pizzicato_045",
-   "file": "pizzicato_045.wav",
-   "multisound": "pizzicato",
-   "source": {
-    "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
-    "license": "CC0-1.0",
-    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
-    "url": "https://github.com/sgossner/VSCO-2-CE"
-   }
-  },
-  {
-   "id": "pizzicato_048",
-   "file": "pizzicato_048.wav",
-   "multisound": "pizzicato",
-   "source": {
-    "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
-    "license": "CC0-1.0",
-    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
-    "url": "https://github.com/sgossner/VSCO-2-CE"
-   }
-  },
-  {
-   "id": "pizzicato_052",
-   "file": "pizzicato_052.wav",
-   "multisound": "pizzicato",
-   "source": {
-    "collection": "VSCO 2 CE",
-    "file": "Strings/Cello Section/pizzT/pizzT_E3_v1_RR1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
@@ -1342,7 +1322,7 @@
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav",
+    "file": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
@@ -1354,7 +1334,7 @@
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
-    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav",
+    "file": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
     "url": "https://github.com/sgossner/VSCO-2-CE"
@@ -1366,6 +1346,42 @@
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
+    "file": "Strings/Cello Section/pizzT/pizzT_E3_v1_RR1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_069",
+   "file": "pizzicato_069.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_072",
+   "file": "pizzicato_072.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
+    "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav",
+    "license": "CC0-1.0",
+    "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
+    "url": "https://github.com/sgossner/VSCO-2-CE"
+   }
+  },
+  {
+   "id": "pizzicato_076",
+   "file": "pizzicato_076.wav",
+   "multisound": "pizzicato",
+   "source": {
+    "collection": "VSCO 2 CE",
     "file": "Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v1_rr1.wav",
     "license": "CC0-1.0",
     "attribution": "VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0",
@@ -1373,8 +1389,8 @@
    }
   },
   {
-   "id": "pizzicato_067",
-   "file": "pizzicato_067.wav",
+   "id": "pizzicato_079",
+   "file": "pizzicato_079.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1385,8 +1401,8 @@
    }
   },
   {
-   "id": "pizzicato_071",
-   "file": "pizzicato_071.wav",
+   "id": "pizzicato_083",
+   "file": "pizzicato_083.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",
@@ -1398,8 +1414,8 @@
    "limited_db": -2.3
   },
   {
-   "id": "pizzicato_074",
-   "file": "pizzicato_074.wav",
+   "id": "pizzicato_086",
+   "file": "pizzicato_086.wav",
    "multisound": "pizzicato",
    "source": {
     "collection": "VSCO 2 CE",

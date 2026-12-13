@@ -88,7 +88,7 @@ PRESETS = [
       tx_volume=0.0),
     P("Silk Violins", "Section", REVERB, section("Violins", attack=0.3, release=0.5, vibrato=0.2), tx_volume=0.0),
     P("Low Celli", "Section", REVERB, section("Celli", attack=0.3, release=0.45, tone=0.8), tx_volume=0.0),
-    P("Tremolo Tension", "Section", REVERB, section("Tremolo Section", attack=0.25, release=0.4), tx_volume=0.0),
+    P("Tremolo Tension", "Section", REVERB, section("Tremolo Section", volume=0.6, attack=0.25, release=0.4), tx_volume=0.0),
     P("Pizzicato", "Section", REVERB, section("Pizzicato", attack=0.0, release=0.35), tx_volume=0.0),
     P("Solo Violin", "Section", REVERB, section("Solo Violin", attack=0.3, release=0.45, vibrato=0.25, expression=0.5),
       tx_volume=0.0),
@@ -108,7 +108,7 @@ PRESETS = [
     # ---- splits
     P("Celli | Strings", "Split", PAD, REVERB, section("Celli", volume=0.75, max_note=54, attack=0.3), tx_min_note=55,
       tx_variation=0.05),
-    P("Pizz Bass | Pad", "Split", REVERB, section("Pizzicato", volume=0.8, max_note=52, attack=0.0, octave=-1),
+    P("Pizz Bass | Pad", "Split", REVERB, section("Pizzicato", volume=0.8, max_note=52, attack=0.0),
       tx_min_note=53, tx_variation=0.25, tx_attack=0.55, tx_release=0.66),
     P("Lines Bass | Strings", "Split", PAD, REVERB, lines(0.75, shape=0.15, select="Saw", octave=-1, mode="Mono",
       glide="Legato", max_note=52, decay=0.55, send="Direct"), tx_min_note=53, tx_variation=0.1),

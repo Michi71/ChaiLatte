@@ -10,7 +10,6 @@
   "sc_attack": 0.0,
   "sc_instrument": "Pizzicato",
   "sc_max_note": 52,
-  "sc_octave": -1,
   "sc_volume": 0.8,
   "tx_attack": 0.55,
   "tx_min_note": 53,

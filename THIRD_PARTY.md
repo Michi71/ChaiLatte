@@ -23,11 +23,13 @@
 
 ## Factory samples: VSCO 2 Community Edition (CC0 1.0)
 
-`assets/samples/vsco_strings/` holds 8 multisounds (94 samples, about 36 MB,
+`assets/samples/vsco_strings/` holds 8 multisounds (95 samples, about 36 MB,
 16-bit mono) made from the string samples of VSCO 2: Community Edition with
 `tools/extract/vsco_multisound.py` (job: `tools/extract/jobs/vsco_strings.json`):
 mixed to mono, trimmed at the onset, looped with a baked equal-power
-crossfade and normalised. They are compiled into the plugin.
+crossfade, normalised, and placed at the pitch they sound (the section and
+contrabass recordings name their notes an octave low). They are compiled
+into the plugin.
 
 **VSCO 2: Community Edition by Versilian Studios / Sam Gossner**, recorded by
 Sam Gossner and Simon Dalzell (Ivy Audio), sample cutting by Elan Hickler

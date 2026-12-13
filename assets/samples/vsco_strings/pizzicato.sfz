@@ -1,18 +1,18 @@
 // Pizzicato -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=pizzicato_024.wav lokey=12 hikey=26 pitch_keycenter=24 loop_mode=one_shot
-<region> sample=pizzicato_028.wav lokey=27 hikey=29 pitch_keycenter=28 loop_mode=one_shot
-<region> sample=pizzicato_031.wav lokey=30 hikey=33 pitch_keycenter=31 loop_mode=one_shot
-<region> sample=pizzicato_035.wav lokey=34 hikey=36 pitch_keycenter=35 loop_mode=one_shot
-<region> sample=pizzicato_038.wav lokey=37 hikey=39 pitch_keycenter=38 loop_mode=one_shot
-<region> sample=pizzicato_041.wav lokey=40 hikey=43 pitch_keycenter=41 loop_mode=one_shot
-<region> sample=pizzicato_045.wav lokey=44 hikey=46 pitch_keycenter=45 loop_mode=one_shot
-<region> sample=pizzicato_048.wav lokey=47 hikey=50 pitch_keycenter=48 loop_mode=one_shot
-<region> sample=pizzicato_052.wav lokey=51 hikey=54 pitch_keycenter=52 loop_mode=one_shot
-<region> sample=pizzicato_057.wav lokey=55 hikey=58 pitch_keycenter=57 loop_mode=one_shot
+<region> sample=pizzicato_036.wav lokey=24 hikey=38 pitch_keycenter=36 loop_mode=one_shot
+<region> sample=pizzicato_040.wav lokey=39 hikey=41 pitch_keycenter=40 loop_mode=one_shot
+<region> sample=pizzicato_043.wav lokey=42 hikey=45 pitch_keycenter=43 loop_mode=one_shot
+<region> sample=pizzicato_047.wav lokey=46 hikey=48 pitch_keycenter=47 loop_mode=one_shot
+<region> sample=pizzicato_050.wav lokey=49 hikey=51 pitch_keycenter=50 loop_mode=one_shot
+<region> sample=pizzicato_053.wav lokey=52 hikey=55 pitch_keycenter=53 loop_mode=one_shot
+<region> sample=pizzicato_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=one_shot
 <region> sample=pizzicato_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=one_shot
-<region> sample=pizzicato_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=one_shot
-<region> sample=pizzicato_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=one_shot
-<region> sample=pizzicato_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=one_shot
-<region> sample=pizzicato_074.wav lokey=73 hikey=86 pitch_keycenter=74 loop_mode=one_shot
+<region> sample=pizzicato_064.wav lokey=63 hikey=66 pitch_keycenter=64 loop_mode=one_shot
+<region> sample=pizzicato_069.wav lokey=67 hikey=70 pitch_keycenter=69 loop_mode=one_shot
+<region> sample=pizzicato_072.wav lokey=71 hikey=74 pitch_keycenter=72 loop_mode=one_shot
+<region> sample=pizzicato_076.wav lokey=75 hikey=77 pitch_keycenter=76 loop_mode=one_shot
+<region> sample=pizzicato_079.wav lokey=78 hikey=81 pitch_keycenter=79 loop_mode=one_shot
+<region> sample=pizzicato_083.wav lokey=82 hikey=84 pitch_keycenter=83 loop_mode=one_shot
+<region> sample=pizzicato_086.wav lokey=85 hikey=98 pitch_keycenter=86 loop_mode=one_shot

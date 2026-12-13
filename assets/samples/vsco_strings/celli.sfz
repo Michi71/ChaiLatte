@@ -1,16 +1,16 @@
 // Celli -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=celli_024.wav lokey=12 hikey=26 pitch_keycenter=24 loop_mode=loop_continuous
-<region> sample=celli_028.wav lokey=27 hikey=29 pitch_keycenter=28 loop_mode=loop_continuous
-<region> sample=celli_031.wav lokey=30 hikey=33 pitch_keycenter=31 loop_mode=loop_continuous
-<region> sample=celli_035.wav lokey=34 hikey=36 pitch_keycenter=35 loop_mode=loop_continuous
-<region> sample=celli_038.wav lokey=37 hikey=39 pitch_keycenter=38 loop_mode=loop_continuous
-<region> sample=celli_041.wav lokey=40 hikey=43 pitch_keycenter=41 loop_mode=loop_continuous
-<region> sample=celli_045.wav lokey=44 hikey=46 pitch_keycenter=45 loop_mode=loop_continuous
-<region> sample=celli_048.wav lokey=47 hikey=50 pitch_keycenter=48 loop_mode=loop_continuous
-<region> sample=celli_052.wav lokey=51 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous
-<region> sample=celli_055.wav lokey=54 hikey=57 pitch_keycenter=55 loop_mode=loop_continuous
-<region> sample=celli_059.wav lokey=58 hikey=60 pitch_keycenter=59 loop_mode=loop_continuous
-<region> sample=celli_062.wav lokey=61 hikey=63 pitch_keycenter=62 loop_mode=loop_continuous
-<region> sample=celli_065.wav lokey=64 hikey=77 pitch_keycenter=65 loop_mode=loop_continuous
+<region> sample=celli_036.wav lokey=24 hikey=38 pitch_keycenter=36 loop_mode=loop_continuous
+<region> sample=celli_040.wav lokey=39 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous
+<region> sample=celli_043.wav lokey=42 hikey=45 pitch_keycenter=43 loop_mode=loop_continuous
+<region> sample=celli_047.wav lokey=46 hikey=48 pitch_keycenter=47 loop_mode=loop_continuous
+<region> sample=celli_050.wav lokey=49 hikey=51 pitch_keycenter=50 loop_mode=loop_continuous
+<region> sample=celli_053.wav lokey=52 hikey=55 pitch_keycenter=53 loop_mode=loop_continuous
+<region> sample=celli_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
+<region> sample=celli_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
+<region> sample=celli_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
+<region> sample=celli_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous
+<region> sample=celli_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=loop_continuous
+<region> sample=celli_074.wav lokey=73 hikey=75 pitch_keycenter=74 loop_mode=loop_continuous
+<region> sample=celli_077.wav lokey=76 hikey=89 pitch_keycenter=77 loop_mode=loop_continuous

@@ -1,16 +1,16 @@
 // Contrabass -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=basses_018.wav lokey=6 hikey=18 pitch_keycenter=18 loop_mode=loop_continuous
-<region> sample=basses_019.wav lokey=19 hikey=20 pitch_keycenter=19 loop_mode=loop_continuous
-<region> sample=basses_022.wav lokey=21 hikey=23 pitch_keycenter=22 loop_mode=loop_continuous
-<region> sample=basses_024.wav lokey=24 hikey=25 pitch_keycenter=24 loop_mode=loop_continuous
-<region> sample=basses_026.wav lokey=26 hikey=27 pitch_keycenter=26 loop_mode=loop_continuous
-<region> sample=basses_028.wav lokey=28 hikey=29 pitch_keycenter=28 loop_mode=loop_continuous
-<region> sample=basses_030.wav lokey=30 hikey=31 pitch_keycenter=30 loop_mode=loop_continuous
-<region> sample=basses_032.wav lokey=32 hikey=32 pitch_keycenter=32 loop_mode=loop_continuous
-<region> sample=basses_033.wav lokey=33 hikey=35 pitch_keycenter=33 loop_mode=loop_continuous
-<region> sample=basses_037.wav lokey=36 hikey=38 pitch_keycenter=37 loop_mode=loop_continuous
-<region> sample=basses_040.wav lokey=39 hikey=42 pitch_keycenter=40 loop_mode=loop_continuous
-<region> sample=basses_044.wav lokey=43 hikey=45 pitch_keycenter=44 loop_mode=loop_continuous
-<region> sample=basses_047.wav lokey=46 hikey=59 pitch_keycenter=47 loop_mode=loop_continuous
+<region> sample=basses_030.wav lokey=18 hikey=30 pitch_keycenter=30 loop_mode=loop_continuous
+<region> sample=basses_031.wav lokey=31 hikey=32 pitch_keycenter=31 loop_mode=loop_continuous
+<region> sample=basses_034.wav lokey=33 hikey=35 pitch_keycenter=34 loop_mode=loop_continuous
+<region> sample=basses_036.wav lokey=36 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous
+<region> sample=basses_038.wav lokey=38 hikey=39 pitch_keycenter=38 loop_mode=loop_continuous
+<region> sample=basses_040.wav lokey=40 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous
+<region> sample=basses_042.wav lokey=42 hikey=43 pitch_keycenter=42 loop_mode=loop_continuous
+<region> sample=basses_044.wav lokey=44 hikey=44 pitch_keycenter=44 loop_mode=loop_continuous
+<region> sample=basses_045.wav lokey=45 hikey=47 pitch_keycenter=45 loop_mode=loop_continuous
+<region> sample=basses_049.wav lokey=48 hikey=50 pitch_keycenter=49 loop_mode=loop_continuous
+<region> sample=basses_052.wav lokey=51 hikey=54 pitch_keycenter=52 loop_mode=loop_continuous
+<region> sample=basses_056.wav lokey=55 hikey=57 pitch_keycenter=56 loop_mode=loop_continuous
+<region> sample=basses_059.wav lokey=58 hikey=71 pitch_keycenter=59 loop_mode=loop_continuous

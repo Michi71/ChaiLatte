@@ -1,16 +1,16 @@
 // Violas -- VSCO 2 CE (CC0-1.0), prepared by tools/extract/vsco_multisound.py
 // VSCO 2: Community Edition by Versilian Studios / Sam Gossner (https://versilian-studios.com/vsco-community/), CC0 1.0
 
-<region> sample=violas_036.wav lokey=24 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous
-<region> sample=violas_038.wav lokey=38 hikey=39 pitch_keycenter=38 loop_mode=loop_continuous
-<region> sample=violas_040.wav lokey=40 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous
-<region> sample=violas_043.wav lokey=42 hikey=45 pitch_keycenter=43 loop_mode=loop_continuous
-<region> sample=violas_047.wav lokey=46 hikey=48 pitch_keycenter=47 loop_mode=loop_continuous
-<region> sample=violas_050.wav lokey=49 hikey=51 pitch_keycenter=50 loop_mode=loop_continuous
-<region> sample=violas_053.wav lokey=52 hikey=55 pitch_keycenter=53 loop_mode=loop_continuous
-<region> sample=violas_057.wav lokey=56 hikey=58 pitch_keycenter=57 loop_mode=loop_continuous
-<region> sample=violas_060.wav lokey=59 hikey=62 pitch_keycenter=60 loop_mode=loop_continuous
-<region> sample=violas_064.wav lokey=63 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous
-<region> sample=violas_067.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous
-<region> sample=violas_071.wav lokey=70 hikey=72 pitch_keycenter=71 loop_mode=loop_continuous
-<region> sample=violas_074.wav lokey=73 hikey=86 pitch_keycenter=74 loop_mode=loop_continuous
+<region> sample=violas_048.wav lokey=36 hikey=49 pitch_keycenter=48 loop_mode=loop_continuous
+<region> sample=violas_050.wav lokey=50 hikey=51 pitch_keycenter=50 loop_mode=loop_continuous
+<region> sample=violas_052.wav lokey=52 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous
+<region> sample=violas_055.wav lokey=54 hikey=57 pitch_keycenter=55 loop_mode=loop_continuous
+<region> sample=violas_059.wav lokey=58 hikey=60 pitch_keycenter=59 loop_mode=loop_continuous
+<region> sample=violas_062.wav lokey=61 hikey=63 pitch_keycenter=62 loop_mode=loop_continuous
+<region> sample=violas_065.wav lokey=64 hikey=67 pitch_keycenter=65 loop_mode=loop_continuous
+<region> sample=violas_069.wav lokey=68 hikey=70 pitch_keycenter=69 loop_mode=loop_continuous
+<region> sample=violas_072.wav lokey=71 hikey=74 pitch_keycenter=72 loop_mode=loop_continuous
+<region> sample=violas_076.wav lokey=75 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous
+<region> sample=violas_079.wav lokey=78 hikey=81 pitch_keycenter=79 loop_mode=loop_continuous
+<region> sample=violas_083.wav lokey=82 hikey=84 pitch_keycenter=83 loop_mode=loop_continuous
+<region> sample=violas_086.wav lokey=85 hikey=98 pitch_keycenter=86 loop_mode=loop_continuous
