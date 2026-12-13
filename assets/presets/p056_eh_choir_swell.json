@@ -1,0 +1,17 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Eh Choir Swell",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.35,
+  "fx2_on": "On",
+  "sc_attack": 0.5,
+  "sc_expression": 0.55,
+  "sc_instrument": "Choir Eh",
+  "sc_release": 0.6,
+  "sc_volume": 0.8,
+  "tx_volume": 0.0
+ }
+}

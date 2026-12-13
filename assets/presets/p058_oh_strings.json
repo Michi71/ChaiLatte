@@ -1,0 +1,22 @@
+{
+ "category": "Layer",
+ "format": 1,
+ "name": "Oh Strings",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.6,
+  "fx2_mix": 0.3,
+  "fx2_on": "On",
+  "sc_attack": 0.55,
+  "sc_ensemble": 0.3,
+  "sc_instrument": "Choir Oh",
+  "sc_release": 0.6,
+  "sc_volume": 0.6,
+  "tx_attack": 0.68,
+  "tx_ens_type": "Wide",
+  "tx_ensemble": 0.75,
+  "tx_release": 0.72,
+  "tx_variation": 0.25,
+  "tx_volume": 0.6
+ }
+}

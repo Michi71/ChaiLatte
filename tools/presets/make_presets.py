@@ -146,6 +146,16 @@ PRESETS = [
       tx_variation=0.1, tx_volume=0.6),
     P("Ooh Machine", "Layer", SLOW, REVERB, section("Choir Ooh", volume=0.75, attack=0.55, release=0.6, ensemble=0.4),
       tx_variation=1.0, tx_volume=0.75, tx_ensemble=0.7, fx2_mix=0.4),
+    P("Choir Oh", "Section", REVERB, section("Choir Oh", attack=0.5, release=0.6, tone=0.75, vibrato=0.1), tx_volume=0.0,
+      fx2_mix=0.35),
+    P("Bright Ee Choir", "Section", REVERB, section("Choir Ee", attack=0.45, release=0.55, tone=0.9), tx_volume=0.0,
+      fx2_mix=0.4, fx2_decay=0.7),
+    P("Eh Choir Swell", "Section", REVERB, section("Choir Eh", volume=0.8, attack=0.5, release=0.6, expression=0.55), tx_volume=0.0,
+      fx2_mix=0.35),
+    P("Glass Ee", "Layer", PAD, REVERB, section("Choir Ee", volume=0.8, attack=0.5, release=0.6, ensemble=0.3),
+      tx_type="Glass", tx_variation=0.3, tx_volume=0.8, tx_cutoff=0.55),
+    P("Oh Strings", "Layer", SLOW, REVERB, section("Choir Oh", volume=0.6, attack=0.55, release=0.6, ensemble=0.3),
+      tx_variation=0.25, tx_volume=0.6, tx_ens_type="Wide", tx_ensemble=0.75),
 ]
 
 

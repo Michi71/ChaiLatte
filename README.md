@@ -28,7 +28,7 @@ FX 2 is a reverb with an octave-up shimmer, in series or parallel. An
 arpeggiator (six patterns, 1–4 octaves) or a 32-step sequencer (per step:
 on, transpose, tie, velocity) plays any of the parts, synced to the host.
 
-54 factory presets; user presets are saved as JSON in
+59 factory presets; user presets are saved as JSON in
 `~/Music/Chai Latte/Presets`. Every control can be MIDI-learned (right click).
 MPE controllers are supported (see below).
 

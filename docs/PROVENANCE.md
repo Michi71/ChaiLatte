@@ -38,5 +38,5 @@ Every audio file in a sample folder is listed in that folder's
 
 ## Presets
 
-All 54 factory presets are written by `tools/presets/make_presets.py` from
+All 59 factory presets are written by `tools/presets/make_presets.py` from
 values chosen by ear; none is a copy of a preset of another instrument.

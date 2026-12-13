@@ -1,0 +1,17 @@
+{
+ "category": "Section",
+ "format": 1,
+ "name": "Bright Ee Choir",
+ "type": "program",
+ "values": {
+  "fx2_decay": 0.7,
+  "fx2_mix": 0.4,
+  "fx2_on": "On",
+  "sc_attack": 0.45,
+  "sc_instrument": "Choir Ee",
+  "sc_release": 0.55,
+  "sc_tone": 0.9,
+  "sc_volume": 0.7,
+  "tx_volume": 0.0
+ }
+}
