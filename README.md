@@ -95,6 +95,14 @@ preset (a chord held for 4 s).
 writes one PNG per page (`CHAI_SNAPSHOT_PRESET="Choir Ooh"` for another preset
 than Seq Pulse Strings); `docs/images/chai_latte.png` is the Texture page.
 
+**Audio demo** (built locally only; `clips/` is ignored by git):
+`python3 tools/demo/make_demo.py` writes a song of three and a half minutes
+from 14 tracks, each a factory preset, as `clips/ChaiLatte-Demo-Song.mp3`.
+Every sound is the plugin: the hidden test `Builds/Tests "[.song]"` plays each
+track of the score through its own instance and writes a stem, the script
+sets levels and panorama, limits the sum and encodes (needs numpy, scipy and
+ffmpeg).
+
 ## Layout
 
 | Folder | Contents |
@@ -102,7 +110,7 @@ than Seq Pulse Strings); `docs/images/chai_latte.png` is the Texture page.
 | `engine/` | the engine (`namespace chai`), header-only C++20, no JUCE |
 | `plugin/` | JUCE processor and editor (`namespace chaiplug`) |
 | `tests/` | Catch2 tests |
-| `tools/` | sample extraction (`tools/extract`: `sf2_multisound.py`, `vsco_multisound.py`, `choir_multisound.py`, with their jobs), preset generator (`tools/presets`), CI helper (`tools/ci`) |
+| `tools/` | sample extraction (`tools/extract`: `sf2_multisound.py`, `vsco_multisound.py`, `choir_multisound.py`, with their jobs), preset generator (`tools/presets`), audio demo (`tools/demo`), CI helper (`tools/ci`) |
 | `assets/samples/` | factory multisounds with manifest and licence |
 | `assets/presets/` | factory presets (generated; CI checks they match the generator) |
 | `assets/fonts/` | the panel's fonts (Roboto Condensed, Roboto Mono) with their licences |
