@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Michi71
 #include "PluginEditor.h"
 
+#include "FactorySamples.h"
+
 #include "Theme.h"
 
 #include <map>
@@ -244,6 +246,24 @@ std::vector<juce::StringArray> ChaiLatteEditor::rowsOf(Page p) {
         case Page::Arp: return {{"Arp"}};
     }
     return {};
+}
+
+void RangeKeyboard::drawWhiteNote(int note, juce::Graphics& g, juce::Rectangle<float> area, bool isDown, bool isOver,
+                                  juce::Colour lineColour, juce::Colour textColour) {
+    if (!playable(note)) {
+        // a key that plays nothing: grey, its outline and name kept
+        g.setColour(juce::Colour(0xff8f877c));
+        g.fillRect(area);
+        MidiKeyboardComponent::drawWhiteNote(note, g, area, isDown, isOver, lineColour, textColour.withAlpha(0.6f));
+        return;
+    }
+    MidiKeyboardComponent::drawWhiteNote(note, g, area, isDown, isOver, lineColour, textColour);
+}
+
+void RangeKeyboard::drawBlackNote(int note, juce::Graphics& g, juce::Rectangle<float> area, bool isDown, bool isOver,
+                                  juce::Colour noteFillColour) {
+    MidiKeyboardComponent::drawBlackNote(note, g, area, isDown, isOver,
+                                         playable(note) ? noteFillColour : juce::Colour(0xff4a4540));
 }
 
 ChaiLatteEditor::ChaiLatteEditor(ChaiLatteProcessor& p)
@@ -569,11 +589,21 @@ void ChaiLatteEditor::paintPlate(juce::Graphics& g) {
 }
 
 void ChaiLatteEditor::timerCallback() {
+    updateKeyboard();
     updateGraphs();
     updateLabels();
     updateLcd();
     steps_.follow(proc_.arpStep());
     modWheel_.setShown(proc_.modWheel());
+}
+
+void ChaiLatteEditor::updateKeyboard() {
+    const chai::Program prog = reader_.read();
+    const chai::Library& lib = chaiplug::factorySamples();
+    const chai::Instrument* inst = nullptr;
+    if (!lib.empty())
+        inst = lib[static_cast<std::size_t>(std::clamp(prog.section.instrument, 0, static_cast<int>(lib.size()) - 1))].get();
+    keyboard_.setPlayable(chai::playableKeys(prog, inst));
 }
 
 void ChaiLatteEditor::updateLabels() {

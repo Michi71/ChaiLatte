@@ -145,6 +145,26 @@ TEST_CASE("every parameter group is on a page", "[plugin][editor]") {
 // Not run by default: renders every factory preset (a chord, 4 s held, 2 s
 // release) to WAV files in $CHAI_RENDER_DIR, for listening and level checks.
 //   CHAI_RENDER_DIR=/tmp/wc Builds/Tests "[.render]"
+TEST_CASE("the keyboard greys out the keys a preset does not play", "[plugin][editor]") {
+    ChaiLatteProcessor p;
+    p.setCurrentProgram(p.bank().indexOf("Choir Ooh"));
+    std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor());
+    auto* e = dynamic_cast<ChaiLatteEditor*>(ed.get());
+    REQUIRE(e != nullptr);
+    e->updateKeyboard();
+    auto* kb = e->keyboard();
+    REQUIRE(kb != nullptr);
+    int first = -1;
+    for (int n = 0; n < 128 && first < 0; ++n)
+        if (kb->playable(n)) first = n;
+    CHECK(first == 42);   // the choir's lowest zone starts at F#1 (MIDI 42)
+    CHECK(kb->playable(60));
+
+    p.setCurrentProgram(p.bank().indexOf("Chai Strings"));
+    e->updateKeyboard();
+    CHECK(kb->playable(24));  // the string machine plays every key
+}
+
 TEST_CASE("render the factory presets", "[.render]") {
     const char* dir = std::getenv("CHAI_RENDER_DIR");
     REQUIRE(dir != nullptr);
@@ -188,10 +208,12 @@ TEST_CASE("snapshot the editor pages", "[.snapshot]") {
     const juce::File out(dir);
     out.createDirectory();
     ChaiLatteProcessor p;
-    p.setCurrentProgram(p.bank().indexOf("Seq Pulse Strings"));
+    // CHAI_SNAPSHOT_PRESET picks another preset than the README's
+    p.setCurrentProgram(p.bank().indexOf(juce::SystemStats::getEnvironmentVariable("CHAI_SNAPSHOT_PRESET", "Seq Pulse Strings")));
     std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor());
     auto* e = dynamic_cast<ChaiLatteEditor*>(ed.get());
     REQUIRE(e != nullptr);
+    e->updateKeyboard();
     for (int pg = 0; pg < ChaiLatteEditor::kPages; ++pg) {
         e->showPage(static_cast<ChaiLatteEditor::Page>(pg));
         juce::MessageManager::getInstance()->runDispatchLoopUntil(80);

@@ -10,8 +10,36 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <chai/keymap.h>
+
 #include "PanelComponents.h"
 #include "PluginProcessor.h"
+
+// The on-screen keyboard; keys that play nothing with the program (outside
+// every part's key range, or where the Section's samples end) are greyed.
+class RangeKeyboard final : public juce::MidiKeyboardComponent {
+public:
+    using juce::MidiKeyboardComponent::MidiKeyboardComponent;
+    void setPlayable(const chai::KeyMap& keys) {
+        if (keys == playable_) return;
+        playable_ = keys;
+        repaint();
+    }
+    bool playable(int note) const { return note >= 0 && note < 128 && playable_[static_cast<std::size_t>(note)]; }
+
+protected:
+    void drawWhiteNote(int note, juce::Graphics&, juce::Rectangle<float> area, bool isDown, bool isOver,
+                       juce::Colour lineColour, juce::Colour textColour) override;
+    void drawBlackNote(int note, juce::Graphics&, juce::Rectangle<float> area, bool isDown, bool isOver,
+                       juce::Colour noteFillColour) override;
+
+private:
+    chai::KeyMap playable_ = [] {
+        chai::KeyMap k;
+        k.fill(true);
+        return k;
+    }();
+};
 
 class ChaiLook final : public juce::LookAndFeel_V4 {
 public:
@@ -44,6 +72,9 @@ public:
     static constexpr int kPages = 5;
     void showPage(Page p);  // public for the tests
     Page page() const noexcept { return page_; }
+    // greys out the keys the program does not play (the timer calls it; public for the tests)
+    void updateKeyboard();
+    const RangeKeyboard* keyboard() const noexcept { return &keyboard_; }
     // Whether the control of this parameter is on the page shown now.
     bool showsParameter(const juce::String& id) const;
     // The rows of a page: each row one or more parameter groups.
@@ -87,7 +118,7 @@ private:
     juce::AudioProcessorValueTreeState::SliderAttachment volumeAttachment_;
 
     std::vector<Control> controls_;
-    juce::MidiKeyboardComponent keyboard_;
+    RangeKeyboard keyboard_;
     chaiplug::Lcd lcd_;
     chaiplug::EnvGraph envGraph_;
     chaiplug::StepGrid steps_;

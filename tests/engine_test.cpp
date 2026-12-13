@@ -9,6 +9,7 @@
 #include <vector>
 
 #include <chai/engine.h>
+#include <chai/keymap.h>
 #include <chai/strings.h>
 #include <chai/wavetable.h>
 
@@ -262,4 +263,52 @@ TEST_CASE("MPE: pressure sets the level of its note", "[engine][mpe]") {
         CHECK(soft < hard * 0.05);
         CHECK(hard > none * 0.8);
     }
+}
+
+TEST_CASE("the keyboard map shows where a program plays", "[engine][keymap]") {
+    chai::Instrument choir;
+    chai::Zone z;
+    z.loKey = 43;
+    z.hiKey = 98;
+    choir.zones.push_back(z);
+
+    chai::Program p;
+    p.texture.common.volume = 0.0f;
+    p.lines.common.volume = 0.0f;
+    p.section.common.volume = 0.7f;
+    auto k = chai::playableKeys(p, &choir);
+    CHECK_FALSE(k[42]);
+    CHECK(k[43]);
+    CHECK(k[98]);
+    CHECK_FALSE(k[99]);
+
+    // the octave and the transpose move the zones on the keyboard
+    p.section.octave = 1;
+    k = chai::playableKeys(p, &choir);
+    CHECK(k[31]);
+    CHECK_FALSE(k[30]);
+    CHECK_FALSE(k[87]);
+    p.section.octave = 0;
+    p.section.common.transpose = -12;
+    k = chai::playableKeys(p, &choir);
+    CHECK(k[55]);
+    CHECK_FALSE(k[54]);
+
+    // the part's key range cuts it
+    p.section.common.transpose = 0;
+    p.section.common.maxNote = 60;
+    k = chai::playableKeys(p, &choir);
+    CHECK(k[60]);
+    CHECK_FALSE(k[61]);
+
+    // a silent part plays nothing; Texture and Lines play every key they take
+    p.section.common.volume = 0.0f;
+    CHECK(chai::playableKeys(p, &choir) == chai::KeyMap{});
+    p.lines.common.volume = 0.6f;
+    p.lines.common.minNote = 36;
+    k = chai::playableKeys(p, &choir);
+    CHECK_FALSE(k[35]);
+    CHECK(k[36]);
+    CHECK(k[127]);
+    CHECK_FALSE(chai::playableKeys(p, nullptr)[0]);
 }
