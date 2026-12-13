@@ -156,6 +156,8 @@ PRESETS = [
       tx_type="Glass", tx_variation=0.3, tx_volume=0.8, tx_cutoff=0.55),
     P("Oh Strings", "Layer", SLOW, REVERB, section("Choir Oh", volume=0.6, attack=0.55, release=0.6, ensemble=0.3),
       tx_variation=0.25, tx_volume=0.6, tx_ens_type="Wide", tx_ensemble=0.75),
+    # dry and nearly mono (side signal about -21 dB): a little ensemble, no effects
+    P("Dry Strings", "Strings", PAD, tx_variation=0.06, tx_ensemble=0.2, fx2_on="Off", tx_volume=0.6),
 ]
 
 

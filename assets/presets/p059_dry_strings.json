@@ -1,0 +1,14 @@
+{
+ "category": "Strings",
+ "format": 1,
+ "name": "Dry Strings",
+ "type": "program",
+ "values": {
+  "fx2_on": "Off",
+  "tx_attack": 0.55,
+  "tx_ensemble": 0.2,
+  "tx_release": 0.66,
+  "tx_variation": 0.06,
+  "tx_volume": 0.6
+ }
+}
