@@ -48,10 +48,10 @@ instrument's notes).
 
 ## Download
 
-There is no release yet. Every push to `main` builds the plugin for macOS,
+Download the [latest release](https://github.com/Michi71/ChaiLatte/releases/latest)
+(currently 0.1.0). Every push to `main` also builds the plugin for macOS,
 Windows and Linux in [GitHub Actions](https://github.com/Michi71/ChaiLatte/actions);
-the zips are attached to each run. A tag `v*` publishes a
-[release](https://github.com/Michi71/ChaiLatte/releases/latest):
+the zips are attached to each run, and a tag `v*` publishes a release:
 
 | Platform | File | Formats |
 |---|---|---|
