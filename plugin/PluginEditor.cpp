@@ -437,6 +437,19 @@ bool ChaiLatteEditor::showsParameter(const juce::String& id) const {
     return false;
 }
 
+juce::Rectangle<int> ChaiLatteEditor::parameterBounds(const juce::String& id) {
+    const auto area = [this](juce::Component& c) { return getLocalArea(&c, c.getLocalBounds()); };
+    if (id == "graph:Envelope") return envGraph_.isVisible() ? area(envGraph_) : juce::Rectangle<int>{};
+    if (id == "graph:Steps") return steps_.isVisible() ? area(steps_) : juce::Rectangle<int>{};
+    if (id == "graph:Keyboard") return area(keyboard_);
+    auto* c = control(id);
+    if (c == nullptr || !showsParameter(id)) return {};
+    auto r = area(*c->label);
+    if (c->slider) r = r.getUnion(area(*c->slider));
+    if (c->combo) r = r.getUnion(area(*c->combo));
+    return r;
+}
+
 void ChaiLatteEditor::showPage(Page p) {
     page_ = p;
     pageButtons_[static_cast<std::size_t>(p)].setToggleState(true, juce::dontSendNotification);

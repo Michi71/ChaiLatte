@@ -77,6 +77,11 @@ public:
     const RangeKeyboard* keyboard() const noexcept { return &keyboard_; }
     // Whether the control of this parameter is on the page shown now.
     bool showsParameter(const juce::String& id) const;
+    // Where it is in the editor, empty when the page does not show it; besides
+    // parameter IDs: "graph:Envelope", "graph:Steps" and "graph:Keyboard" (for the video)
+    juce::Rectangle<int> parameterBounds(const juce::String& id);
+    // what the timer does, at once: graphs, LCD, keys (for the video)
+    void refreshNow() { timerCallback(); }
     // The rows of a page: each row one or more parameter groups.
     static std::vector<juce::StringArray> rowsOf(Page p);
 

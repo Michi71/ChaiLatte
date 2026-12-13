@@ -103,6 +103,15 @@ track of the score through its own instance and writes a stem, the script
 sets levels and panorama, limits the sum and encodes (needs numpy, scipy and
 ffmpeg).
 
+**Feature video** (built locally only; `video/` is ignored by git), as in Kong
+M100: `python3 tools/video/make_video_midi.py video/score.mid` writes the
+score, the hidden test `CHAI_VIDEO_MIDI=video/score.mid
+CHAI_VIDEO_AUTOMATION=video/score.automation.txt CHAI_VIDEO_DIR=video/frames
+Builds/Tests "[.video]"` plays it through the plugin and draws the editor
+frame by frame, and `python3 tools/video/make_video.py video/frames
+video/score.cues.json video/ChaiLatte.mp4` puts it together (1920x1080,
+about 80 s; needs Pillow, numpy and ffmpeg).
+
 ## Layout
 
 | Folder | Contents |
@@ -110,7 +119,7 @@ ffmpeg).
 | `engine/` | the engine (`namespace chai`), header-only C++20, no JUCE |
 | `plugin/` | JUCE processor and editor (`namespace chaiplug`) |
 | `tests/` | Catch2 tests |
-| `tools/` | sample extraction (`tools/extract`: `sf2_multisound.py`, `vsco_multisound.py`, `choir_multisound.py`, with their jobs), preset generator (`tools/presets`), audio demo (`tools/demo`), CI helper (`tools/ci`) |
+| `tools/` | sample extraction (`tools/extract`: `sf2_multisound.py`, `vsco_multisound.py`, `choir_multisound.py`, with their jobs), preset generator (`tools/presets`), audio demo (`tools/demo`), feature video (`tools/video`), CI helper (`tools/ci`) |
 | `assets/samples/` | factory multisounds with manifest and licence |
 | `assets/presets/` | factory presets (generated; CI checks they match the generator) |
 | `assets/fonts/` | the panel's fonts (Roboto Condensed, Roboto Mono) with their licences |
