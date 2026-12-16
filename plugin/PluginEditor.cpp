@@ -83,6 +83,9 @@ juce::Component* ChaiLook::getParentComponentForMenuOptions(const juce::PopupMen
     if (auto* editor = dynamic_cast<juce::AudioProcessorEditor*>(target)) return editor;
     return target != nullptr ? target->findParentComponentOfClass<juce::AudioProcessorEditor>() : nullptr;
 }
+juce::PopupMenu::Options ChaiLook::getOptionsForComboBoxPopupMenu(juce::ComboBox& box, juce::Label& label) {
+    return juce::LookAndFeel_V4::getOptionsForComboBoxPopupMenu(box, label).withMaximumNumColumns(0);  // 0: up to 7
+}
 juce::Font ChaiLook::getTextButtonFont(juce::TextButton&, int buttonHeight) {
     return chaiplug::uiFont(juce::jmin(15.0f, static_cast<float>(buttonHeight) * 0.6f));
 }

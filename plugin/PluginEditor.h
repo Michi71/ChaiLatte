@@ -55,6 +55,10 @@ public:
     // Menus open inside the editor, not as windows of their own: a host that
     // runs the plugin in another process shows such windows late or not at all.
     juce::Component* getParentComponentForMenuOptions(const juce::PopupMenu::Options&) override;
+    // A long list is laid out in columns instead of scrolling: a scrolling menu
+    // takes a click near its ends as a scroll, and a click right after it
+    // scrolled can choose the item that was highlighted before.
+    juce::PopupMenu::Options getOptionsForComboBoxPopupMenu(juce::ComboBox&, juce::Label&) override;
     juce::Font getTextButtonFont(juce::TextButton&, int buttonHeight) override;
     void drawCallOutBoxBackground(juce::CallOutBox&, juce::Graphics&, const juce::Path&, juce::Image&) override;
     static const juce::Colour kBack, kPanel, kAccent, kText, kDim;
