@@ -6,6 +6,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 
 #include <chai/engine.h>
+#include <chai/fx/limiter.h>
 
 #include "MidiLearn.h"
 #include "Parameters.h"
@@ -96,6 +97,8 @@ private:
     int editorWidth_ = 0;
     chaiplug::ProgramReader programReader_;
     chai::Engine engine_;
+    chai::fx::Limiter limiter_;  // last: keeps the output below full scale
+    std::atomic<float>* limiterOn_ = nullptr;
     juce::MidiKeyboardState keyboard_;
     juce::SpinLock uiLock_;
     juce::MidiBuffer uiMidi_;

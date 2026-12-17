@@ -9,6 +9,7 @@ ChaiLatteProcessor::ChaiLatteProcessor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts_(*this, nullptr, "ChaiLatte", chaiplug::createLayout()),
       programReader_(apvts_) {
+    limiterOn_ = apvts_.getRawParameterValue("limiter");
     // shared by every instance, loaded once per process
     engine_.setLibrary(&chaiplug::factorySamples());
     userFolder_ = defaultUserPresetFolder();
@@ -115,6 +116,8 @@ juce::String ChaiLatteProcessor::savePreset(const juce::String& rawName, const j
 
 void ChaiLatteProcessor::prepareToPlay(double sampleRate, int) {
     engine_.prepare(sampleRate);
+    limiter_.prepare(sampleRate);
+    setLatencySamples(limiter_.latency());  // the same with the limiter on or off
     {
         const juce::ScopedLock lock(learnTimerLock_);
         playing_ = true;
@@ -207,6 +210,9 @@ void ChaiLatteProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::Mi
         handleMidi(meta.getMessage());
     }
     if (n > done) engine_.render(l + done, r + done, n - done);
+    // The voices add up: a chord played hard can go over full scale.
+    limiter_.setOn(limiterOn_->load() > 0.5f);
+    limiter_.process(l, r, n);
     arpStep_.store(engine_.arpStep(), std::memory_order_relaxed);
     voices_.store(engine_.textureVoices(), std::memory_order_relaxed);
     modWheel_.store(engine_.modWheelValue(), std::memory_order_relaxed);

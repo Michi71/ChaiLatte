@@ -56,7 +56,7 @@ TEST_CASE("every factory preset plays, finite and below clipping", "[plugin][pre
         // the split presets need a low and a high note: 48 plays both halves of most
         const float peak = render(p, 60, 48);
         CHECK(peak >= 0.0f);
-        CHECK(peak < 1.2f);
+        CHECK(peak <= chai::fx::Limiter::kCeiling * 1.0001f);  // below full scale: the limiter sees to it
         juce::MidiBuffer off;
         off.addEvent(juce::MidiMessage::allNotesOff(1), 0);
         juce::AudioBuffer<float> buf(2, 512);
@@ -267,4 +267,42 @@ TEST_CASE("render the icon", "[.icon]") {
     png.deleteFile();
     juce::FileOutputStream os(png);
     REQUIRE(juce::PNGImageFormat().writeImageToStream(img, os));
+}
+
+namespace {
+// A chord of six struck as hard as can be, held for two seconds: the peak.
+float chordPeak(ChaiLatteProcessor& p) {
+    juce::AudioBuffer<float> buffer(2, 512);
+    float peak = 0.0f;
+    for (int block = 0; block < 200; ++block) {
+        juce::MidiBuffer midi;
+        if (block == 2)
+            for (const int key : {36, 48, 52, 55, 60, 64}) midi.addEvent(juce::MidiMessage::noteOn(1, key, 1.0f), 0);
+        buffer.clear();
+        p.processBlock(buffer, midi);
+        peak = juce::jmax(peak, buffer.getMagnitude(0, 0, 512), buffer.getMagnitude(1, 0, 512));
+    }
+    return peak;
+}
+}  // namespace
+
+TEST_CASE("every factory preset played hard in a chord of six stays below full scale", "[plugin][presets][level]") {
+    ChaiLatteProcessor probe;
+    for (int i = 0; i < probe.getNumPrograms(); ++i) {
+        INFO(probe.getProgramName(i));
+        ChaiLatteProcessor p;
+        p.prepareToPlay(48000.0, 512);
+        CHECK(p.getLatencySamples() == 72);  // the limiter's lookahead
+        p.setCurrentProgram(i);
+        CHECK(chordPeak(p) <= chai::fx::Limiter::kCeiling * 1.0001f);
+    }
+}
+
+TEST_CASE("the safety limiter can be switched off", "[plugin][level]") {
+    ChaiLatteProcessor p;
+    p.prepareToPlay(48000.0, 512);
+    p.setCurrentProgram(8);  // Morphing Bows: the loudest in a chord
+    p.parameters().getParameter("limiter")->setValueNotifyingHost(0.0f);
+    CHECK(chordPeak(p) > 1.0f);          // over full scale, as before the limiter
+    CHECK(p.getLatencySamples() == 72);  // the latency stays
 }

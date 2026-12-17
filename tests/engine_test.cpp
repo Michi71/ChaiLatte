@@ -3,12 +3,16 @@
 //
 // The engine without the plugin: every Texture type sounds and stays finite,
 // parts route by key range, the arpeggiator and sequencer play.
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <cmath>
+#include <limits>
 #include <vector>
 
 #include <chai/engine.h>
+#include <chai/fx/limiter.h>
 #include <chai/keymap.h>
 #include <chai/strings.h>
 #include <chai/wavetable.h>
@@ -377,4 +381,87 @@ TEST_CASE("the keyboard map shows where a program plays", "[engine][keymap]") {
     CHECK(k[36]);
     CHECK(k[127]);
     CHECK_FALSE(chai::playableKeys(p, nullptr)[0]);
+}
+
+namespace {
+std::vector<float> limiterSine(double freq, int n, float amp) {
+    std::vector<float> x(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i) x[static_cast<std::size_t>(i)] = amp * static_cast<float>(std::sin(2.0 * 3.14159265358979 * freq * i / 48000.0));
+    return x;
+}
+}  // namespace
+
+TEST_CASE("limiter: below the ceiling it is a pure delay", "[fx][limiter]") {
+    chai::fx::Limiter lim;
+    lim.prepare(48000.0);
+    const int d = lim.latency();
+    CHECK(d == 72);  // 1.5 ms at 48 kHz
+    auto l = limiterSine(440.0, 4800, 0.8f), r = limiterSine(660.0, 4800, 0.8f);  // -1.9 dBFS: under -1
+    const auto il = l, ir = r;
+    lim.process(l.data(), r.data(), 4800);
+    for (int i = d; i < 4800; ++i) {
+        REQUIRE(l[static_cast<std::size_t>(i)] == il[static_cast<std::size_t>(i - d)]);
+        REQUIRE(r[static_cast<std::size_t>(i)] == ir[static_cast<std::size_t>(i - d)]);
+    }
+}
+
+TEST_CASE("limiter: peaks above the ceiling are turned down, never past it, on both channels alike", "[fx][limiter]") {
+    chai::fx::Limiter lim;
+    lim.prepare(48000.0);
+    // A sine at +6 dBFS with a single +12 dBFS spike on the right.
+    auto l = limiterSine(220.0, 48000, 2.0f), r = limiterSine(330.0, 48000, 1.0f);
+    r[20000] = 4.0f;
+    const auto il = l, ir = r;
+    lim.process(l.data(), r.data(), 48000);
+    float peak = 0.0f;
+    for (std::size_t i = 0; i < l.size(); ++i) peak = std::max({peak, std::abs(l[i]), std::abs(r[i])});
+    CHECK(peak <= chai::fx::Limiter::kCeiling * 1.0001f);
+    CHECK(peak > 0.85f);  // and it does not pump far below
+    // When the spike comes out, both channels get its gain.
+    const std::size_t at = 20000 + 72;
+    const float gr = r[at] / ir[20000];
+    CHECK(gr == Catch::Approx(chai::fx::Limiter::kCeiling / 4.0f).margin(1e-3));
+    if (std::abs(il[20000]) > 0.1f) CHECK(l[at] / il[20000] == Catch::Approx(gr).margin(1e-4));
+}
+
+TEST_CASE("limiter: switched off it still delays, so the latency never changes", "[fx][limiter]") {
+    chai::fx::Limiter lim;
+    lim.prepare(48000.0);
+    lim.setOn(false);
+    auto l = limiterSine(220.0, 4800, 2.0f), r = l;
+    const auto in = l;
+    lim.process(l.data(), r.data(), 4800);
+    for (int i = lim.latency(); i < 4800; ++i)
+        REQUIRE(l[static_cast<std::size_t>(i)] == in[static_cast<std::size_t>(i - lim.latency())]);
+}
+
+TEST_CASE("limiter: recovers after a peak", "[fx][limiter]") {
+    chai::fx::Limiter lim;
+    lim.prepare(48000.0);
+    std::vector<float> l(48000, 0.5f), r = l;
+    l[1000] = r[1000] = 4.0f;  // one huge spike
+    lim.process(l.data(), r.data(), 48000);
+    CHECK(std::abs(l[1072]) <= chai::fx::Limiter::kCeiling * 1.0001f);  // the spike was limited
+    CHECK(l[1100] < 0.4f);                                                // the gain then recovers slowly ...
+    CHECK(lim.gain() == Catch::Approx(1.0f).margin(1e-3));                // ... back to unity a second later
+    CHECK(l[47999] == Catch::Approx(0.5f).margin(1e-3));
+}
+
+TEST_CASE("limiter: safe before prepare, non-finite input becomes silence", "[fx][limiter]") {
+    chai::fx::Limiter unprepared;
+    std::vector<float> l(64, 2.0f), r = l;
+    unprepared.process(l.data(), r.data(), 64);  // passes through
+    CHECK(l[10] == 2.0f);
+
+    chai::fx::Limiter lim;
+    lim.prepare(48000.0);
+    std::vector<float> a(4800, 0.5f), b = a;
+    a[100] = std::numeric_limits<float>::infinity();
+    b[200] = std::numeric_limits<float>::quiet_NaN();
+    lim.process(a.data(), b.data(), 4800);
+    for (std::size_t i = 0; i < a.size(); ++i) {
+        REQUIRE(std::isfinite(a[i]));
+        REQUIRE(std::isfinite(b[i]));
+    }
+    CHECK(a[4799] == Catch::Approx(0.5f));
 }

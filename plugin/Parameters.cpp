@@ -261,6 +261,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout createLayout() {
                 break;
         }
     }
+    // Not part of a preset: a lookahead limiter at -1 dBFS at the output, so that chords played hard do not clip.
+    layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"limiter", 1}, "Safety Limiter",
+                                                            juce::StringArray{"Off", "On"}, 1));
     return layout;
 }
 
