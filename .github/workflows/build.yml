@@ -120,6 +120,17 @@ jobs:
           echo "VST3_PATH=$ARTIFACTS_PATH/VST3/${{ env.PRODUCT_NAME }}.vst3" >> $GITHUB_ENV
           echo "ARTIFACT_NAME=ChaiLatte-${{ env.VERSION }}-${{ runner.os }}" >> $GITHUB_ENV
 
+      - name: Sign the bundles ad hoc (macOS)
+        # Ad hoc, no Developer ID. JUCE signs the VST3 before it writes moduleinfo.json,
+        # which breaks the seal: macOS then calls a downloaded plugin "damaged".
+        if: runner.os == 'macOS'
+        working-directory: ${{ env.ARTIFACTS_PATH }}
+        run: |
+          for b in VST3/*.vst3 AU/*.component CLAP/*.clap Standalone/*.app; do
+            codesign --force --sign - "$b"
+            codesign --verify --deep --strict --verbose=2 "$b"
+          done
+
       - name: Pluginval
         run: |
           curl -fL --retry 5 --retry-all-errors --retry-delay 10 -O "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_${{ runner.os }}.zip"
