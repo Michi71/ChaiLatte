@@ -13,7 +13,7 @@ SH1010: same build, same provenance rules, its own engine.
 Chai Latte is an independent project. It is not affiliated with or endorsed
 by Waldorf Music.
 
-**Version 0.1.3** – three parts that play at once, layered or split:
+**Version 0.1.4** – three parts that play at once, layered or split:
 
 - **Texture**, the string machine. A divide-down oscillator bank (twelve top-
   octave masters, every key a division of them, as in the instruments of the
@@ -49,7 +49,7 @@ instrument's notes).
 ## Download
 
 Download the [latest release](https://github.com/Michi71/ChaiLatte/releases/latest)
-(currently 0.1.3). Every push to `main` also builds the plugin for macOS,
+(currently 0.1.4). Every push to `main` also builds the plugin for macOS,
 Windows and Linux in [GitHub Actions](https://github.com/Michi71/ChaiLatte/actions);
 the zips are attached to each run, and a tag `v*` publishes a release:
 
