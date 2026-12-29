@@ -59,7 +59,15 @@ the zips are attached to each run, and a tag `v*` publishes a release:
 | Windows | `ChaiLatte-<version>-Windows.zip` | VST3, CLAP |
 | Linux | `ChaiLatte-<version>-Linux.zip` | VST3, CLAP, Standalone |
 
-Copy the plugin into your plug-in folder (macOS: `~/Library/Audio/Plug-Ins/VST3`,
+On macOS, [Homebrew](https://brew.sh) installs the AU, VST3, CLAP and standalone app with one line:
+
+```bash
+brew install --cask michi71/tap/chai-latte
+```
+
+`brew upgrade` updates them. If you copied the plugin into place by hand before, add `--force`.
+
+Or copy the plugin into your plug-in folder (macOS: `~/Library/Audio/Plug-Ins/VST3`,
 `Components` for AU, `CLAP`; Windows: `C:\Program Files\Common Files\VST3` and `CLAP`;
 Linux: `~/.vst3`, `~/.clap`). The macOS plugins are signed and
 notarized by Apple ([docs/signing.md](docs/signing.md)). The Windows binaries are not code-signed.
