@@ -67,6 +67,9 @@ brew install --cask michi71/tap/chai-latte
 
 `brew upgrade` updates them. If you copied the plugin into place by hand before, add `--force`.
 
+On Linux, unpack the zip and run `./install.sh` in it (in releases after 0.1.4). It copies the plugins to
+`~/.vst3` and `~/.clap`, without root; run it again with a newer zip to update.
+
 Or copy the plugin into your plug-in folder (macOS: `~/Library/Audio/Plug-Ins/VST3`,
 `Components` for AU, `CLAP`; Windows: `C:\Program Files\Common Files\VST3` and `CLAP`;
 Linux: `~/.vst3`, `~/.clap`). The macOS plugins are signed and
