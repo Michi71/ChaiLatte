@@ -189,6 +189,17 @@ jobs:
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
           rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/certificate.p12"
 
+      # install.sh goes into the Linux zip; tried here in an empty home, twice, because updating is the same call.
+      - name: Installer (Linux)
+        if: runner.os == 'Linux'
+        working-directory: ${{ env.ARTIFACTS_PATH }}
+        run: |
+          cp "${{ github.workspace }}/packaging/install.sh" .
+          export HOME="$RUNNER_TEMP/install-home"
+          ./install.sh
+          ./install.sh
+          ls -d "$HOME"/.vst3/*.vst3/Contents "$HOME"/.clap/*.clap
+
       - name: Zip
         working-directory: ${{ env.ARTIFACTS_PATH }}
         # The licence, the third-party notices and every sample licence go with
